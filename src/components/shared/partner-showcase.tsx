@@ -82,7 +82,7 @@ function PartnerCard({ partner, tier, locale }: { partner: Partner; tier: Partne
   const inner = (
     <div
       className={cn(
-        'group rounded-xl bg-white shadow-sm transition-all duration-300',
+        'group rounded-xl bg-white nhj-keep-white shadow-sm transition-all duration-300',
         'hover:shadow-md hover:scale-[1.04]',
         styles.card
       )}
