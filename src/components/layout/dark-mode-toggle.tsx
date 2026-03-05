@@ -80,8 +80,8 @@ html.dark .grayscale { filter: grayscale(0) !important; }
 /* Accent color text on light backgrounds → brighter in dark */
 html.dark .text-accent-600 { color: #e69535 !important; }
 
-/* Keep partner logo cards white so logos stay visible */
-html.dark .nhj-keep-white { background-color: #ffffff !important; }
+/* Partner logo cards: dark blue in dark mode for subtle contrast */
+html.dark .nhj-keep-white { background-color: #1f2e47 !important; }
 
 /* Footer logo swap: hide color, show white */
 html.dark .nhj-logo-color { display: none !important; }
