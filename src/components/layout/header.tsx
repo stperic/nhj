@@ -9,6 +9,7 @@ import { LanguageSwitcher } from './language-switcher'
 import { MobileMenu } from './mobile-menu'
 import { SocialIcons } from '@/components/shared/social-icons'
 import { HamburgerIcon, ChevronDownIcon } from '@/components/icons'
+import { DarkModeToggle } from './dark-mode-toggle'
 import { useAnnouncementBanner } from './announcement-context'
 
 const aboutSubItems = [
@@ -132,6 +133,13 @@ function HeaderWrapper() {
               </Link>
             </div>
             <div className="flex items-center gap-1">
+              <DarkModeToggle
+                iconClassName={cn(
+                  scrolled
+                    ? 'text-primary-600 hover:text-accent-600'
+                    : 'text-white drop-shadow-md hover:text-accent-300'
+                )}
+              />
               <LanguageSwitcher scrolled={scrolled} />
               <button
                 onClick={() => setMenuOpen(true)}
@@ -228,9 +236,16 @@ function HeaderWrapper() {
               )}
             </nav>
 
-            {/* Right zone: Social icons + language */}
+            {/* Right zone: Social icons + dark mode + language */}
             <div className="flex items-center gap-4">
               <SocialIcons
+                iconClassName={cn(
+                  scrolled
+                    ? 'text-primary-600 hover:text-accent-600'
+                    : 'text-white drop-shadow-md hover:text-accent-300'
+                )}
+              />
+              <DarkModeToggle
                 iconClassName={cn(
                   scrolled
                     ? 'text-primary-600 hover:text-accent-600'
