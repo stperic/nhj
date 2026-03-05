@@ -5,11 +5,12 @@ import { Footer } from '@/components/layout/footer'
 import { Container } from '@/components/ui/container'
 import { ProgramHero } from '@/components/program/program-hero'
 import { ArtistSlider } from '@/components/program/artist-slider'
-import { DaySchedule } from '@/components/program/day-schedule'
+import { ProgramGrid } from '@/components/program/program-grid'
 import { RichText } from '@/components/shared/rich-text'
 import { getProgramPageData } from '@/sanity/fetchers'
-import { groupEventsByDay, extractUniqueArtists } from '@/lib/group-events'
+import { groupEventsByDay, groupDaysIntoColumns, extractUniqueArtists } from '@/lib/group-events'
 import { createMetadata } from '@/lib/metadata'
+import { localizedField } from '@/lib/localize'
 
 export async function generateMetadata() {
   const locale = (await getLocale()) as 'en' | 'fr'
@@ -28,28 +29,36 @@ export async function generateMetadata() {
 export default async function ProgramPage() {
   const locale = (await getLocale()) as 'en' | 'fr'
   const t = await getTranslations('program')
-  const { events, edition } = await getProgramPageData()
+  const { events, programPage } = await getProgramPageData()
 
-  const isLive = edition?.live === true
+  const edition = programPage?.edition
+  const hasEdition = !!edition
   const aboutContent = locale === 'fr' ? edition?.about_fr : edition?.about_en
   const days = groupEventsByDay(events)
+  const maxColumns = programPage?.maxColumns ?? 4
+  const mergeThreshold = programPage?.mergeThreshold ?? 3
+  const columns = groupDaysIntoColumns(days, mergeThreshold)
   const artists = extractUniqueArtists(events)
 
   return (
     <div className="mx-auto max-w-7xl bg-cream">
       <Header />
       <main>
-        <ProgramHero />
+        <ProgramHero
+          heroImage={programPage?.heroImage}
+          title={localizedField(programPage ?? {}, 'heroTitle', locale) || t('heroTitle')}
+          subtitle={localizedField(programPage ?? {}, 'heroSubtitle', locale) || t('heroSubtitle')}
+        />
         <Container>
           {aboutContent && (
             <section className="py-12">
               <RichText value={aboutContent} className="mx-auto max-w-3xl text-center text-navy-700" />
             </section>
           )}
-          {isLive && events.length > 0 && (
+          {hasEdition && events.length > 0 && (
             <>
               <ArtistSlider artists={artists} />
-              <DaySchedule days={days} />
+              <ProgramGrid columns={columns} maxColumns={maxColumns} testDateTime={programPage?.testDateTime} />
             </>
           )}
           <div className="border-t border-navy-200 py-12 text-center">

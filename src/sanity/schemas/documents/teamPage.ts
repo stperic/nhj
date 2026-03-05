@@ -1,9 +1,12 @@
-import { defineType, defineField } from 'sanity'
+import { defineType, defineField, defineArrayMember } from 'sanity'
+import { UsersIcon } from '@sanity/icons'
+import { heroFields } from '../shared/heroFields'
 
 export default defineType({
   name: 'teamPage',
   title: 'Our Team',
   type: 'document',
+  icon: UsersIcon,
   fieldsets: [
     { name: 'hero', title: 'Hero' },
     { name: 'join', title: 'Join the Adventure' },
@@ -17,33 +20,26 @@ export default defineType({
     },
   },
   fields: [
-    defineField({
-      name: 'heroImage',
-      title: 'Image hero',
-      type: 'image',
-      options: { hotspot: true },
-      fieldset: 'hero',
-      validation: (Rule) => Rule.required(),
-    }),
+    ...heroFields,
     defineField({
       name: 'joinAdventure_fr',
       title: 'Rejoindre l\'aventure (français)',
       type: 'array',
-      of: [{ type: 'block' }],
+      of: [defineArrayMember({ type: 'block' })],
       fieldset: 'join',
     }),
     defineField({
       name: 'joinAdventure_en',
       title: 'Join the Adventure (English)',
       type: 'array',
-      of: [{ type: 'block' }],
+      of: [defineArrayMember({ type: 'block' })],
       fieldset: 'join',
     }),
     defineField({
       name: 'boardMembers',
       title: 'Membres du CA',
       type: 'array',
-      of: [{ type: 'teamMember' }],
+      of: [defineArrayMember({ type: 'teamMember' })],
       fieldset: 'board',
       description: 'Ajoutez, réordonnez ou supprimez des membres.',
     }),
@@ -51,21 +47,21 @@ export default defineType({
       name: 'founders_fr',
       title: 'Fondateurs (français)',
       type: 'array',
-      of: [{ type: 'block' }],
+      of: [defineArrayMember({ type: 'block' })],
       fieldset: 'founders',
     }),
     defineField({
       name: 'founders_en',
       title: 'Founders (English)',
       type: 'array',
-      of: [{ type: 'block' }],
+      of: [defineArrayMember({ type: 'block' })],
       fieldset: 'founders',
     }),
     defineField({
       name: 'bottomImages',
       title: 'Gallery Images',
       type: 'array',
-      of: [{ type: 'galleryImage' }],
+      of: [defineArrayMember({ type: 'galleryImage' })],
       fieldset: 'gallery',
     }),
   ],

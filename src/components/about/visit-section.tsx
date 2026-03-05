@@ -7,17 +7,24 @@ interface VisitSectionProps {
   title: string
   content?: PortableTextBlock[]
   variant?: 'light' | 'dark'
+  children?: React.ReactNode
 }
 
-export function VisitSection({ title, content, variant = 'light' }: VisitSectionProps) {
-  if (!content || content.length === 0) return null
+export function VisitSection({ title, content, variant = 'light', children }: VisitSectionProps) {
+  const hasContent = (content && content.length > 0) || children
+  if (!hasContent) return null
 
   if (variant === 'dark') {
     return (
       <section className="bg-navy-800 py-16 text-white">
-        <Container className="max-w-3xl">
-          <SectionHeading title={title} className="[&_h2]:text-gold-400" />
-          <RichText value={content} className="text-white/90" />
+        <Container>
+          <div className="mx-auto max-w-3xl">
+            <SectionHeading title={title} className="[&_h2]:text-gold-400" />
+            {content && content.length > 0 && (
+              <RichText value={content} className="text-white/90" />
+            )}
+          </div>
+          {children}
         </Container>
       </section>
     )
@@ -25,9 +32,14 @@ export function VisitSection({ title, content, variant = 'light' }: VisitSection
 
   return (
     <section className="py-16">
-      <Container className="max-w-3xl">
-        <SectionHeading title={title} />
-        <RichText value={content} className="text-navy-700" />
+      <Container>
+        <div className="mx-auto max-w-3xl">
+          <SectionHeading title={title} />
+          {content && content.length > 0 && (
+            <RichText value={content} className="text-navy-700" />
+          )}
+        </div>
+        {children}
       </Container>
     </section>
   )

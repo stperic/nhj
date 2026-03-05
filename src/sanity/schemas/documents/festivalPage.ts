@@ -1,9 +1,12 @@
-import { defineType, defineField } from 'sanity'
+import { defineType, defineField, defineArrayMember } from 'sanity'
+import { StarIcon } from '@sanity/icons'
+import { heroFields } from '../shared/heroFields'
 
 export default defineType({
   name: 'festivalPage',
   title: 'The Festival',
   type: 'document',
+  icon: StarIcon,
   fieldsets: [
     { name: 'hero', title: 'Hero' },
     { name: 'mission', title: 'Mission' },
@@ -16,40 +19,33 @@ export default defineType({
     },
   },
   fields: [
-    defineField({
-      name: 'heroImage',
-      title: 'Image hero',
-      type: 'image',
-      options: { hotspot: true },
-      fieldset: 'hero',
-      validation: (Rule) => Rule.required(),
-    }),
+    ...heroFields,
     defineField({
       name: 'mission_fr',
       title: 'Mission (français)',
       type: 'array',
-      of: [{ type: 'block' }],
+      of: [defineArrayMember({ type: 'block' })],
       fieldset: 'mission',
     }),
     defineField({
       name: 'mission_en',
       title: 'Mission (anglais)',
       type: 'array',
-      of: [{ type: 'block' }],
+      of: [defineArrayMember({ type: 'block' })],
       fieldset: 'mission',
     }),
     defineField({
       name: 'story_fr',
       title: 'Histoire (français)',
       type: 'array',
-      of: [{ type: 'block' }],
+      of: [defineArrayMember({ type: 'block' })],
       fieldset: 'story',
     }),
     defineField({
       name: 'story_en',
       title: 'Story (English)',
       type: 'array',
-      of: [{ type: 'block' }],
+      of: [defineArrayMember({ type: 'block' })],
       fieldset: 'story',
     }),
     defineField({
@@ -63,7 +59,7 @@ export default defineType({
       name: 'bottomImages',
       title: 'Gallery Images',
       type: 'array',
-      of: [{ type: 'galleryImage' }],
+      of: [defineArrayMember({ type: 'galleryImage' })],
       fieldset: 'gallery',
     }),
   ],

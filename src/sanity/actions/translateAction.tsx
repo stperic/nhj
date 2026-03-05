@@ -154,7 +154,6 @@ function getTranslatablePairs(
     if (!key.endsWith(sourceSuffix)) continue
     const baseName = key.slice(0, -3)
     const targetField = baseName + targetSuffix
-    if (!(targetField in doc)) continue
 
     // Skip URL, link, and slug fields by name
     if (shouldSkipField(baseName)) continue

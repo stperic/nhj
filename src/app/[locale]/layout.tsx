@@ -11,7 +11,6 @@ import { SanityLive } from '@/sanity/live'
 import { DisableDraftMode } from '@/components/sanity/disable-draft-mode'
 import { AnnouncementBannerProvider } from '@/components/layout/announcement-context'
 import { AnnouncementBanner } from '@/components/layout/announcement-banner'
-import type { BannerStyle } from '@/components/layout/announcement-banner'
 import { getSiteSettings, getPromotedNews } from '@/sanity/fetchers'
 import { localizedField } from '@/lib/localize'
 
@@ -81,17 +80,21 @@ export default async function LocaleLayout({
   // Site-wide announcement takes priority over promoted news
   let bannerMessage: string | null = null
   let bannerLink: string | undefined
-  let bannerStyle: BannerStyle = 'gold'
+  let bannerColor: string | undefined
+  let bannerTextColor: string | undefined
 
   if (siteSettings?.announcementEnabled) {
     bannerMessage = localizedField(siteSettings, 'announcement', loc)
     bannerLink = localizedField(siteSettings, 'announcementLink', loc)
-    bannerStyle = (siteSettings.announcementStyle as BannerStyle) || 'gold'
+    bannerColor = siteSettings.announcementColor
+    bannerTextColor = siteSettings.announcementTextColor
   } else if (promotedNews) {
     const text = localizedField(promotedNews, 'bannerText', loc)
     bannerMessage = text || localizedField(promotedNews, 'title', loc)
     const slug = promotedNews.slug?.current
     if (slug) bannerLink = `/${loc}/news/${slug}`
+    bannerColor = promotedNews.bannerColor
+    bannerTextColor = promotedNews.bannerTextColor
   }
 
   return (
@@ -105,7 +108,8 @@ export default async function LocaleLayout({
               <AnnouncementBanner
                 message={bannerMessage}
                 link={bannerLink}
-                style={bannerStyle}
+                color={bannerColor}
+                textColor={bannerTextColor}
               />
             )}
             {children}

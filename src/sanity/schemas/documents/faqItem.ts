@@ -1,8 +1,10 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
+import { HelpCircleIcon } from '@sanity/icons'
 
 export default defineType({
   name: 'faqItem',
   title: 'FAQ Item',
+  icon: HelpCircleIcon,
   type: 'document',
   fields: [
     defineField({

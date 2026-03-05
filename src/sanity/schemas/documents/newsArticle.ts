@@ -1,8 +1,10 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
+import { ComposeIcon } from '@sanity/icons'
 
 export default defineType({
   name: 'newsArticle',
   title: 'News Article',
+  icon: ComposeIcon,
   type: 'document',
   orderings: [
     {
@@ -155,6 +157,32 @@ export default defineType({
       group: 'promotion',
       description: 'Custom banner text. Falls back to article title if empty.',
       hidden: ({ parent }) => !parent?.promoteToBanner,
+    }),
+    defineField({
+      name: 'bannerColor',
+      title: 'Banner Background Color',
+      description: 'Optional hex color (e.g. #c9942e). Uses default gold when empty.',
+      type: 'string',
+      group: 'promotion',
+      hidden: ({ parent }) => !parent?.promoteToBanner,
+      validation: (Rule) =>
+        Rule.regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, {
+          name: 'hex color',
+          invert: false,
+        }).warning('Must be a valid hex color (e.g. #c9942e)'),
+    }),
+    defineField({
+      name: 'bannerTextColor',
+      title: 'Banner Text Color',
+      description: 'Optional hex color (e.g. #ffffff). Uses white when empty.',
+      type: 'string',
+      group: 'promotion',
+      hidden: ({ parent }) => !parent?.promoteToBanner,
+      validation: (Rule) =>
+        Rule.regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, {
+          name: 'hex color',
+          invert: false,
+        }).warning('Must be a valid hex color (e.g. #ffffff)'),
     }),
     defineField({
       name: 'showcaseOnHomepage',

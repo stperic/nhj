@@ -1,9 +1,23 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
+import { CalendarIcon } from '@sanity/icons'
 
 export default defineType({
   name: 'event',
   title: 'Event',
+  icon: CalendarIcon,
   type: 'document',
+  orderings: [
+    {
+      title: 'Event Date/Time',
+      name: 'startTimeAsc',
+      by: [{ field: 'startTime', direction: 'asc' }],
+    },
+    {
+      title: 'Event Date/Time (newest first)',
+      name: 'startTimeDesc',
+      by: [{ field: 'startTime', direction: 'desc' }],
+    },
+  ],
   fields: [
     defineField({
       name: 'title_en',
@@ -94,6 +108,12 @@ export default defineType({
       name: 'ticketUrl_fr',
       title: 'Ticket URL (French)',
       type: 'url',
+    }),
+    defineField({
+      name: 'cancelled',
+      title: 'Cancelled',
+      type: 'boolean',
+      initialValue: false,
     }),
     defineField({
       name: 'ticketStatus',

@@ -8,7 +8,31 @@ import { schemaTypes } from './src/sanity/schemas'
 import { projectId, dataset } from './src/sanity/env'
 import { translateAction } from './src/sanity/actions/translateAction'
 
-const resolveDocumentActions: DocumentActionsResolver = (prev) => {
+// Singleton types: only one document should exist for each
+const SINGLETON_TYPES = new Set([
+  'siteSettings',
+  'festivalPage',
+  'teamPage',
+  'visitPage',
+  'mediaKitPage',
+  'getInvolvedPage',
+  'programPage',
+  'newsPage',
+])
+
+const resolveDocumentActions: DocumentActionsResolver = (prev, context) => {
+  if (SINGLETON_TYPES.has(context.schemaType)) {
+    // Singletons: remove delete, duplicate, and unpublish actions
+    return [
+      ...prev.filter(
+        (action) =>
+          action.action !== 'delete' &&
+          action.action !== 'duplicate' &&
+          action.action !== 'unpublish'
+      ),
+      translateAction,
+    ]
+  }
   return [...prev, translateAction]
 }
 
@@ -24,12 +48,14 @@ export default defineConfig({
         S.list()
           .title('Content')
           .items([
+            // ── Pages ──────────────────────────
             S.listItem()
               .title('Site Settings')
               .child(
                 S.document()
                   .schemaType('siteSettings')
                   .documentId('siteSettings')
+                  .title('Site Settings')
               ),
             S.listItem()
               .title('About')
@@ -43,6 +69,7 @@ export default defineConfig({
                         S.document()
                           .schemaType('festivalPage')
                           .documentId('festivalPage')
+                          .title('The Festival')
                       ),
                     S.listItem()
                       .title('Our Team')
@@ -50,6 +77,7 @@ export default defineConfig({
                         S.document()
                           .schemaType('teamPage')
                           .documentId('teamPage')
+                          .title('Our Team')
                       ),
                     S.listItem()
                       .title('Plan Your Visit')
@@ -57,6 +85,7 @@ export default defineConfig({
                         S.document()
                           .schemaType('visitPage')
                           .documentId('visitPage')
+                          .title('Plan Your Visit')
                       ),
                     S.listItem()
                       .title('Media Kit')
@@ -64,6 +93,7 @@ export default defineConfig({
                         S.document()
                           .schemaType('mediaKitPage')
                           .documentId('mediaKitPage')
+                          .title('Media Kit')
                       ),
                   ])
               ),
@@ -73,20 +103,54 @@ export default defineConfig({
                 S.document()
                   .schemaType('getInvolvedPage')
                   .documentId('getInvolvedPage')
+                  .title('Get Involved')
+              ),
+            S.listItem()
+              .title('Program')
+              .child(
+                S.document()
+                  .schemaType('programPage')
+                  .documentId('programPage')
+                  .title('Program Page')
+              ),
+            S.listItem()
+              .title('News')
+              .child(
+                S.list()
+                  .title('News')
+                  .items([
+                    S.listItem()
+                      .title('News Page Settings')
+                      .child(
+                        S.document()
+                          .schemaType('newsPage')
+                          .documentId('newsPage')
+                          .title('News Page Settings')
+                      ),
+                    S.documentTypeListItem('newsArticle').title('Articles'),
+                  ])
               ),
             S.divider(),
+            // ── Content ────────────────────────
             S.documentTypeListItem('edition').title('Editions'),
-            S.documentTypeListItem('event').title('Events'),
+            S.listItem()
+              .title('Events')
+              .schemaType('event')
+              .child(
+                S.documentTypeList('event')
+                  .title('Events')
+                  .defaultOrdering([{ field: 'startTime', direction: 'asc' }])
+              ),
             S.documentTypeListItem('artist').title('Artists'),
             S.documentTypeListItem('venue').title('Venues'),
             S.divider(),
-            S.documentTypeListItem('newsArticle').title('News'),
-            S.documentTypeListItem('page').title('Pages'),
-            S.divider(),
+            // ── Supporting ─────────────────────
             S.documentTypeListItem('partner').title('Partners'),
             S.documentTypeListItem('faqItem').title('FAQ'),
             S.documentTypeListItem('lodging').title('Lodging'),
             S.documentTypeListItem('dining').title('Dining'),
+            S.documentTypeListItem('shopping').title('Shopping'),
+            S.documentTypeListItem('activity').title('Activities'),
           ]),
     }),
     presentationTool({
@@ -102,6 +166,8 @@ export default defineConfig({
   ],
   schema: {
     types: schemaTypes,
+    templates: (templates) =>
+      templates.filter(({ schemaType }) => !SINGLETON_TYPES.has(schemaType)),
   },
   document: {
     actions: resolveDocumentActions,

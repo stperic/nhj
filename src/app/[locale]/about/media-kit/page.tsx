@@ -6,6 +6,7 @@ import { MediaPress } from '@/components/about/media-press'
 import { MediaKitLink } from '@/components/about/media-kit-link'
 import { createMetadata } from '@/lib/metadata'
 import { getMediaKitPageData } from '@/sanity/fetchers'
+import { localizedField } from '@/lib/localize'
 
 export async function generateMetadata() {
   const locale = (await getLocale()) as 'en' | 'fr'
@@ -36,8 +37,8 @@ export default async function MediaKitPage() {
         <PageHero
           heroImage={data?.heroImage}
           fallbackImage="/images/AboutUs.jpg"
-          title={t('heroTitle')}
-          subtitle={t('heroSubtitle')}
+          title={localizedField(data ?? {}, 'heroTitle', locale) || t('heroTitle')}
+          subtitle={localizedField(data ?? {}, 'heroSubtitle', locale) || t('heroSubtitle')}
         />
         <MediaPress content={pressContent} />
         <MediaKitLink content={mediaKitDesc} url={data?.mediaKitUrl} />

@@ -15,24 +15,53 @@ export interface SanityImage {
   }
 }
 
+export interface SanityFileAsset {
+  _type: 'file'
+  asset: {
+    _ref: string
+    _type: 'reference'
+  }
+}
+
 export interface HeroSlide {
-  mediaType: 'image' | 'video'
+  mediaType?: 'image' | 'video'
   image?: SanityImage
+  video?: SanityFileAsset
   videoUrl?: string
   heading_en?: string
   heading_fr?: string
   subheading_en?: string
   subheading_fr?: string
+  caption_en?: PortableTextBlock[]
+  caption_fr?: PortableTextBlock[]
+  captionColor?: string
+  duration?: number
+}
+
+export interface HeroButton {
+  _key: string
+  visible?: boolean
+  label_en: string
+  label_fr: string
+  url_en: string
+  url_fr: string
+  color?: string
+  textColor?: string
 }
 
 export interface SiteSettings {
   _id: string
+  heroDefaultHeading_en?: string
+  heroDefaultHeading_fr?: string
+  heroDefaultSubheading_en?: string
+  heroDefaultSubheading_fr?: string
   announcementEnabled?: boolean
   announcement_en?: string
   announcement_fr?: string
   announcementLink_fr?: string
   announcementLink_en?: string
-  announcementStyle?: 'gold' | 'navy' | 'urgent'
+  announcementColor?: string
+  announcementTextColor?: string
   homepageSections?: { _key: string; key: string }[]
   socialLinks?: {
     facebook?: string
@@ -40,6 +69,7 @@ export interface SiteSettings {
     youtube?: string
   }
   heroSlides?: HeroSlide[]
+  heroButtons?: HeroButton[]
   heroAutoplay?: boolean
   heroTransitionInterval?: number
   subscribeUrl_en?: string
@@ -54,7 +84,6 @@ export interface Edition {
   year: number
   startDate: string
   endDate: string
-  live?: boolean
   archive?: boolean
   about_en?: PortableTextBlock[]
   about_fr?: PortableTextBlock[]
@@ -103,6 +132,7 @@ export interface Event {
   ticketLabel_fr?: string
   ticketUrl_en?: string
   ticketUrl_fr?: string
+  cancelled?: boolean
   ticketStatus?: 'available' | 'soldOutSoon' | 'soldOut'
   venue?: Pick<Venue, 'name_en' | 'name_fr'>
   artists?: Pick<Artist, 'name' | 'slug' | 'photo'>[]
@@ -121,9 +151,32 @@ export interface ProgramEvent {
   ticketLabel_fr?: string
   ticketUrl_en?: string
   ticketUrl_fr?: string
+  cancelled?: boolean
   ticketStatus?: 'available' | 'soldOutSoon' | 'soldOut'
   venue?: { name_en: string; name_fr: string }
   artists?: Pick<Artist, '_id' | 'name' | 'slug' | 'photo' | 'genre_en' | 'genre_fr'>[]
+}
+
+// Full event detail with complete artist + venue data
+export interface EventDetail {
+  _id: string
+  title_en: string
+  title_fr: string
+  description_en?: PortableTextBlock[]
+  description_fr?: PortableTextBlock[]
+  startTime: string
+  endTime?: string
+  isFree: boolean
+  price?: number
+  featured?: boolean
+  cancelled?: boolean
+  ticketLabel_en?: string
+  ticketLabel_fr?: string
+  ticketUrl_en?: string
+  ticketUrl_fr?: string
+  ticketStatus?: 'available' | 'soldOutSoon' | 'soldOut'
+  venue?: Venue
+  artists?: Artist[]
 }
 
 export interface ProgramDay {
@@ -160,6 +213,8 @@ export interface NewsArticle {
   promoteToBanner?: boolean
   bannerText_fr?: string
   bannerText_en?: string
+  bannerColor?: string
+  bannerTextColor?: string
   showcaseOnHomepage?: boolean
 }
 
@@ -173,34 +228,61 @@ export interface FaqItem {
   answer_fr?: PortableTextBlock[]
 }
 
-export interface Page {
-  _id: string
-  title_en: string
-  title_fr: string
-  slug: { current: string }
-  body_en?: PortableTextBlock[]
-  body_fr?: PortableTextBlock[]
-  heroImage?: SanityImage
-}
-
 export interface Lodging {
   _id: string
-  name: string
+  name_en: string
+  name_fr: string
   type: 'hotel' | 'bnb' | 'camping' | 'cottage'
   url?: string
   description_en?: string
   description_fr?: string
   photo?: SanityImage
+  promo?: boolean
+  officialPartner?: boolean
+  order?: number
+}
+
+export interface Shopping {
+  _id: string
+  name_en: string
+  name_fr: string
+  type?: 'boutique' | 'gallery' | 'market' | 'giftShop' | 'other'
+  url?: string
+  description_en?: string
+  description_fr?: string
+  photo?: SanityImage
+  promo?: boolean
+  officialPartner?: boolean
+  order?: number
+}
+
+export interface Activity {
+  _id: string
+  name_en: string
+  name_fr: string
+  type?: 'outdoor' | 'culture' | 'wellness' | 'sports' | 'other'
+  url?: string
+  description_en?: string
+  description_fr?: string
+  photo?: SanityImage
+  promo?: boolean
+  officialPartner?: boolean
+  order?: number
 }
 
 export interface Dining {
   _id: string
-  name: string
+  name_en: string
+  name_fr: string
   url?: string
   description_en?: string
   description_fr?: string
-  cuisineType?: string
+  cuisineType_en?: string
+  cuisineType_fr?: string
   photo?: SanityImage
+  promo?: boolean
+  officialPartner?: boolean
+  order?: number
 }
 
 export interface TeamMember {
@@ -220,6 +302,10 @@ export interface GalleryImage {
 export interface FestivalPageData {
   _id: string
   heroImage?: SanityImage
+  heroTitle_en?: string
+  heroTitle_fr?: string
+  heroSubtitle_en?: string
+  heroSubtitle_fr?: string
   mission_fr?: PortableTextBlock[]
   mission_en?: PortableTextBlock[]
   story_fr?: PortableTextBlock[]
@@ -231,6 +317,10 @@ export interface FestivalPageData {
 export interface TeamPageData {
   _id: string
   heroImage?: SanityImage
+  heroTitle_en?: string
+  heroTitle_fr?: string
+  heroSubtitle_en?: string
+  heroSubtitle_fr?: string
   joinAdventure_fr?: PortableTextBlock[]
   joinAdventure_en?: PortableTextBlock[]
   boardMembers?: TeamMember[]
@@ -242,18 +332,42 @@ export interface TeamPageData {
 export interface VisitPageData {
   _id: string
   heroImage?: SanityImage
+  heroTitle_en?: string
+  heroTitle_fr?: string
+  heroSubtitle_en?: string
+  heroSubtitle_fr?: string
   mapEmbedUrl?: string
   gettingThere_fr?: PortableTextBlock[]
   gettingThere_en?: PortableTextBlock[]
   whereToStay_fr?: PortableTextBlock[]
   whereToStay_en?: PortableTextBlock[]
-  makeAWeekend_fr?: PortableTextBlock[]
-  makeAWeekend_en?: PortableTextBlock[]
+  whereToEat_fr?: PortableTextBlock[]
+  whereToEat_en?: PortableTextBlock[]
+  whereToShop_fr?: PortableTextBlock[]
+  whereToShop_en?: PortableTextBlock[]
+  thingsToDo_fr?: PortableTextBlock[]
+  thingsToDo_en?: PortableTextBlock[]
+  showLodging?: boolean
+  showDining?: boolean
+  showShopping?: boolean
+  showActivities?: boolean
+}
+
+export interface VisitPageResult {
+  visitPage: VisitPageData | null
+  lodging: Lodging[]
+  dining: Dining[]
+  shopping: Shopping[]
+  activities: Activity[]
 }
 
 export interface MediaKitPageData {
   _id: string
   heroImage?: SanityImage
+  heroTitle_en?: string
+  heroTitle_fr?: string
+  heroSubtitle_en?: string
+  heroSubtitle_fr?: string
   press_fr?: PortableTextBlock[]
   press_en?: PortableTextBlock[]
   mediaKitDescription_fr?: PortableTextBlock[]
@@ -264,6 +378,10 @@ export interface MediaKitPageData {
 export interface GetInvolvedPageData {
   _id: string
   heroImage?: SanityImage
+  heroTitle_en?: string
+  heroTitle_fr?: string
+  heroSubtitle_en?: string
+  heroSubtitle_fr?: string
   friendTitle_fr?: string
   friendTitle_en?: string
   friendDescription_fr?: string
@@ -310,9 +428,36 @@ export interface GetInvolvedPageData {
   volunteerBody_en?: PortableTextBlock[]
 }
 
+export interface ProgramPageData {
+  _id: string
+  heroImage?: SanityImage
+  heroTitle_en?: string
+  heroTitle_fr?: string
+  heroSubtitle_en?: string
+  heroSubtitle_fr?: string
+  edition?: Edition
+  maxColumns?: number
+  mergeThreshold?: number
+  testDateTime?: string
+}
+
+export interface ProgramColumn {
+  days: ProgramDay[]
+}
+
+export interface NewsPageData {
+  _id: string
+  heroImage?: SanityImage
+  heroTitle_en?: string
+  heroTitle_fr?: string
+  heroSubtitle_en?: string
+  heroSubtitle_fr?: string
+}
+
 // Aggregated homepage data type
 export interface HomepageData {
   edition: Edition | null
+  editionId: string | null
   featuredEvents: Event[]
   allEvents: ProgramEvent[]
   latestNews: NewsArticle[]

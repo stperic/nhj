@@ -1,8 +1,10 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
+import { BookIcon } from '@sanity/icons'
 
 export default defineType({
   name: 'edition',
   title: 'Edition',
+  icon: BookIcon,
   type: 'document',
   fields: [
     defineField({
@@ -22,13 +24,6 @@ export default defineType({
       title: 'End Date',
       type: 'date',
       validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'live',
-      title: 'Live',
-      description: 'Show artists and schedule publicly',
-      type: 'boolean',
-      initialValue: false,
     }),
     defineField({
       name: 'archive',

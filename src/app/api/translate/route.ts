@@ -26,10 +26,11 @@ export async function POST(request: NextRequest) {
   }
 
   const body = await request.json()
-  const { texts, sourceLang, targetLang } = body as {
+  const { texts, sourceLang, targetLang, context } = body as {
     texts: string[]
     sourceLang: 'EN' | 'FR'
     targetLang: 'FR' | 'EN'
+    context?: string
   }
 
   if (!texts?.length || !sourceLang || !targetLang) {
@@ -39,12 +40,22 @@ export async function POST(request: NextRequest) {
     )
   }
 
+  // Default context nudges DeepL toward Quebec French and festival tone
+  const defaultContext =
+    'This text is for a jazz music festival website in North Hatley, Quebec, Canada. ' +
+    'Use Canadian French (québécois) when translating to French. ' +
+    'Keep a warm, welcoming, and culturally appropriate tone.'
+
   const params = new URLSearchParams()
   for (const text of texts) {
     params.append('text', text)
   }
   params.append('source_lang', sourceLang)
   params.append('target_lang', targetLang)
+  params.append('context', context || defaultContext)
+  params.append('formality', 'prefer_less')
+  params.append('model_type', 'quality_optimized')
+  params.append('preserve_formatting', '1')
 
   const res = await fetch('https://api-free.deepl.com/v2/translate', {
     method: 'POST',

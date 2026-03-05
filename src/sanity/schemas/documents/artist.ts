@@ -1,8 +1,10 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
+import { MicrophoneIcon } from '@sanity/icons'
 
 export default defineType({
   name: 'artist',
   title: 'Artist',
+  icon: MicrophoneIcon,
   type: 'document',
   fields: [
     defineField({

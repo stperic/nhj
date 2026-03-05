@@ -7,6 +7,7 @@ import { FestivalStory } from '@/components/about/festival-story'
 import { ImageGallery } from '@/components/shared/image-gallery'
 import { createMetadata } from '@/lib/metadata'
 import { getFestivalPageData } from '@/sanity/fetchers'
+import { localizedField } from '@/lib/localize'
 
 export async function generateMetadata() {
   const locale = (await getLocale()) as 'en' | 'fr'
@@ -37,8 +38,8 @@ export default async function FestivalPage() {
         <PageHero
           heroImage={data?.heroImage}
           fallbackImage="/images/AboutUs.jpg"
-          title={t('heroTitle')}
-          subtitle={t('heroSubtitle')}
+          title={localizedField(data ?? {}, 'heroTitle', locale) || t('heroTitle')}
+          subtitle={localizedField(data ?? {}, 'heroSubtitle', locale) || t('heroSubtitle')}
         />
         <FestivalMission content={missionContent} />
         <FestivalStory content={storyContent} image={data?.storyImage} />

@@ -5,14 +5,22 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useTranslations, useLocale } from 'next-intl'
 import Image from 'next/image'
 import { SanityImage } from '@/components/shared/sanity-image'
+import { fileUrl } from '@/sanity/image'
 import { localizedField } from '@/lib/localize'
-import type { HeroSlide } from '@/types/sanity'
+import { PortableText } from '@portabletext/react'
+import type { PortableTextBlock } from '@portabletext/types'
+import type { HeroSlide, HeroButton } from '@/types/sanity'
 import { cn } from '@/lib/utils'
 
 interface HeroCarouselProps {
   slides?: HeroSlide[]
+  buttons?: HeroButton[]
   autoplay?: boolean
   transitionInterval?: number
+  defaultHeading_en?: string
+  defaultHeading_fr?: string
+  defaultSubheading_en?: string
+  defaultSubheading_fr?: string
 }
 
 function usePrefersReducedMotion() {
@@ -29,15 +37,28 @@ function usePrefersReducedMotion() {
   return prefersReducedMotion
 }
 
-export function HeroCarousel({ slides, autoplay = true, transitionInterval = 5 }: HeroCarouselProps) {
+export function HeroCarousel({
+  slides,
+  buttons,
+  autoplay = true,
+  transitionInterval = 5,
+  defaultHeading_en,
+  defaultHeading_fr,
+  defaultSubheading_en,
+  defaultSubheading_fr,
+}: HeroCarouselProps) {
   const t = useTranslations('a11y')
   const locale = useLocale() as 'en' | 'fr'
   const safeSlides = slides ?? []
-  const intervalMs = transitionInterval * 1000
+  const defaultMs = (transitionInterval ?? 5) * 1000
   const [current, setCurrent] = useState(0)
-  const [isPlaying, setIsPlaying] = useState(autoplay)
+  const [isPlaying, setIsPlaying] = useState(autoplay ?? true)
+  const [isMuted, setIsMuted] = useState(true)
   const prefersReducedMotion = usePrefersReducedMotion()
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
+
+  const slideCount = safeSlides.length
+  const currentSlideHasVideo = !!(safeSlides[current]?.video?.asset || safeSlides[current]?.videoUrl)
+  const isFullVideo = currentSlideHasVideo && safeSlides[current]?.duration === 0
 
   const goToSlide = useCallback(
     (index: number) => {
@@ -46,38 +67,33 @@ export function HeroCarousel({ slides, autoplay = true, transitionInterval = 5 }
     []
   )
 
-  const startAutoplay = useCallback(() => {
-    if (prefersReducedMotion || safeSlides.length <= 1) return
-    intervalRef.current = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % safeSlides.length)
-    }, intervalMs)
-  }, [prefersReducedMotion, safeSlides.length, intervalMs])
+  const advanceSlide = useCallback(() => {
+    setCurrent((prev) => (prev + 1) % slideCount)
+  }, [slideCount])
 
-  const stopAutoplay = useCallback(() => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current)
-      intervalRef.current = null
-    }
-  }, [])
-
+  // Auto-advance: skip interval when current slide is a full-video slide (onEnded handles it)
   useEffect(() => {
-    if (isPlaying && !prefersReducedMotion) {
-      startAutoplay()
-    } else {
-      stopAutoplay()
-    }
-    return () => stopAutoplay()
-  }, [isPlaying, prefersReducedMotion, startAutoplay, stopAutoplay])
+    if (!isPlaying || prefersReducedMotion || slideCount <= 1 || isFullVideo) return
+    const interval = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % slideCount)
+    }, defaultMs)
+    return () => clearInterval(interval)
+  }, [isPlaying, prefersReducedMotion, slideCount, defaultMs, isFullVideo])
 
   if (safeSlides.length === 0) {
     return <FallbackHero locale={locale} />
   }
 
+  const defaultHeading = locale === 'fr' ? defaultHeading_fr : defaultHeading_en
+  const defaultSubheading = locale === 'fr' ? defaultSubheading_fr : defaultSubheading_en
+
   // Reduced motion: show only the first slide, no animation
   if (prefersReducedMotion) {
     const slide = safeSlides[0]
-    const heading = localizedField(slide as unknown as Record<string, unknown>, 'heading', locale)
-    const subheading = localizedField(slide as unknown as Record<string, unknown>, 'subheading', locale)
+    const heading = localizedField(slide as unknown as Record<string, unknown>, 'heading', locale) || defaultHeading
+    const subheading = localizedField(slide as unknown as Record<string, unknown>, 'subheading', locale) || defaultSubheading
+    const caption = localizedField(slide as unknown as Record<string, unknown>, 'caption', locale) as unknown as PortableTextBlock[] | undefined
+    const captionColor = slide.captionColor
 
     return (
       <section className="relative h-[80vh] max-h-[750px] w-full overflow-hidden">
@@ -97,13 +113,25 @@ export function HeroCarousel({ slides, autoplay = true, transitionInterval = 5 }
             )}
           </div>
         </div>
+        <HeroButtons buttons={buttons} locale={locale} />
+        {caption?.length && (
+          <div
+            className="absolute bottom-8 right-4 flex items-center h-8 text-sm drop-shadow-sm text-right [&_a]:underline"
+            style={{ color: captionColor || 'rgba(255,255,255,0.5)' }}
+          >
+            <PortableText value={caption} />
+          </div>
+        )}
       </section>
     )
   }
 
   const slide = safeSlides[current]
-  const heading = localizedField(slide as unknown as Record<string, unknown>, 'heading', locale)
-  const subheading = localizedField(slide as unknown as Record<string, unknown>, 'subheading', locale)
+  const heading = localizedField(slide as unknown as Record<string, unknown>, 'heading', locale) || defaultHeading
+  const subheading = localizedField(slide as unknown as Record<string, unknown>, 'subheading', locale) || defaultSubheading
+  const caption = localizedField(slide as unknown as Record<string, unknown>, 'caption', locale) as unknown as PortableTextBlock[] | undefined
+  const captionColor = slide.captionColor
+  const isVideo = !!(slide.video?.asset || slide.videoUrl)
 
   return (
     <section
@@ -120,7 +148,7 @@ export function HeroCarousel({ slides, autoplay = true, transitionInterval = 5 }
           exit={{ opacity: 0 }}
           transition={{ duration: 0.8, ease: 'easeInOut' }}
         >
-          <SlideMedia slide={slide} priority={current === 0} />
+          <SlideMedia slide={slide} priority={current === 0} muted={isMuted} onEnded={isFullVideo ? advanceSlide : undefined} />
         </motion.div>
       </AnimatePresence>
 
@@ -151,6 +179,26 @@ export function HeroCarousel({ slides, autoplay = true, transitionInterval = 5 }
           </div>
         </motion.div>
       </AnimatePresence>
+
+      {/* Hero overlay buttons — left side */}
+      <HeroButtons buttons={buttons} locale={locale} />
+
+      {/* Caption — bottom right, above controls */}
+      {caption?.length && (
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`caption-${current}`}
+            className="absolute bottom-8 right-4 flex items-center h-8 text-sm drop-shadow-sm text-right [&_a]:underline sm:right-6"
+            style={{ color: captionColor || 'rgba(255,255,255,0.5)' }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4, delay: 0.4 }}
+          >
+            <PortableText value={caption} />
+          </motion.div>
+        </AnimatePresence>
+      )}
 
       {/* Scroll hint on mobile */}
       <div className="absolute bottom-2 left-0 right-0 flex justify-center md:hidden pointer-events-none" aria-hidden="true">
@@ -196,9 +244,63 @@ export function HeroCarousel({ slides, autoplay = true, transitionInterval = 5 }
               <PlayIcon className="h-4 w-4" />
             )}
           </button>
+
+          {/* Mute/Unmute button (only for video slides) */}
+          {isVideo && (
+            <button
+              onClick={() => setIsMuted((m) => !m)}
+              aria-label={isMuted ? t('unmuteVideo') : t('muteVideo')}
+              className="ml-1 flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-colors hover:bg-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              {isMuted ? (
+                <SoundOffIcon className="h-4 w-4" />
+              ) : (
+                <SoundOnIcon className="h-4 w-4" />
+              )}
+            </button>
+          )}
         </div>
       )}
     </section>
+  )
+}
+
+function HeroButtons({ buttons, locale }: { buttons?: HeroButton[]; locale: 'en' | 'fr' }) {
+  const visibleButtons = buttons?.filter((btn) => btn.visible !== false)
+  if (!visibleButtons || visibleButtons.length === 0) return null
+
+  return (
+    <div className="absolute bottom-24 left-4 z-10 flex flex-col gap-3 sm:left-8 md:bottom-28 md:left-12">
+      {visibleButtons.map((btn) => {
+        const label = locale === 'fr' ? btn.label_fr : btn.label_en
+        const url = locale === 'fr' ? btn.url_fr : btn.url_en
+        const customStyle: React.CSSProperties = {}
+        if (btn.color) customStyle.backgroundColor = btn.color
+        if (btn.textColor) customStyle.color = btn.textColor
+
+        return (
+          <a
+            key={btn._key}
+            href={url}
+            target={url.startsWith('http') ? '_blank' : undefined}
+            rel={url.startsWith('http') ? 'noopener noreferrer' : undefined}
+            className="inline-flex items-center gap-2 rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-white shadow-lg transition-all hover:scale-105 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
+            style={Object.keys(customStyle).length > 0 ? customStyle : undefined}
+          >
+            {label}
+            <ExternalArrowIcon className="h-3.5 w-3.5" />
+          </a>
+        )
+      })}
+    </div>
+  )
+}
+
+function ExternalArrowIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+    </svg>
   )
 }
 
@@ -215,6 +317,7 @@ const FALLBACK_MEDIA = [
 function FallbackHero({ locale }: { locale: 'en' | 'fr' }) {
   const [current, setCurrent] = useState(0)
   const [isPlaying, setIsPlaying] = useState(true)
+  const [isMuted, setIsMuted] = useState(true)
   const prefersReducedMotion = usePrefersReducedMotion()
   const t = useTranslations('a11y')
 
@@ -227,6 +330,7 @@ function FallbackHero({ locale }: { locale: 'en' | 'fr' }) {
   }, [isPlaying, prefersReducedMotion])
 
   const media = FALLBACK_MEDIA[current]
+  const isVideo = media.type === 'video'
 
   return (
     <section className="relative flex h-[80vh] max-h-[750px] w-full items-center justify-center overflow-hidden">
@@ -244,7 +348,7 @@ function FallbackHero({ locale }: { locale: 'en' | 'fr' }) {
             <video
               src={media.src}
               autoPlay
-              muted
+              muted={isMuted}
               loop
               playsInline
               preload="metadata"
@@ -293,7 +397,7 @@ function FallbackHero({ locale }: { locale: 'en' | 'fr' }) {
         </motion.div>
       </div>
 
-      {/* Dot indicators + pause button */}
+      {/* Dot indicators + pause + mute buttons */}
       <div className="absolute bottom-8 left-0 right-0 flex items-center justify-center gap-4 z-10">
         <div className="flex items-center gap-2">
           {FALLBACK_MEDIA.map((_, index) => (
@@ -321,21 +425,55 @@ function FallbackHero({ locale }: { locale: 'en' | 'fr' }) {
             <PlayIcon className="h-4 w-4" />
           )}
         </button>
+        {isVideo && (
+          <button
+            onClick={() => setIsMuted((m) => !m)}
+            aria-label={isMuted ? t('unmuteVideo') : t('muteVideo')}
+            className="ml-1 flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-colors hover:bg-white/30"
+          >
+            {isMuted ? (
+              <SoundOffIcon className="h-4 w-4" />
+            ) : (
+              <SoundOnIcon className="h-4 w-4" />
+            )}
+          </button>
+        )}
       </div>
     </section>
   )
 }
 
-function SlideMedia({ slide, priority }: { slide: HeroSlide; priority?: boolean }) {
-  if (slide.mediaType === 'video' && slide.videoUrl) {
+function SlideMedia({ slide, priority, muted = true, onEnded }: { slide: HeroSlide; priority?: boolean; muted?: boolean; onEnded?: () => void }) {
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  // Ensure muted + autoplay work reliably across browsers
+  useEffect(() => {
+    const el = videoRef.current
+    if (!el) return
+    el.muted = muted
+    el.play().catch(() => {
+      // Browser blocked autoplay — mute and retry
+      el.muted = true
+      el.play().catch(() => {})
+    })
+  }, [muted])
+
+  // Resolve video URL: new file field takes precedence, fall back to legacy videoUrl
+  const videoSrc = slide.video?.asset?._ref
+    ? fileUrl(slide.video.asset._ref)
+    : slide.videoUrl
+
+  if (videoSrc) {
     return (
       <video
-        src={slide.videoUrl}
+        ref={videoRef}
+        src={videoSrc}
         autoPlay
         muted
-        loop
+        loop={!onEnded}
         playsInline
         preload="metadata"
+        onEnded={onEnded}
         className="absolute inset-0 h-full w-full object-cover"
       />
     )
@@ -370,6 +508,22 @@ function PlayIcon({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M8 5v14l11-7z" />
+    </svg>
+  )
+}
+
+function SoundOnIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0014 8.5v7a4.49 4.49 0 002.5-3.5zM14 3.23v2.06a6.51 6.51 0 010 13.42v2.06A8.51 8.51 0 0014 3.23z" />
+    </svg>
+  )
+}
+
+function SoundOffIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M16.5 12A4.5 4.5 0 0014 8.5v2.09l2.44 2.44c.03-.17.06-.34.06-.53zm2.5 0a6.5 6.5 0 01-.54 2.6l1.54 1.54A8.46 8.46 0 0021 12a8.51 8.51 0 00-7-8.77v2.06A6.51 6.51 0 0119 12zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.46 8.46 0 003.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" />
     </svg>
   )
 }

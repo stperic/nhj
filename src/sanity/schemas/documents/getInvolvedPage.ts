@@ -1,9 +1,12 @@
-import { defineType, defineField } from 'sanity'
+import { defineType, defineField, defineArrayMember } from 'sanity'
+import { HeartIcon } from '@sanity/icons'
+import { heroFields } from '../shared/heroFields'
 
 export default defineType({
   name: 'getInvolvedPage',
   title: 'Get Involved',
   type: 'document',
+  icon: HeartIcon,
   fieldsets: [
     { name: 'hero', title: 'Hero' },
     { name: 'friend', title: 'Friends of the Festival' },
@@ -17,13 +20,7 @@ export default defineType({
     },
   },
   fields: [
-    defineField({
-      name: 'heroImage',
-      title: 'Image hero',
-      type: 'image',
-      options: { hotspot: true },
-      fieldset: 'hero',
-    }),
+    ...heroFields,
     defineField({
       name: 'friendTitle_fr',
       title: 'Titre (français)',
@@ -85,14 +82,14 @@ export default defineType({
       name: 'friendBody_fr',
       title: 'Contenu détaillé (français)',
       type: 'array',
-      of: [{ type: 'block' }],
+      of: [defineArrayMember({ type: 'block' })],
       fieldset: 'friend',
     }),
     defineField({
       name: 'friendBody_en',
       title: 'Detailed content (English)',
       type: 'array',
-      of: [{ type: 'block' }],
+      of: [defineArrayMember({ type: 'block' })],
       fieldset: 'friend',
     }),
     defineField({
@@ -156,14 +153,14 @@ export default defineType({
       name: 'partnerBody_fr',
       title: 'Contenu détaillé (français)',
       type: 'array',
-      of: [{ type: 'block' }],
+      of: [defineArrayMember({ type: 'block' })],
       fieldset: 'partner',
     }),
     defineField({
       name: 'partnerBody_en',
       title: 'Detailed content (English)',
       type: 'array',
-      of: [{ type: 'block' }],
+      of: [defineArrayMember({ type: 'block' })],
       fieldset: 'partner',
     }),
     defineField({
@@ -227,14 +224,14 @@ export default defineType({
       name: 'auctionBody_fr',
       title: 'Contenu détaillé (français)',
       type: 'array',
-      of: [{ type: 'block' }],
+      of: [defineArrayMember({ type: 'block' })],
       fieldset: 'auction',
     }),
     defineField({
       name: 'auctionBody_en',
       title: 'Detailed content (English)',
       type: 'array',
-      of: [{ type: 'block' }],
+      of: [defineArrayMember({ type: 'block' })],
       fieldset: 'auction',
     }),
     defineField({
@@ -298,14 +295,14 @@ export default defineType({
       name: 'volunteerBody_fr',
       title: 'Contenu détaillé (français)',
       type: 'array',
-      of: [{ type: 'block' }],
+      of: [defineArrayMember({ type: 'block' })],
       fieldset: 'volunteer',
     }),
     defineField({
       name: 'volunteerBody_en',
       title: 'Detailed content (English)',
       type: 'array',
-      of: [{ type: 'block' }],
+      of: [defineArrayMember({ type: 'block' })],
       fieldset: 'volunteer',
     }),
   ],

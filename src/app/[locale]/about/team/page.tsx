@@ -8,6 +8,7 @@ import { TeamFounders } from '@/components/about/team-founders'
 import { ImageGallery } from '@/components/shared/image-gallery'
 import { createMetadata } from '@/lib/metadata'
 import { getTeamPageData } from '@/sanity/fetchers'
+import { localizedField } from '@/lib/localize'
 
 export async function generateMetadata() {
   const locale = (await getLocale()) as 'en' | 'fr'
@@ -38,8 +39,8 @@ export default async function TeamPage() {
         <PageHero
           heroImage={data?.heroImage}
           fallbackImage="/images/Membres.jpg"
-          title={t('heroTitle')}
-          subtitle={t('heroSubtitle')}
+          title={localizedField(data ?? {}, 'heroTitle', locale) || t('heroTitle')}
+          subtitle={localizedField(data ?? {}, 'heroSubtitle', locale) || t('heroSubtitle')}
         />
         <TeamJoin content={joinContent} />
         <TeamBoard members={data?.boardMembers} />

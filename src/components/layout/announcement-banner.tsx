@@ -3,10 +3,10 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import NextLink from 'next/link'
-import { cn } from '@/lib/utils'
 import { useAnnouncementBanner } from './announcement-context'
 
 const STORAGE_KEY = 'announcement-dismissed'
+const DEFAULT_BG = '#c9942e' // gold
 
 function hashMessage(msg: string): string {
   let hash = 0
@@ -16,27 +16,14 @@ function hashMessage(msg: string): string {
   return String(hash)
 }
 
-export type BannerStyle = 'gold' | 'navy' | 'urgent'
-
 interface AnnouncementBannerProps {
   message: string
   link?: string
-  style?: BannerStyle
+  color?: string
+  textColor?: string
 }
 
-const styleClasses: Record<BannerStyle, string> = {
-  gold: 'bg-gold-500 text-white',
-  navy: 'bg-navy-800 text-cream',
-  urgent: 'bg-red-600 text-white',
-}
-
-const dismissClasses: Record<BannerStyle, string> = {
-  gold: 'text-white/70 hover:bg-white/20 hover:text-white',
-  navy: 'text-cream/70 hover:bg-white/15 hover:text-cream',
-  urgent: 'text-white/70 hover:bg-white/20 hover:text-white',
-}
-
-export function AnnouncementBanner({ message, link, style = 'gold' }: AnnouncementBannerProps) {
+export function AnnouncementBanner({ message, link, color, textColor }: AnnouncementBannerProps) {
   const [visible, setVisible] = useState(false)
   const bannerRef = useRef<HTMLDivElement>(null)
   const { setHeight } = useAnnouncementBanner()
@@ -100,20 +87,15 @@ export function AnnouncementBanner({ message, link, style = 'gold' }: Announceme
           className="fixed top-0 left-1/2 z-40 w-full max-w-7xl -translate-x-1/2 overflow-hidden"
         >
           <div
-            className={cn(
-              'relative px-10 py-2.5 text-center text-sm font-medium',
-              styleClasses[style]
-            )}
+            className="relative px-10 py-2.5 text-center text-sm font-medium"
+            style={{ backgroundColor: color || DEFAULT_BG, color: textColor || '#ffffff' }}
           >
             {content}
 
             <button
               onClick={dismiss}
               aria-label="Dismiss announcement"
-              className={cn(
-                'absolute right-3 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full transition-colors',
-                dismissClasses[style]
-              )}
+              className="absolute right-3 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full opacity-70 transition-opacity hover:opacity-100"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"

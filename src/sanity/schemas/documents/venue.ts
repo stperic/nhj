@@ -1,8 +1,10 @@
 import { defineField, defineType } from 'sanity'
+import { MarkerIcon } from '@sanity/icons'
 
 export default defineType({
   name: 'venue',
   title: 'Venue',
+  icon: MarkerIcon,
   type: 'document',
   fields: [
     defineField({

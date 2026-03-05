@@ -1,13 +1,21 @@
 import { defineField, defineType } from 'sanity'
+import { LemonIcon } from '@sanity/icons'
 
 export default defineType({
   name: 'dining',
   title: 'Dining',
+  icon: LemonIcon,
   type: 'document',
   fields: [
     defineField({
-      name: 'name',
-      title: 'Name',
+      name: 'name_en',
+      title: 'Name (English)',
+      type: 'string',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'name_fr',
+      title: 'Name (French)',
       type: 'string',
       validation: (Rule) => Rule.required(),
     }),
@@ -27,8 +35,13 @@ export default defineType({
       type: 'text',
     }),
     defineField({
-      name: 'cuisineType',
-      title: 'Cuisine Type',
+      name: 'cuisineType_en',
+      title: 'Cuisine Type (English)',
+      type: 'string',
+    }),
+    defineField({
+      name: 'cuisineType_fr',
+      title: 'Cuisine Type (French)',
       type: 'string',
     }),
     defineField({
@@ -36,11 +49,29 @@ export default defineType({
       title: 'Photo',
       type: 'image',
     }),
+    defineField({
+      name: 'promo',
+      title: 'Promo',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
+      name: 'officialPartner',
+      title: 'Official Partner',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
+      name: 'order',
+      title: 'Order',
+      type: 'number',
+      description: 'Manual sort order (lower numbers first). Default sorting: Official Partners → Promo → Rest, then by this number, then alphabetical.',
+    }),
   ],
   preview: {
     select: {
-      title: 'name',
-      subtitle: 'cuisineType',
+      title: 'name_fr',
+      subtitle: 'name_en',
       media: 'photo',
     },
   },

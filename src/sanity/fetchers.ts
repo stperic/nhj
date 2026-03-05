@@ -7,27 +7,32 @@ import {
   GET_INVOLVED_PAGE_QUERY,
   HOMEPAGE_QUERY,
   PROGRAM_PAGE_QUERY,
+  NEWS_PAGE_QUERY,
   SITE_SETTINGS_QUERY,
   ALL_NEWS_QUERY,
   PROMOTED_NEWS_QUERY,
   SHOWCASE_NEWS_QUERY,
   NEWS_ARTICLE_BY_SLUG_QUERY,
+  EVENT_DETAIL_QUERY,
 } from './queries'
 import type {
   FestivalPageData,
   TeamPageData,
-  VisitPageData,
+  VisitPageResult,
   MediaKitPageData,
   GetInvolvedPageData,
   HomepageData,
   SiteSettings,
   NewsArticle,
+  NewsPageData,
+  ProgramPageData,
   ProgramEvent,
-  Edition,
+  EventDetail,
 } from '@/types/sanity'
 
 const EMPTY_HOMEPAGE: HomepageData = {
   edition: null,
+  editionId: null,
   featuredEvents: [],
   allEvents: [],
   latestNews: [],
@@ -49,17 +54,29 @@ export async function getHomepageData(): Promise<HomepageData> {
 
 export async function getProgramPageData(): Promise<{
   events: ProgramEvent[]
-  edition: Edition | null
+  programPage: ProgramPageData | null
 }> {
   try {
     const { data } = await sanityFetch({
       query: PROGRAM_PAGE_QUERY,
     })
-    const result = data as { events: ProgramEvent[]; edition: Edition | null } | null
-    return { events: result?.events ?? [], edition: result?.edition ?? null }
+    const result = data as { events: ProgramEvent[]; programPage: ProgramPageData | null } | null
+    return { events: result?.events ?? [], programPage: result?.programPage ?? null }
   } catch (error) {
     console.error('Failed to fetch program page data:', error)
-    return { events: [], edition: null }
+    return { events: [], programPage: null }
+  }
+}
+
+export async function getNewsPageData(): Promise<NewsPageData | null> {
+  try {
+    const { data } = await sanityFetch({
+      query: NEWS_PAGE_QUERY,
+    })
+    return data as NewsPageData | null
+  } catch (error) {
+    console.error('Failed to fetch news page data:', error)
+    return null
   }
 }
 
@@ -87,15 +104,22 @@ export async function getTeamPageData(): Promise<TeamPageData | null> {
   }
 }
 
-export async function getVisitPageData(): Promise<VisitPageData | null> {
+export async function getVisitPageData(): Promise<VisitPageResult> {
   try {
     const { data } = await sanityFetch({
       query: VISIT_PAGE_QUERY,
     })
-    return data as VisitPageData | null
+    const result = data as VisitPageResult | null
+    return {
+      visitPage: result?.visitPage ?? null,
+      lodging: result?.lodging ?? [],
+      dining: result?.dining ?? [],
+      shopping: result?.shopping ?? [],
+      activities: result?.activities ?? [],
+    }
   } catch (error) {
     console.error('Failed to fetch visit page data:', error)
-    return null
+    return { visitPage: null, lodging: [], dining: [], shopping: [], activities: [] }
   }
 }
 
@@ -169,6 +193,19 @@ export async function getShowcaseNews(): Promise<NewsArticle[]> {
   } catch (error) {
     console.error('Failed to fetch showcase news:', error)
     return []
+  }
+}
+
+export async function getEventDetail(eventId: string): Promise<EventDetail | null> {
+  try {
+    const { data } = await sanityFetch({
+      query: EVENT_DETAIL_QUERY,
+      params: { eventId },
+    })
+    return data as EventDetail | null
+  } catch (error) {
+    console.error('Failed to fetch event detail:', error)
+    return null
   }
 }
 

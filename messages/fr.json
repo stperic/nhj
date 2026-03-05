@@ -56,6 +56,8 @@
     "switchLanguage": "Switch to English",
     "pauseCarousel": "Mettre le carrousel en pause",
     "playCarousel": "Reprendre le carrousel",
+    "muteVideo": "Couper le son",
+    "unmuteVideo": "Activer le son",
     "free": "Gratuit",
     "paid": "Payant"
   },
@@ -92,7 +94,9 @@
     "mapTitle": "Nous trouver",
     "gettingThereTitle": "S'y rendre",
     "whereToStayTitle": "Où dormir",
-    "makeAWeekendTitle": "Faites-en un weekend"
+    "whereToEatTitle": "Où manger",
+    "whereToShopTitle": "Où magasiner",
+    "thingsToDoTitle": "Quoi faire"
   },
   "mediaKit": {
     "heroTitle": "Kit média",
@@ -122,7 +126,13 @@
     "soldOutSoon": "Presque complet",
     "soldOut": "Complet",
     "buyTickets": "Acheter des billets",
-    "previousEditions": "Éditions précédentes"
+    "previousEditions": "Éditions précédentes",
+    "backToProgram": "Retour à la programmation",
+    "aboutEvent": "À propos de cet événement",
+    "artists": "Artistes",
+    "venue": "Lieu",
+    "eventNotFound": "Événement introuvable",
+    "eventNotFoundMessage": "Cet événement n'existe pas ou a été supprimé."
   },
   "archives": {
     "heroTitle": "Éditions précédentes",

@@ -37,14 +37,20 @@ const DEFAULT_SECTIONS = [
 export async function generateMetadata() {
   const locale = (await getLocale()) as 'en' | 'fr'
 
-  return createMetadata({
-    title: locale === 'fr' ? 'Accueil' : 'Home',
+  const meta = createMetadata({
+    title: locale === 'fr' ? 'Festival de Jazz de North Hatley' : 'North Hatley Jazz Festival',
     description:
       locale === 'fr'
         ? 'Festival de jazz annuel à North Hatley, Québec. Concerts, artistes et ambiance unique au bord du lac Massawippi.'
         : 'Annual jazz festival in North Hatley, Quebec. Concerts, artists, and a unique atmosphere on the shores of Lake Massawippi.',
     locale,
   })
+  return {
+    ...meta,
+    title: {
+      absolute: locale === 'fr' ? 'Festival de Jazz de North Hatley' : 'North Hatley Jazz Festival',
+    },
+  }
 }
 
 function renderSection(
@@ -73,14 +79,14 @@ function renderSection(
         />
       ) : null
     case 'artists': {
-      if (!data.edition?.live) return null
+      if (!data.editionId) return null
       const uniqueArtists = extractUniqueArtists(data.allEvents)
       return uniqueArtists.length > 0 ? (
         <ArtistSlider key={key} artists={uniqueArtists} />
       ) : null
     }
     case 'program': {
-      if (!data.edition?.live) return null
+      if (!data.editionId) return null
       const programDays = groupEventsByDay(data.allEvents)
       return programDays.length > 0 ? (
         <ProgramCta key={key} days={programDays} />
@@ -150,8 +156,13 @@ export default async function HomePage() {
       <main>
         <HeroCarousel
           slides={data.siteSettings?.heroSlides}
+          buttons={data.siteSettings?.heroButtons}
           autoplay={data.siteSettings?.heroAutoplay}
           transitionInterval={data.siteSettings?.heroTransitionInterval}
+          defaultHeading_en={data.siteSettings?.heroDefaultHeading_en}
+          defaultHeading_fr={data.siteSettings?.heroDefaultHeading_fr}
+          defaultSubheading_en={data.siteSettings?.heroDefaultSubheading_en}
+          defaultSubheading_fr={data.siteSettings?.heroDefaultSubheading_fr}
         />
         {sections.map((key) =>
           renderSection(key, data, locale, getInvolvedData, showcaseArticles, aboutContent)

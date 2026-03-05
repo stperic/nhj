@@ -1,0 +1,54 @@
+import { defineType, defineField } from 'sanity'
+import { CalendarIcon } from '@sanity/icons'
+import { heroFields } from '../shared/heroFields'
+
+export default defineType({
+  name: 'programPage',
+  title: 'Program Page',
+  type: 'document',
+  icon: CalendarIcon,
+  fieldsets: [
+    { name: 'hero', title: 'Hero' },
+    { name: 'grid', title: 'Program Grid Layout' },
+  ],
+  preview: {
+    prepare() {
+      return { title: 'Program Page / Page programmation' }
+    },
+  },
+  fields: [
+    ...heroFields,
+    defineField({
+      name: 'edition',
+      title: 'Current Edition',
+      description: 'Select the active edition to display on the program page and homepage',
+      type: 'reference',
+      to: [{ type: 'edition' }],
+    }),
+    defineField({
+      name: 'testDateTime',
+      title: 'Test Date/Time',
+      description: 'Override the current time for testing event status (past/live/upcoming). Leave empty to use real time.',
+      type: 'datetime',
+      fieldset: 'grid',
+    }),
+    defineField({
+      name: 'maxColumns',
+      title: 'Max Columns',
+      description: 'Maximum number of day columns on the program grid (default 4)',
+      type: 'number',
+      fieldset: 'grid',
+      initialValue: 4,
+      validation: (Rule) => Rule.min(1).max(6).integer(),
+    }),
+    defineField({
+      name: 'mergeThreshold',
+      title: 'Merge Threshold',
+      description: 'Days with this many events or fewer will be merged into an adjacent column (default 3)',
+      type: 'number',
+      fieldset: 'grid',
+      initialValue: 3,
+      validation: (Rule) => Rule.min(1).max(10).integer(),
+    }),
+  ],
+})

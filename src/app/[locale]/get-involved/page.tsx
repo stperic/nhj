@@ -5,6 +5,7 @@ import { Footer } from '@/components/layout/footer'
 import { PageHero } from '@/components/shared/page-hero'
 import { InvolvementSections } from '@/components/shared/involvement-sections'
 import { createMetadata } from '@/lib/metadata'
+import { localizedField } from '@/lib/localize'
 
 export async function generateMetadata() {
   const locale = (await getLocale()) as 'en' | 'fr'
@@ -32,8 +33,8 @@ export default async function GetInvolvedPage() {
         <PageHero
           heroImage={data?.heroImage}
           fallbackImage="/images/Volunteers.jpg"
-          title={t('heroTitle')}
-          subtitle={t('heroSubtitle')}
+          title={localizedField(data ?? {}, 'heroTitle', locale) || t('heroTitle')}
+          subtitle={localizedField(data ?? {}, 'heroSubtitle', locale) || t('heroSubtitle')}
         />
         <InvolvementSections data={data} locale={locale} />
       </main>

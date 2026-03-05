@@ -1,8 +1,10 @@
 import { defineField, defineType } from 'sanity'
+import { TiersIcon } from '@sanity/icons'
 
 export default defineType({
   name: 'partner',
   title: 'Partner',
+  icon: TiersIcon,
   type: 'document',
   fields: [
     defineField({

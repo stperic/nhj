@@ -1,12 +1,12 @@
 import { groq } from 'next-sanity'
 
 export const HOMEPAGE_QUERY = groq`{
-  "edition": *[_type == "edition"] | order(year desc)[0] {
+  "editionId": *[_type == "programPage"][0].edition._ref,
+  "edition": *[_type == "programPage"][0].edition->{
     _id,
     year,
     startDate,
     endDate,
-    live,
     about_en,
     about_fr,
     galleryImages
@@ -23,6 +23,7 @@ export const HOMEPAGE_QUERY = groq`{
     ticketLabel_fr,
     ticketUrl_en,
     ticketUrl_fr,
+    cancelled,
     ticketStatus,
     venue->{name_en, name_fr},
     artists[]->{name, slug, photo}
@@ -49,7 +50,7 @@ export const HOMEPAGE_QUERY = groq`{
     url,
     tier
   },
-  "allEvents": *[_type == "event" && edition._ref == *[_type == "edition"] | order(year desc)[0]._id] | order(startTime asc) {
+  "allEvents": *[_type == "event" && edition._ref == *[_type == "programPage"][0].edition._ref] | order(startTime asc) {
     _id,
     title_en,
     title_fr,
@@ -61,20 +62,40 @@ export const HOMEPAGE_QUERY = groq`{
     ticketLabel_fr,
     ticketUrl_en,
     ticketUrl_fr,
+    cancelled,
     ticketStatus,
     venue->{name_en, name_fr},
     artists[]->{_id, name, slug, photo, genre_en, genre_fr}
   },
   "siteSettings": *[_type == "siteSettings"][0] {
     _id,
+    heroDefaultHeading_en,
+    heroDefaultHeading_fr,
+    heroDefaultSubheading_en,
+    heroDefaultSubheading_fr,
     heroSlides[] {
       mediaType,
       image,
+      video { asset },
       videoUrl,
       heading_en,
       heading_fr,
       subheading_en,
-      subheading_fr
+      subheading_fr,
+      caption_en,
+      caption_fr,
+      captionColor,
+      duration
+    },
+    heroButtons[] {
+      _key,
+      visible,
+      label_en,
+      label_fr,
+      url_en,
+      url_fr,
+      color,
+      textColor
     },
     heroAutoplay,
     heroTransitionInterval,
@@ -83,7 +104,8 @@ export const HOMEPAGE_QUERY = groq`{
     announcement_fr,
     announcementLink_fr,
     announcementLink_en,
-    announcementStyle,
+    announcementColor,
+    announcementTextColor,
     homepageSections,
     subscribeUrl_en,
     subscribeUrl_fr,
@@ -97,6 +119,10 @@ export const HOMEPAGE_QUERY = groq`{
 export const FESTIVAL_PAGE_QUERY = groq`*[_type == "festivalPage"][0] {
   _id,
   heroImage,
+  heroTitle_en,
+  heroTitle_fr,
+  heroSubtitle_en,
+  heroSubtitle_fr,
   mission_fr,
   mission_en,
   story_fr,
@@ -112,6 +138,10 @@ export const FESTIVAL_PAGE_QUERY = groq`*[_type == "festivalPage"][0] {
 export const TEAM_PAGE_QUERY = groq`*[_type == "teamPage"][0] {
   _id,
   heroImage,
+  heroTitle_en,
+  heroTitle_fr,
+  heroSubtitle_en,
+  heroSubtitle_fr,
   joinAdventure_fr,
   joinAdventure_en,
   boardMembers[] {
@@ -130,21 +160,88 @@ export const TEAM_PAGE_QUERY = groq`*[_type == "teamPage"][0] {
   }
 }`
 
-export const VISIT_PAGE_QUERY = groq`*[_type == "visitPage"][0] {
-  _id,
-  heroImage,
-  mapEmbedUrl,
-  gettingThere_fr,
-  gettingThere_en,
-  whereToStay_fr,
-  whereToStay_en,
-  makeAWeekend_fr,
-  makeAWeekend_en
+export const VISIT_PAGE_QUERY = groq`{
+  "visitPage": *[_type == "visitPage"][0] {
+    _id,
+    heroImage,
+    heroTitle_en,
+    heroTitle_fr,
+    heroSubtitle_en,
+    heroSubtitle_fr,
+    mapEmbedUrl,
+    gettingThere_fr,
+    gettingThere_en,
+    whereToStay_fr,
+    whereToStay_en,
+    whereToEat_fr,
+    whereToEat_en,
+    whereToShop_fr,
+    whereToShop_en,
+    thingsToDo_fr,
+    thingsToDo_en,
+    showLodging,
+    showDining,
+    showShopping,
+    showActivities
+  },
+  "lodging": *[_type == "lodging"] | order(officialPartner desc, promo desc, order asc, name_en asc) {
+    _id,
+    name_en,
+    name_fr,
+    type,
+    url,
+    description_en,
+    description_fr,
+    photo,
+    promo,
+    officialPartner
+  },
+  "dining": *[_type == "dining"] | order(officialPartner desc, promo desc, order asc, name_en asc) {
+    _id,
+    name_en,
+    name_fr,
+    url,
+    description_en,
+    description_fr,
+    cuisineType_en,
+    cuisineType_fr,
+    photo,
+    promo,
+    officialPartner
+  },
+  "shopping": *[_type == "shopping"] | order(officialPartner desc, promo desc, order asc, name_en asc) {
+    _id,
+    name_en,
+    name_fr,
+    type,
+    url,
+    description_en,
+    description_fr,
+    photo,
+    promo,
+    officialPartner
+  },
+  "activities": *[_type == "activity"] | order(officialPartner desc, promo desc, order asc, name_en asc) {
+    _id,
+    name_en,
+    name_fr,
+    type,
+    url,
+    description_en,
+    description_fr,
+    photo,
+    promo,
+    officialPartner
+  }
 }`
 
 export const MEDIA_KIT_PAGE_QUERY = groq`*[_type == "mediaKitPage"][0] {
   _id,
   heroImage,
+  heroTitle_en,
+  heroTitle_fr,
+  heroSubtitle_en,
+  heroSubtitle_fr,
   press_fr,
   press_en,
   mediaKitDescription_fr,
@@ -155,6 +252,10 @@ export const MEDIA_KIT_PAGE_QUERY = groq`*[_type == "mediaKitPage"][0] {
 export const GET_INVOLVED_PAGE_QUERY = groq`*[_type == "getInvolvedPage"][0] {
   _id,
   heroImage,
+  heroTitle_en,
+  heroTitle_fr,
+  heroSubtitle_en,
+  heroSubtitle_fr,
   friendTitle_fr,
   friendTitle_en,
   friendDescription_fr,
@@ -222,7 +323,9 @@ export const PROMOTED_NEWS_QUERY = groq`*[_type == "newsArticle" && promoteToBan
   title_fr,
   slug,
   bannerText_fr,
-  bannerText_en
+  bannerText_en,
+  bannerColor,
+  bannerTextColor
 }`
 
 export const SHOWCASE_NEWS_QUERY = groq`*[_type == "newsArticle" && showcaseOnHomepage == true && archived != true] | order(publishedAt desc) {
@@ -259,16 +362,26 @@ export const NEWS_ARTICLE_BY_SLUG_QUERY = groq`*[_type == "newsArticle" && slug.
 }`
 
 export const PROGRAM_PAGE_QUERY = groq`{
-  "edition": *[_type == "edition"] | order(year desc)[0] {
+  "programPage": *[_type == "programPage"][0] {
     _id,
-    year,
-    startDate,
-    endDate,
-    live,
-    about_en,
-    about_fr
+    heroImage,
+    heroTitle_en,
+    heroTitle_fr,
+    heroSubtitle_en,
+    heroSubtitle_fr,
+    edition->{
+      _id,
+      year,
+      startDate,
+      endDate,
+      about_en,
+      about_fr
+    },
+    maxColumns,
+    mergeThreshold,
+    testDateTime
   },
-  "events": *[_type == "event" && edition._ref == *[_type == "edition"] | order(year desc)[0]._id] | order(startTime asc) {
+  "events": *[_type == "event" && edition._ref == *[_type == "programPage"][0].edition._ref] | order(startTime asc) {
     _id,
     title_en,
     title_fr,
@@ -280,22 +393,90 @@ export const PROGRAM_PAGE_QUERY = groq`{
     ticketLabel_fr,
     ticketUrl_en,
     ticketUrl_fr,
+    cancelled,
     ticketStatus,
     venue->{name_en, name_fr},
     artists[]->{_id, name, slug, photo, genre_en, genre_fr}
   }
 }`
 
+export const EVENT_DETAIL_QUERY = groq`*[_type == "event" && _id == $eventId][0] {
+  _id,
+  title_en,
+  title_fr,
+  description_en,
+  description_fr,
+  startTime,
+  endTime,
+  isFree,
+  price,
+  featured,
+  ticketLabel_en,
+  ticketLabel_fr,
+  ticketUrl_en,
+  ticketUrl_fr,
+  ticketStatus,
+  venue->{
+    _id,
+    name_en,
+    name_fr,
+    slug,
+    address,
+    photo,
+    description_en,
+    description_fr
+  },
+  artists[]->{
+    _id,
+    name,
+    slug,
+    photo,
+    bio_en,
+    bio_fr,
+    genre_en,
+    genre_fr,
+    website,
+    instagram,
+    spotify
+  }
+}`
+
+export const NEWS_PAGE_QUERY = groq`*[_type == "newsPage"][0] {
+  _id,
+  heroImage,
+  heroTitle_en,
+  heroTitle_fr,
+  heroSubtitle_en,
+  heroSubtitle_fr
+}`
+
 export const SITE_SETTINGS_QUERY = groq`*[_type == "siteSettings"][0] {
   _id,
+  heroDefaultHeading_en,
+  heroDefaultHeading_fr,
+  heroDefaultSubheading_en,
+  heroDefaultSubheading_fr,
   heroSlides[] {
     mediaType,
     image,
+    video { asset },
     videoUrl,
     heading_en,
     heading_fr,
     subheading_en,
-    subheading_fr
+    subheading_fr,
+    caption_en,
+    caption_fr,
+    captionColor,
+    duration
+  },
+  heroButtons[] {
+    _key,
+    label_en,
+    label_fr,
+    url_en,
+    url_fr,
+    color
   },
   heroAutoplay,
   heroTransitionInterval,
@@ -305,8 +486,7 @@ export const SITE_SETTINGS_QUERY = groq`*[_type == "siteSettings"][0] {
   announcementLink_fr,
   announcementLink_en,
   announcementStyle,
-  showShowcaseNews,
-  showLatestNews,
+  announcementColor,
   subscribeUrl_en,
   subscribeUrl_fr,
   socialLinks,

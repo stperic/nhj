@@ -5,7 +5,8 @@ import partner from './documents/partner'
 import faqItem from './documents/faqItem'
 import lodging from './documents/lodging'
 import dining from './documents/dining'
-import page from './documents/page'
+import shopping from './documents/shopping'
+import activity from './documents/activity'
 import newsArticle from './documents/newsArticle'
 import edition from './documents/edition'
 import event from './documents/event'
@@ -14,6 +15,8 @@ import teamPage from './documents/teamPage'
 import visitPage from './documents/visitPage'
 import mediaKitPage from './documents/mediaKitPage'
 import getInvolvedPage from './documents/getInvolvedPage'
+import programPage from './documents/programPage'
+import newsPage from './documents/newsPage'
 import heroSlide from './objects/heroSlide'
 import teamMember from './objects/teamMember'
 import galleryImage from './objects/galleryImage'
@@ -26,13 +29,16 @@ export const schemaTypes = [
   visitPage,
   mediaKitPage,
   getInvolvedPage,
+  programPage,
+  newsPage,
   venue,
   artist,
   partner,
   faqItem,
   lodging,
   dining,
-  page,
+  shopping,
+  activity,
   newsArticle,
   edition,
   event,

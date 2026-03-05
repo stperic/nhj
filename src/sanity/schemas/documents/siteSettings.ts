@@ -1,76 +1,206 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
+import { CogIcon } from '@sanity/icons'
 
 export default defineType({
   name: 'siteSettings',
   title: 'Site Settings',
   type: 'document',
+  icon: CogIcon,
+  groups: [
+    { name: 'hero', title: 'Hero', default: true },
+    { name: 'announcement', title: 'Announcement' },
+    { name: 'homepage', title: 'Homepage' },
+    { name: 'contact', title: 'Contact & Social' },
+  ],
   fields: [
+    // ── Hero group ──────────────────────────────────────
+    defineField({
+      name: 'heroDefaultHeading_en',
+      title: 'Default Heading (English)',
+      type: 'string',
+      description: 'Shown on slides that do not have their own heading',
+      group: 'hero',
+    }),
+    defineField({
+      name: 'heroDefaultHeading_fr',
+      title: 'Default Heading (French)',
+      type: 'string',
+      group: 'hero',
+    }),
+    defineField({
+      name: 'heroDefaultSubheading_en',
+      title: 'Default Subheading (English)',
+      type: 'string',
+      description: 'Shown on slides that do not have their own subheading',
+      group: 'hero',
+    }),
+    defineField({
+      name: 'heroDefaultSubheading_fr',
+      title: 'Default Subheading (French)',
+      type: 'string',
+      group: 'hero',
+    }),
+    defineField({
+      name: 'heroSlides',
+      title: 'Slides',
+      description: 'Drag to reorder. Supports images and videos.',
+      type: 'array',
+      of: [defineArrayMember({ type: 'heroSlide' })],
+      group: 'hero',
+    }),
+    defineField({
+      name: 'heroButtons',
+      title: 'Hero Overlay Buttons',
+      description: 'Buttons displayed over the hero banner on the left side. Drag to reorder.',
+      type: 'array',
+      group: 'hero',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'heroButton',
+          fields: [
+            defineField({
+              name: 'visible',
+              title: 'Visible',
+              type: 'boolean',
+              initialValue: true,
+            }),
+            defineField({
+              name: 'label_fr',
+              title: 'Label (French)',
+              type: 'string',
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: 'label_en',
+              title: 'Label (English)',
+              type: 'string',
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: 'url_fr',
+              title: 'Link (French)',
+              type: 'url',
+              validation: (Rule) =>
+                Rule.required().uri({ allowRelative: true, scheme: ['http', 'https', 'mailto'] }),
+            }),
+            defineField({
+              name: 'url_en',
+              title: 'Link (English)',
+              type: 'url',
+              validation: (Rule) =>
+                Rule.required().uri({ allowRelative: true, scheme: ['http', 'https', 'mailto'] }),
+            }),
+            defineField({
+              name: 'color',
+              title: 'Button Background Color',
+              description: 'Optional hex color (e.g. #c9942e). Uses default gold when empty.',
+              type: 'string',
+              validation: (Rule) =>
+                Rule.regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, {
+                  name: 'hex color',
+                  invert: false,
+                }).warning('Must be a valid hex color (e.g. #c9942e)'),
+            }),
+            defineField({
+              name: 'textColor',
+              title: 'Button Text Color',
+              description: 'Optional hex color (e.g. #ffffff). Uses white when empty.',
+              type: 'string',
+              validation: (Rule) =>
+                Rule.regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, {
+                  name: 'hex color',
+                  invert: false,
+                }).warning('Must be a valid hex color (e.g. #ffffff)'),
+            }),
+          ],
+          preview: {
+            select: { title: 'label_fr', subtitle: 'url_fr' },
+          },
+        }),
+      ],
+    }),
+    defineField({
+      name: 'heroAutoplay',
+      title: 'Autoplay',
+      description: 'Auto-advance slides',
+      type: 'boolean',
+      initialValue: true,
+      group: 'hero',
+    }),
+    defineField({
+      name: 'heroTransitionInterval',
+      title: 'Transition Interval (seconds)',
+      description: 'Default time between slides (individual slides can override)',
+      type: 'number',
+      initialValue: 5,
+      validation: (Rule) => Rule.min(2).max(30),
+      group: 'hero',
+    }),
+
+    // ── Announcement group ──────────────────────────────
     defineField({
       name: 'announcementEnabled',
       title: 'Announcement Banner Enabled',
       type: 'boolean',
+      group: 'announcement',
     }),
     defineField({
       name: 'announcement_en',
       title: 'Announcement (English)',
       type: 'string',
+      group: 'announcement',
     }),
     defineField({
       name: 'announcement_fr',
       title: 'Announcement (French)',
       type: 'string',
-    }),
-    defineField({
-      name: 'announcementLink_fr',
-      title: 'Announcement Link (French)',
-      type: 'url',
+      group: 'announcement',
     }),
     defineField({
       name: 'announcementLink_en',
       title: 'Announcement Link (English)',
       type: 'url',
+      group: 'announcement',
     }),
     defineField({
-      name: 'announcementStyle',
-      title: 'Announcement Style',
+      name: 'announcementLink_fr',
+      title: 'Announcement Link (French)',
+      type: 'url',
+      group: 'announcement',
+    }),
+    defineField({
+      name: 'announcementColor',
+      title: 'Banner Background Color',
+      description: 'Optional hex color (e.g. #c9942e). Uses default gold when empty.',
       type: 'string',
-      options: {
-        list: [
-          { title: 'Gold', value: 'gold' },
-          { title: 'Navy', value: 'navy' },
-          { title: 'Urgent (Red)', value: 'urgent' },
-        ],
-        layout: 'radio',
-      },
-      initialValue: 'gold',
+      group: 'announcement',
+      validation: (Rule) =>
+        Rule.regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, {
+          name: 'hex color',
+          invert: false,
+        }).warning('Must be a valid hex color (e.g. #c9942e)'),
     }),
     defineField({
-      name: 'heroSlides',
-      title: 'Homepage Hero Slides',
-      description: 'Drag to reorder. Supports images and videos.',
-      type: 'array',
-      of: [defineArrayMember({ type: 'heroSlide' })],
+      name: 'announcementTextColor',
+      title: 'Banner Text Color',
+      description: 'Optional hex color (e.g. #ffffff). Uses white when empty.',
+      type: 'string',
+      group: 'announcement',
+      validation: (Rule) =>
+        Rule.regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, {
+          name: 'hex color',
+          invert: false,
+        }).warning('Must be a valid hex color (e.g. #ffffff)'),
     }),
-    defineField({
-      name: 'heroAutoplay',
-      title: 'Hero Autoplay',
-      description: 'Auto-advance slides',
-      type: 'boolean',
-      initialValue: true,
-    }),
-    defineField({
-      name: 'heroTransitionInterval',
-      title: 'Hero Transition Interval (seconds)',
-      description: 'Time between slides in seconds',
-      type: 'number',
-      initialValue: 5,
-      validation: (Rule) => Rule.min(2).max(30),
-    }),
+
+    // ── Homepage group ──────────────────────────────────
     defineField({
       name: 'homepageSections',
       title: 'Homepage Sections',
       type: 'array',
       description: 'Drag to reorder sections on the homepage. Remove a section to hide it.',
+      group: 'homepage',
       of: [
         {
           type: 'object',
@@ -120,22 +250,31 @@ export default defineType({
         },
       ],
     }),
+
+    // ── Contact & Social group ──────────────────────────
     defineField({
-      name: 'subscribeUrl_en',
-      title: 'Subscribe URL (English)',
-      type: 'url',
-      description: 'Newsletter signup form link (English)',
+      name: 'contactEmail',
+      title: 'Contact Email',
+      type: 'string',
+      group: 'contact',
     }),
     defineField({
-      name: 'subscribeUrl_fr',
-      title: 'Subscribe URL (French)',
-      type: 'url',
-      description: 'Newsletter signup form link (French)',
+      name: 'contactPhone',
+      title: 'Contact Phone',
+      type: 'string',
+      group: 'contact',
+    }),
+    defineField({
+      name: 'address',
+      title: 'Address',
+      type: 'text',
+      group: 'contact',
     }),
     defineField({
       name: 'socialLinks',
       title: 'Social Links',
       type: 'object',
+      group: 'contact',
       fields: [
         defineField({
           name: 'facebook',
@@ -155,19 +294,16 @@ export default defineType({
       ],
     }),
     defineField({
-      name: 'contactEmail',
-      title: 'Contact Email',
-      type: 'string',
+      name: 'subscribeUrl_en',
+      title: 'Newsletter Subscribe URL (English)',
+      type: 'url',
+      group: 'contact',
     }),
     defineField({
-      name: 'contactPhone',
-      title: 'Contact Phone',
-      type: 'string',
-    }),
-    defineField({
-      name: 'address',
-      title: 'Address',
-      type: 'text',
+      name: 'subscribeUrl_fr',
+      title: 'Newsletter Subscribe URL (French)',
+      type: 'url',
+      group: 'contact',
     }),
   ],
   preview: {

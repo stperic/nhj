@@ -4,8 +4,9 @@ import { Footer } from '@/components/layout/footer'
 import { Container } from '@/components/ui/container'
 import { PageHero } from '@/components/shared/page-hero'
 import { NewsList } from '@/components/news/news-list'
-import { getAllNewsArticles } from '@/sanity/fetchers'
+import { getAllNewsArticles, getNewsPageData } from '@/sanity/fetchers'
 import { createMetadata } from '@/lib/metadata'
+import { localizedField } from '@/lib/localize'
 
 export async function generateMetadata() {
   const locale = (await getLocale()) as 'en' | 'fr'
@@ -22,17 +23,22 @@ export async function generateMetadata() {
 }
 
 export default async function NewsPage() {
+  const locale = (await getLocale()) as 'en' | 'fr'
   const t = await getTranslations('news')
-  const articles = await getAllNewsArticles()
+  const [articles, newsPageData] = await Promise.all([
+    getAllNewsArticles(),
+    getNewsPageData(),
+  ])
 
   return (
     <div className="mx-auto max-w-7xl bg-cream">
       <Header />
       <main>
         <PageHero
+          heroImage={newsPageData?.heroImage}
           fallbackImage="/images/Programme.jpg"
-          title={t('heroTitle')}
-          subtitle={t('heroSubtitle')}
+          title={localizedField(newsPageData ?? {}, 'heroTitle', locale) || t('heroTitle')}
+          subtitle={localizedField(newsPageData ?? {}, 'heroSubtitle', locale) || t('heroSubtitle')}
         />
         <Container className="py-16">
           {articles.length > 0 ? (
