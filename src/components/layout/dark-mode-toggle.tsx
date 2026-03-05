@@ -75,7 +75,7 @@ html.dark .hover\\:shadow-xl:hover { box-shadow: 0 20px 25px rgba(0, 0, 0, 0.6) 
 html.dark .hover\\:shadow-lg:hover { box-shadow: 0 10px 15px rgba(0, 0, 0, 0.5) !important; }
 
 /* Partner logos: bluish tint by default, full color on hover */
-html.dark .grayscale { filter: grayscale(1) sepia(1) hue-rotate(180deg) saturate(0.6) brightness(0.8) !important; }
+html.dark .grayscale { filter: grayscale(1) sepia(1) hue-rotate(190deg) saturate(1.2) brightness(0.7) !important; }
 html.dark .group:hover .grayscale { filter: grayscale(0) !important; }
 
 /* Accent color text on light backgrounds → brighter in dark */
