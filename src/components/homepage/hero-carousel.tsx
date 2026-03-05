@@ -207,7 +207,6 @@ const FALLBACK_MEDIA = [
   { type: 'video' as const, src: '/images/20250807_195718.mp4' },
   { type: 'image' as const, src: '/images/Others/20250809_170748.jpg' },
   { type: 'image' as const, src: '/images/Others/20250808_180925.jpg' },
-  { type: 'video' as const, src: '/images/20250808_210716.mp4' },
   { type: 'image' as const, src: '/images/Others/20250810_172534.jpg' },
   { type: 'image' as const, src: '/images/Others/20250807_204041.jpg' },
   { type: 'image' as const, src: '/images/Others/20250809_205457.jpg' },

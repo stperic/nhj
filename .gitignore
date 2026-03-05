@@ -39,9 +39,11 @@ yarn-error.log*
 /test-results/
 schema.json
 
-# large media (serve via CDN instead)
-public/images/**/*.mp4
-public/images/Others/
+# large videos over GitHub's 100MB limit
+public/images/20250808_210716.mp4
+public/images/Others/20250808_210716.mp4
+# duplicate videos (same files exist in parent folder)
+public/images/Others/20250807_195718.mp4
 
 # vercel
 .vercel
