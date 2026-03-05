@@ -212,7 +212,7 @@ function HeaderWrapper() {
                               key={sub.href}
                               href={sub.href}
                               className={cn(
-                                'block px-4 py-2.5 text-sm transition-colors',
+                                'block px-4 py-2.5 text-sm font-bold transition-colors',
                                 scrolled
                                   ? 'text-primary-700 hover:bg-primary-50 hover:text-accent-600'
                                   : 'text-primary-100 hover:bg-primary-800 hover:text-accent-300'
