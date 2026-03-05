@@ -3,7 +3,9 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { SanityImage } from './sanity-image'
 import { Badge } from '@/components/ui/badge'
+import { ExternalLinkIcon } from '@/components/icons'
 import { localizedField } from '@/lib/localize'
+import { toLocaleId } from '@/lib/format-date'
 import type { Event } from '@/types/sanity'
 
 export function EventCard({ event }: { event: Event }) {
@@ -16,7 +18,7 @@ export function EventCard({ event }: { event: Event }) {
   const artist = event.artists?.[0]
 
   const time = new Date(event.startTime).toLocaleTimeString(
-    locale === 'fr' ? 'fr-CA' : 'en-CA',
+    toLocaleId(locale),
     { hour: '2-digit', minute: '2-digit' }
   )
 
@@ -66,9 +68,7 @@ export function EventCard({ event }: { event: Event }) {
             className="mt-3 inline-flex items-center justify-center gap-1 rounded-full bg-accent-500 px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-accent-600"
           >
             {ticketLabel}
-            <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-            </svg>
+            <ExternalLinkIcon />
           </a>
         )}
       </div>

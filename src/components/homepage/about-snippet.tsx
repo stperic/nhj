@@ -16,7 +16,7 @@ export async function AboutSnippet({ content, locale }: AboutSnippetProps) {
 
   return (
     <section
-      className="py-12 md:py-16 lg:py-20 bg-surface"
+      className="py-10 md:py-14"
       aria-labelledby="about-heading"
     >
       <Container>
@@ -25,7 +25,7 @@ export async function AboutSnippet({ content, locale }: AboutSnippetProps) {
           <div>
             <h2
               id="about-heading"
-              className="font-heading text-3xl font-bold text-primary-800 md:text-4xl lg:text-5xl mb-6"
+              className="font-heading text-3xl text-primary-800 md:text-4xl lg:text-5xl mb-6"
             >
               {locale === 'fr'
                 ? 'À propos du festival'

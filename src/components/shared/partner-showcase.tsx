@@ -156,7 +156,7 @@ export function PartnerShowcase({ partners, tiers }: PartnerShowcaseProps) {
   const displayTiers = tiers ?? TIER_ORDER
 
   return (
-    <section className="bg-surface py-12 md:py-16 lg:py-20" aria-labelledby="partners-heading">
+    <section className="py-10 md:py-14" aria-labelledby="partners-heading">
       <Container>
         <SectionHeading title={t('sectionTitle')} className="mb-12" />
 

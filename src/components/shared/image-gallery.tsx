@@ -37,6 +37,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
                   alt=""
                   fill
                   className="object-cover"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
               </div>
             </div>

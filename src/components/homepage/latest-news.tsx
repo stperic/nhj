@@ -7,10 +7,9 @@ import type { NewsArticle } from '@/types/sanity'
 
 interface LatestNewsProps {
   articles: NewsArticle[]
-  locale: string
 }
 
-export async function LatestNews({ articles, locale }: LatestNewsProps) {
+export async function LatestNews({ articles }: LatestNewsProps) {
   const t = await getTranslations('sections')
   const tBtn = await getTranslations('buttons')
 
@@ -20,7 +19,7 @@ export async function LatestNews({ articles, locale }: LatestNewsProps) {
   const hasFeatured = displayArticles.some((a) => a.featured)
 
   return (
-    <section className="py-12 md:py-16 lg:py-20 bg-surface-dark" aria-labelledby="latest-news-heading">
+    <section className="py-10 md:py-14" aria-labelledby="latest-news-heading">
       <Container>
         <SectionHeading title={t('latestNews')} />
 

@@ -1,5 +1,6 @@
 import { Link } from '@/i18n/navigation'
 import { useLocale, useTranslations } from 'next-intl'
+import { toLocaleId } from '@/lib/format-date'
 import type { EditionArchive } from '@/types/edition-archive'
 
 interface EditionCardProps {
@@ -16,8 +17,8 @@ export function EditionCard({ edition }: EditionCardProps) {
     const start = new Date(edition.startDate + 'T12:00:00')
     const end = new Date(edition.endDate + 'T12:00:00')
     const options: Intl.DateTimeFormatOptions = { month: 'long', day: 'numeric' }
-    const startStr = start.toLocaleDateString(locale === 'fr' ? 'fr-CA' : 'en-CA', options)
-    const endStr = end.toLocaleDateString(locale === 'fr' ? 'fr-CA' : 'en-CA', {
+    const startStr = start.toLocaleDateString(toLocaleId(locale), options)
+    const endStr = end.toLocaleDateString(toLocaleId(locale), {
       ...options,
       year: 'numeric',
     })

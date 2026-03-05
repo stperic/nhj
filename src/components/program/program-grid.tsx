@@ -5,21 +5,13 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { urlFor } from '@/sanity/image'
+import { formatDayLabel } from '@/lib/format-date'
 import type { ProgramColumn, ProgramEvent } from '@/types/sanity'
 
 interface ProgramGridProps {
   columns: ProgramColumn[]
   maxColumns?: number
   testDateTime?: string
-}
-
-function formatDayLabel(dateStr: string, locale: 'en' | 'fr'): string {
-  const date = new Date(dateStr + 'T12:00:00')
-  return date.toLocaleDateString(locale === 'fr' ? 'fr-CA' : 'en-CA', {
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric',
-  })
 }
 
 function formatTime(isoDatetime: string): string {

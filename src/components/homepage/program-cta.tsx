@@ -14,7 +14,7 @@ export async function ProgramCta({ days }: ProgramCtaProps) {
   const tBtn = await getTranslations('buttons')
 
   return (
-    <section className="py-12 md:py-16 lg:py-20" aria-labelledby="program-heading">
+    <section className="py-10 md:py-14" aria-labelledby="program-heading">
       <Container>
         <SectionHeading title={t('scheduleTitle')} />
         <DaySchedule days={days} />

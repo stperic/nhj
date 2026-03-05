@@ -40,6 +40,7 @@ export default defineType({
       options: {
         source: 'title_fr',
       },
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'publishedAt',

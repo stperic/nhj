@@ -21,7 +21,7 @@ export async function NewsShowcase({ articles }: NewsShowcaseProps) {
     const regularArticles = articles.filter((a) => !a.featured)
 
     return (
-      <section className="bg-surface-dark py-12 md:py-16 lg:py-20" aria-labelledby="showcase-news-heading">
+      <section className="py-10 md:py-14" aria-labelledby="showcase-news-heading">
         <Container>
           <SectionHeading title={t('showcaseNews')} />
           <div className="space-y-6">
@@ -45,7 +45,7 @@ export async function NewsShowcase({ articles }: NewsShowcaseProps) {
   }
 
   return (
-    <section className="bg-surface-dark py-12 md:py-16 lg:py-20" aria-labelledby="showcase-news-heading">
+    <section className="py-10 md:py-14" aria-labelledby="showcase-news-heading">
       <Container>
         <SectionHeading title={t('showcaseNews')} />
         <div className={cn(

@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import Header from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
 import { Container } from '@/components/ui/container'
-import { ProgramHero } from '@/components/program/program-hero'
+import { PageHero } from '@/components/shared/page-hero'
 import { ArtistSlider } from '@/components/program/artist-slider'
 import { ProgramGrid } from '@/components/program/program-grid'
 import { RichText } from '@/components/shared/rich-text'
@@ -44,8 +44,9 @@ export default async function ProgramPage() {
     <div className="bg-surface">
       <Header />
       <main>
-        <ProgramHero
+        <PageHero
           heroImage={programPage?.heroImage}
+          fallbackImage="/images/Programme.jpg"
           title={localizedField(programPage ?? {}, 'heroTitle', locale) || t('heroTitle')}
           subtitle={localizedField(programPage ?? {}, 'heroSubtitle', locale) || t('heroSubtitle')}
         />

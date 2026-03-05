@@ -1,19 +1,12 @@
 'use client'
 
 import { useLocale, useTranslations } from 'next-intl'
+import { ExternalLinkIcon } from '@/components/icons'
+import { formatDayLabel } from '@/lib/format-date'
 import type { ProgramDay } from '@/types/sanity'
 
 interface DayScheduleProps {
   days: ProgramDay[]
-}
-
-function formatDayLabel(dateStr: string, locale: 'en' | 'fr'): string {
-  const date = new Date(dateStr + 'T12:00:00')
-  return date.toLocaleDateString(locale === 'fr' ? 'fr-CA' : 'en-CA', {
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric',
-  })
 }
 
 function extractTime(isoDatetime: string): { hour: string; minute: string } {
@@ -110,9 +103,7 @@ export function DaySchedule({ days }: DayScheduleProps) {
                           className="mt-2 inline-flex items-center gap-1 rounded-full bg-accent-500 px-3 py-1 text-xs font-medium text-white transition-colors hover:bg-accent-600"
                         >
                           {ticketLabel}
-                          <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                          </svg>
+                          <ExternalLinkIcon className="h-3 w-3" />
                         </a>
                       )}
                     </div>

@@ -29,6 +29,7 @@ export async function TeamBoard({ members }: TeamBoardProps) {
                     alt={member.name}
                     fill
                     className="object-cover"
+                    sizes="160px"
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center bg-primary-100 text-primary-400">

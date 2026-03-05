@@ -5,6 +5,8 @@ import { Footer } from '@/components/layout/footer'
 import { Container } from '@/components/ui/container'
 import { SanityImage } from '@/components/shared/sanity-image'
 import { PortableText } from '@/components/shared/portable-text'
+import { ExternalLinkIcon } from '@/components/icons'
+import { toLocaleId } from '@/lib/format-date'
 import { getNewsArticleBySlug } from '@/sanity/fetchers'
 import { localizedField } from '@/lib/localize'
 import { createMetadata } from '@/lib/metadata'
@@ -52,7 +54,7 @@ export default async function NewsArticlePage({ params }: Props) {
   const imageAlign = article.coverImageAlign || 'center'
 
   const date = new Date(article.publishedAt).toLocaleDateString(
-    locale === 'fr' ? 'fr-CA' : 'en-CA',
+    toLocaleId(locale),
     { year: 'numeric', month: 'long', day: 'numeric' }
   )
 
@@ -106,9 +108,7 @@ export default async function NewsArticlePage({ params }: Props) {
                   className="inline-flex items-center gap-2 rounded-full bg-accent-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-accent-600"
                 >
                   {ctaLabel}
-                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                  </svg>
+                  <ExternalLinkIcon className="h-4 w-4" />
                 </a>
               </div>
             )}

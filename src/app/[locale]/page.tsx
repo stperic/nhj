@@ -68,7 +68,7 @@ function renderSection(
       ) : null
     case 'latestNews':
       return data.latestNews.length > 0 ? (
-        <LatestNews key={key} articles={data.latestNews} locale={locale} />
+        <LatestNews key={key} articles={data.latestNews} />
       ) : null
     case 'countdown':
       return data.edition ? (
@@ -164,9 +164,25 @@ export default async function HomePage() {
           defaultSubheading_en={data.siteSettings?.heroDefaultSubheading_en}
           defaultSubheading_fr={data.siteSettings?.heroDefaultSubheading_fr}
         />
-        {sections.map((key) =>
-          renderSection(key, data, locale, getInvolvedData, showcaseArticles, aboutContent)
-        )}
+        {sections.reduce<{ elements: React.ReactNode[]; visibleIndex: number }>(
+          (acc, key) => {
+            const content = renderSection(key, data, locale, getInvolvedData, showcaseArticles, aboutContent)
+            if (content) {
+              const isEven = acc.visibleIndex % 2 === 0
+              acc.elements.push(
+                <div
+                  key={key}
+                  className={`${isEven ? 'bg-surface' : 'bg-surface-dark'} ${acc.visibleIndex > 0 ? 'border-t border-primary-100' : ''}`}
+                >
+                  {content}
+                </div>
+              )
+              acc.visibleIndex++
+            }
+            return acc
+          },
+          { elements: [], visibleIndex: 0 }
+        ).elements}
       </main>
       <Footer />
     </div>

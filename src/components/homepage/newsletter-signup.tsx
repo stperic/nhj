@@ -15,7 +15,7 @@ export function NewsletterSignup({ subscribeUrl }: NewsletterSignupProps) {
 
   return (
     <section
-      className="bg-primary-800 py-12 md:py-16 lg:py-20"
+      className="bg-primary-800 py-10 md:py-14"
       aria-labelledby="newsletter-heading"
     >
       <Container>

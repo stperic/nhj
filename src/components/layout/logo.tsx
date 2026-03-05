@@ -18,7 +18,7 @@ export function Logo({ variant = 'color', className }: LogoProps) {
       alt="North Hatley Jazz Festival"
       width={160}
       height={80}
-      className={cn('w-[158px] lg:w-[211px] h-auto', className)}
+      className={cn('w-[158px] lg:w-[211px] h-auto transition-all duration-300', className)}
       priority
     />
   )

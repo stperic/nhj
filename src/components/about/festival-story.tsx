@@ -33,7 +33,7 @@ export async function FestivalStory({ content, image }: FestivalStoryProps) {
           <RichText value={content} className="text-white/90" />
           {hasImage && (
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-              <Image src={imageSrc!} alt="" fill className="object-cover" />
+              <Image src={imageSrc!} alt="" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
             </div>
           )}
         </div>

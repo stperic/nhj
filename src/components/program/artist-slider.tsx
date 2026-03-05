@@ -16,7 +16,7 @@ export function ArtistSlider({ artists }: ArtistSliderProps) {
   if (artists.length === 0) return null
 
   return (
-    <section className="py-16">
+    <section className="py-10 md:py-14">
       <h2 className="mb-10 text-center font-heading text-3xl text-primary-800 md:text-4xl">
         {t('featuredArtists')}
       </h2>

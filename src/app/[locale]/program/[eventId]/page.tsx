@@ -6,6 +6,8 @@ import Header from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
 import { Container } from '@/components/ui/container'
 import { RichText } from '@/components/shared/rich-text'
+import { ExternalLinkIcon } from '@/components/icons'
+import { toLocaleId } from '@/lib/format-date'
 import { getEventDetail } from '@/sanity/fetchers'
 import { urlFor } from '@/sanity/image'
 import { createMetadata } from '@/lib/metadata'
@@ -44,18 +46,18 @@ export default async function EventDetailPage({ params }: PageProps) {
   const isSoldOut = event.ticketStatus === 'soldOut'
 
   const startDate = new Date(event.startTime)
-  const dateLabel = startDate.toLocaleDateString(locale === 'fr' ? 'fr-CA' : 'en-CA', {
+  const dateLabel = startDate.toLocaleDateString(toLocaleId(locale), {
     weekday: 'long',
     month: 'long',
     day: 'numeric',
     year: 'numeric',
   })
-  const startTimeLabel = startDate.toLocaleTimeString(locale === 'fr' ? 'fr-CA' : 'en-CA', {
+  const startTimeLabel = startDate.toLocaleTimeString(toLocaleId(locale), {
     hour: '2-digit',
     minute: '2-digit',
   })
   const endTimeLabel = event.endTime
-    ? new Date(event.endTime).toLocaleTimeString(locale === 'fr' ? 'fr-CA' : 'en-CA', {
+    ? new Date(event.endTime).toLocaleTimeString(toLocaleId(locale), {
         hour: '2-digit',
         minute: '2-digit',
       })
@@ -157,9 +159,7 @@ export default async function EventDetailPage({ params }: PageProps) {
                   className="ml-auto inline-flex items-center gap-2 rounded-full bg-accent-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
                 >
                   {ticketLabel}
-                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                  </svg>
+                  <ExternalLinkIcon className="h-4 w-4" />
                 </a>
               )}
             </div>

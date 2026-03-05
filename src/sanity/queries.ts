@@ -11,7 +11,7 @@ export const HOMEPAGE_QUERY = groq`{
     about_fr,
     galleryImages
   },
-  "featuredEvents": *[_type == "event" && featured == true] | order(startTime asc) {
+  "featuredEvents": *[_type == "event" && featured == true && edition._ref == *[_type == "programPage"][0].edition._ref] | order(startTime asc) {
     _id,
     title_en,
     title_fr,
@@ -419,6 +419,7 @@ export const EVENT_DETAIL_QUERY = groq`*[_type == "event" && _id == $eventId][0]
   ticketLabel_fr,
   ticketUrl_en,
   ticketUrl_fr,
+  cancelled,
   ticketStatus,
   venue->{
     _id,
@@ -477,11 +478,13 @@ export const SITE_SETTINGS_QUERY = groq`*[_type == "siteSettings"][0] {
   },
   heroButtons[] {
     _key,
+    visible,
     label_en,
     label_fr,
     url_en,
     url_fr,
-    color
+    color,
+    textColor
   },
   heroAutoplay,
   heroTransitionInterval,
@@ -490,8 +493,9 @@ export const SITE_SETTINGS_QUERY = groq`*[_type == "siteSettings"][0] {
   announcement_fr,
   announcementLink_fr,
   announcementLink_en,
-  announcementStyle,
   announcementColor,
+  announcementTextColor,
+  homepageSections,
   subscribeUrl_en,
   subscribeUrl_fr,
   socialLinks,

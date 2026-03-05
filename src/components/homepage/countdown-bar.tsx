@@ -85,7 +85,7 @@ export function CountdownBar({ startDate, endDate }: CountdownBarProps) {
               <div key={label} className="flex items-center gap-4 sm:gap-8">
                 <TimeUnit value={value} label={label} />
                 {index < 3 && (
-                  <span className="text-accent-400 text-xl font-bold select-none">:</span>
+                  <span className="text-white text-xl font-bold select-none">:</span>
                 )}
               </div>
             ))}
@@ -121,7 +121,7 @@ export function CountdownBar({ startDate, endDate }: CountdownBarProps) {
 function TimeUnit({ value, label }: { value: number; label: string }) {
   return (
     <div className="flex flex-col items-center min-w-[3rem]">
-      <span className="font-heading text-2xl font-bold tabular-nums text-accent-400 sm:text-3xl">
+      <span className="font-heading text-2xl font-bold tabular-nums text-white sm:text-3xl">
         {String(value).padStart(2, '0')}
       </span>
       <span className="text-xs uppercase tracking-widest text-primary-200 mt-0.5">

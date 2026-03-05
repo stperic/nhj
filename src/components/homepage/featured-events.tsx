@@ -21,7 +21,7 @@ export function FeaturedEvents({ events }: FeaturedEventsProps) {
   if (!events || events.length === 0) return null
 
   return (
-    <section className="py-12 md:py-16 bg-surface-dark" aria-labelledby="featured-events-heading">
+    <section className="py-10 md:py-14" aria-labelledby="featured-events-heading">
       <Container>
         <SectionHeading
           title={t('featuredEvents')}

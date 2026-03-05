@@ -12,16 +12,16 @@ export function FooterNewsletter({ subscribeUrl }: FooterNewsletterProps) {
 
   return (
     <div>
-      <h3 className="font-heading mb-4 text-base font-semibold text-accent-300">
+      <h3 className="font-heading mb-4 text-sm font-semibold uppercase tracking-wider text-primary-900">
         {tFooter('newsletter')}
       </h3>
-      <p className="font-body mb-3 text-sm text-surface/70">
+      <p className="font-body mb-4 text-sm text-primary-500">
         {tFooter('newsletterDescription')}
       </p>
       <button
         type="button"
         onClick={() => openSubscribePopup(subscribeUrl)}
-        className="font-body rounded-lg bg-accent-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
+        className="font-body rounded-lg bg-accent-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
       >
         {tFooter('subscribe')}
       </button>

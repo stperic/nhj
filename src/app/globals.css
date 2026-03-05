@@ -51,10 +51,3 @@ body {
   color: var(--color-primary-800);
   background-color: var(--color-surface);
 }
-
-/* Glassmorphism header */
-.glass {
-  background: var(--glass-bg, rgba(26, 39, 68, 0.85));
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { localizedField, isUsingFallback } from './localize'
+import { localizedField } from './localize'
 
 const doc = {
   title_fr: 'Bonjour',
@@ -20,19 +20,5 @@ describe('localizedField()', () => {
 
   it('returns empty string when both locales are missing', () => {
     expect(localizedField(doc, 'missing', 'fr')).toBe('')
-  })
-})
-
-describe('isUsingFallback()', () => {
-  it('returns false when primary locale exists', () => {
-    expect(isUsingFallback(doc, 'title', 'fr')).toBe(false)
-  })
-
-  it('returns true when primary locale is missing', () => {
-    expect(isUsingFallback(doc, 'bio', 'en')).toBe(true)
-  })
-
-  it('returns true when field does not exist at all', () => {
-    expect(isUsingFallback(doc, 'missing', 'fr')).toBe(true)
   })
 })

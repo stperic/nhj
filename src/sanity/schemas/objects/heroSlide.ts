@@ -6,6 +6,19 @@ export default defineType({
   type: 'object',
   fields: [
     defineField({
+      name: 'mediaType',
+      title: 'Media Type',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Image', value: 'image' },
+          { title: 'Video', value: 'video' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'image',
+    }),
+    defineField({
       name: 'image',
       title: 'Image',
       type: 'image',
@@ -15,11 +28,18 @@ export default defineType({
     }),
     defineField({
       name: 'video',
-      title: 'Video',
+      title: 'Video File',
       type: 'file',
+      description: 'Upload a video file directly.',
       options: {
         accept: 'video/*',
       },
+    }),
+    defineField({
+      name: 'videoUrl',
+      title: 'Video URL',
+      type: 'url',
+      description: 'External video URL (fallback if no file uploaded).',
     }),
     defineField({
       name: 'heading_en',

@@ -42,6 +42,7 @@ export default defineType({
           { title: 'Community', value: 'community' },
         ],
       },
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'order',
