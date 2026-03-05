@@ -74,14 +74,15 @@ html.dark .hover\\:shadow-md:hover { box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5) !i
 html.dark .hover\\:shadow-xl:hover { box-shadow: 0 20px 25px rgba(0, 0, 0, 0.6) !important; }
 html.dark .hover\\:shadow-lg:hover { box-shadow: 0 10px 15px rgba(0, 0, 0, 0.5) !important; }
 
-/* Partner logos: full color in dark mode */
-html.dark .grayscale { filter: grayscale(0) !important; }
+/* Partner logos: bluish tint by default, full color on hover */
+html.dark .grayscale { filter: grayscale(1) sepia(1) hue-rotate(180deg) saturate(0.6) brightness(0.8) !important; }
+html.dark .group:hover .grayscale { filter: grayscale(0) !important; }
 
 /* Accent color text on light backgrounds → brighter in dark */
 html.dark .text-accent-600 { color: #e69535 !important; }
 
-/* Partner logo cards: dark blue in dark mode for subtle contrast */
-html.dark .nhj-keep-white { background-color: #1f2e47 !important; }
+/* Partner logo cards: keep white background in dark mode */
+html.dark .nhj-keep-white { background-color: #ffffff !important; }
 
 /* Footer logo swap: hide color, show white */
 html.dark .nhj-logo-color { display: none !important; }
