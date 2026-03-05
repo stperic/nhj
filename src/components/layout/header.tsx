@@ -198,11 +198,11 @@ function HeaderWrapper() {
                       <ChevronDownIcon className={cn('transition-transform', aboutOpen && 'rotate-180')} />
                     </button>
 
-                    {/* Dropdown panel — horizontal row */}
+                    {/* Dropdown panel — vertical, above logo */}
                     {aboutOpen && (
-                      <div className="absolute left-0 top-full pt-2">
+                      <div className="absolute left-0 top-full z-20 pt-2">
                         <div className={cn(
-                          'flex rounded-lg py-2 px-1 shadow-xl backdrop-blur-sm',
+                          'min-w-48 rounded-lg py-2 shadow-xl backdrop-blur-sm',
                           scrolled
                             ? 'bg-white border border-primary-100'
                             : 'bg-primary-900/95'
@@ -212,7 +212,7 @@ function HeaderWrapper() {
                               key={sub.href}
                               href={sub.href}
                               className={cn(
-                                'whitespace-nowrap rounded-md px-3 py-2 text-sm transition-colors',
+                                'block px-4 py-2.5 text-sm transition-colors',
                                 scrolled
                                   ? 'text-primary-700 hover:bg-primary-50 hover:text-accent-600'
                                   : 'text-surface/90 hover:bg-primary-800 hover:text-accent-300'
