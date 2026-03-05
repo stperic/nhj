@@ -18,14 +18,14 @@ export function DisableDraftMode() {
   return (
     <div className="fixed bottom-4 right-4 z-50">
       {pending ? (
-        <span className="rounded-full bg-navy-800 px-4 py-2 text-sm text-white">
+        <span className="rounded-full bg-primary-800 px-4 py-2 text-sm text-white">
           Exiting preview...
         </span>
       ) : (
         <button
           type="button"
           onClick={disable}
-          className="rounded-full bg-navy-800 px-4 py-2 text-sm font-medium text-white shadow-lg transition-colors hover:bg-navy-700"
+          className="rounded-full bg-primary-800 px-4 py-2 text-sm font-medium text-white shadow-lg transition-colors hover:bg-primary-700"
         >
           Exit preview
         </button>

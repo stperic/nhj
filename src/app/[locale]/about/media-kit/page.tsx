@@ -31,7 +31,7 @@ export default async function MediaKitPage() {
   const mediaKitDesc = locale === 'fr' ? data?.mediaKitDescription_fr : data?.mediaKitDescription_en
 
   return (
-    <div className="mx-auto max-w-7xl bg-cream">
+    <div className="bg-surface">
       <Header />
       <main>
         <PageHero

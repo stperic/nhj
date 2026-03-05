@@ -20,7 +20,7 @@ export function InvolvementSections({ data, locale }: InvolvementSectionsProps) 
   const t = useTranslations('getInvolved')
 
   return (
-    <div className="divide-y divide-navy-100">
+    <div className="divide-y divide-primary-100">
       {SECTIONS.map(({ id, titleKey, bodyFr, bodyEn, ctaLabelFr, ctaLabelEn, ctaUrlFr, ctaUrlEn }, i) => {
         const body = (locale === 'fr'
           ? data?.[bodyFr]
@@ -33,14 +33,14 @@ export function InvolvementSections({ data, locale }: InvolvementSectionsProps) 
           <section
             key={id}
             id={id}
-            className={isDark ? 'bg-navy-800 py-16 text-white' : 'py-16'}
+            className={isDark ? 'bg-primary-800 py-16 text-white' : 'py-16'}
           >
             <Container className="max-w-3xl">
               <h2
                 className={
                   isDark
-                    ? 'font-heading mb-6 text-center text-2xl font-bold text-gold-400 md:text-3xl'
-                    : 'font-heading mb-6 text-center text-2xl font-bold text-navy-800 md:text-3xl'
+                    ? 'font-heading mb-6 text-center text-2xl font-bold text-accent-400 md:text-3xl'
+                    : 'font-heading mb-6 text-center text-2xl font-bold text-primary-800 md:text-3xl'
                 }
               >
                 {t(titleKey)}
@@ -48,10 +48,10 @@ export function InvolvementSections({ data, locale }: InvolvementSectionsProps) 
               {body && body.length > 0 ? (
                 <RichText
                   value={body}
-                  className={isDark ? 'text-white/90' : 'text-navy-700'}
+                  className={isDark ? 'text-white/90' : 'text-primary-700'}
                 />
               ) : (
-                <p className={isDark ? 'text-center text-white/60' : 'text-center text-navy-400'}>
+                <p className={isDark ? 'text-center text-white/60' : 'text-center text-primary-400'}>
                   {locale === 'fr' ? 'Contenu à venir...' : 'Content coming soon...'}
                 </p>
               )}
@@ -63,8 +63,8 @@ export function InvolvementSections({ data, locale }: InvolvementSectionsProps) 
                     rel="noopener noreferrer"
                     className={
                       isDark
-                        ? 'inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-gold-600'
-                        : 'inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-gold-600'
+                        ? 'inline-flex items-center gap-1.5 rounded-full bg-accent-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600'
+                        : 'inline-flex items-center gap-1.5 rounded-full bg-accent-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600'
                     }
                   >
                     {ctaLabel}

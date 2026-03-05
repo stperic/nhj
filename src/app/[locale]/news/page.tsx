@@ -31,7 +31,7 @@ export default async function NewsPage() {
   ])
 
   return (
-    <div className="mx-auto max-w-7xl bg-cream">
+    <div className="bg-surface">
       <Header />
       <main>
         <PageHero
@@ -44,7 +44,7 @@ export default async function NewsPage() {
           {articles.length > 0 ? (
             <NewsList articles={articles} />
           ) : (
-            <p className="text-center text-navy-500">{t('noArticles')}</p>
+            <p className="text-center text-primary-500">{t('noArticles')}</p>
           )}
         </Container>
       </main>

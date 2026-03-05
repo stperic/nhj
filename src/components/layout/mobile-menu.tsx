@@ -93,7 +93,7 @@ export function MobileMenu({ isOpen, onClose, navItems, closeLabel = 'Close menu
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-navy-950/60 backdrop-blur-sm"
+            className="fixed inset-0 z-40 bg-primary-950/60 backdrop-blur-sm"
             onClick={onClose}
             aria-hidden="true"
           />
@@ -108,14 +108,14 @@ export function MobileMenu({ isOpen, onClose, navItems, closeLabel = 'Close menu
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 28, stiffness: 260 }}
-            className="fixed inset-y-0 right-0 z-50 flex w-[80vw] max-w-sm flex-col bg-navy-900 shadow-2xl"
+            className="fixed inset-y-0 right-0 z-50 flex w-[80vw] max-w-sm flex-col bg-primary-900 shadow-2xl"
           >
             {/* Close button */}
             <div className="flex items-center justify-end px-6 py-5">
               <button
                 onClick={onClose}
                 aria-label={closeLabel}
-                className="flex h-10 w-10 items-center justify-center rounded-full text-cream transition-colors hover:bg-navy-800"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-surface transition-colors hover:bg-primary-800"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -148,7 +148,7 @@ export function MobileMenu({ isOpen, onClose, navItems, closeLabel = 'Close menu
                               expandedItem === item.href ? null : item.href
                             )
                           }
-                          className="font-heading flex w-full items-center justify-between rounded-lg px-4 py-3 text-xl text-cream transition-colors hover:bg-navy-800 hover:text-gold-300"
+                          className="font-heading flex w-full items-center justify-between rounded-lg px-4 py-3 text-xl text-surface transition-colors hover:bg-primary-800 hover:text-accent-300"
                           aria-expanded={expandedItem === item.href}
                         >
                           {item.label}
@@ -172,7 +172,7 @@ export function MobileMenu({ isOpen, onClose, navItems, closeLabel = 'Close menu
                                   <Link
                                     href={child.href as '/'}
                                     onClick={onClose}
-                                    className="font-body block rounded-lg px-4 py-2.5 text-lg text-cream/80 transition-colors hover:bg-navy-800 hover:text-gold-300"
+                                    className="font-body block rounded-lg px-4 py-2.5 text-lg text-surface/80 transition-colors hover:bg-primary-800 hover:text-accent-300"
                                   >
                                     {child.label}
                                   </Link>
@@ -186,7 +186,7 @@ export function MobileMenu({ isOpen, onClose, navItems, closeLabel = 'Close menu
                       <Link
                         href={item.href as '/'}
                         onClick={onClose}
-                        className="font-heading block rounded-lg px-4 py-3 text-xl text-cream transition-colors hover:bg-navy-800 hover:text-gold-300"
+                        className="font-heading block rounded-lg px-4 py-3 text-xl text-surface transition-colors hover:bg-primary-800 hover:text-accent-300"
                       >
                         {item.label}
                       </Link>
@@ -197,7 +197,7 @@ export function MobileMenu({ isOpen, onClose, navItems, closeLabel = 'Close menu
             </nav>
 
             {/* Bottom: Language switcher */}
-            <div className="border-t border-navy-700 px-6 py-6">
+            <div className="border-t border-primary-700 px-6 py-6">
               <LanguageSwitcher />
             </div>
           </motion.div>

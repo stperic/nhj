@@ -17,7 +17,7 @@ export async function MediaPress({ content }: MediaPressProps) {
     <section className="py-16">
       <Container className="max-w-3xl">
         <SectionHeading title={t('pressTitle')} />
-        <RichText value={content} className="text-navy-700" />
+        <RichText value={content} className="text-primary-700" />
       </Container>
     </section>
   )

@@ -50,20 +50,20 @@ export function EventCard({ event }: { event: Event }) {
               {t('soldOut')}
             </span>
           )}
-          <span className="text-sm text-navy-500">{time}</span>
+          <span className="text-sm text-primary-500">{time}</span>
         </div>
-        <h3 className="font-heading mb-1 text-lg font-bold text-navy-800">
+        <h3 className="font-heading mb-1 text-lg font-bold text-primary-800">
           {title}
         </h3>
         {venueName && (
-          <p className="mt-auto text-sm text-navy-500">{venueName}</p>
+          <p className="mt-auto text-sm text-primary-500">{venueName}</p>
         )}
         {ticketUrl && !isSoldOut && (
           <a
             href={ticketUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center justify-center gap-1 rounded-full bg-gold-500 px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-gold-600"
+            className="mt-3 inline-flex items-center justify-center gap-1 rounded-full bg-accent-500 px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-accent-600"
           >
             {ticketLabel}
             <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">

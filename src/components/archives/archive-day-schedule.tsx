@@ -15,7 +15,7 @@ export function ArchiveDaySchedule({ days }: ArchiveDayScheduleProps) {
     <div className="space-y-12">
       {days.map((day) => (
         <div key={day.date}>
-          <h3 className="mb-6 border-l-4 border-gold-400 pl-4 font-heading text-xl font-semibold text-navy-800 md:text-2xl">
+          <h3 className="mb-6 border-l-4 border-accent-400 pl-4 font-heading text-xl font-semibold text-primary-800 md:text-2xl">
             {locale === 'fr' ? day.label_fr : day.label_en}
           </h3>
 
@@ -25,7 +25,7 @@ export function ArchiveDaySchedule({ days }: ArchiveDayScheduleProps) {
                 key={event.id}
                 className="flex gap-4 rounded-xl bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
               >
-                <div className="flex w-20 shrink-0 flex-col items-center justify-center rounded-lg bg-navy-800 py-2 text-white">
+                <div className="flex w-20 shrink-0 flex-col items-center justify-center rounded-lg bg-primary-800 py-2 text-white">
                   <span className="text-center text-sm font-bold leading-tight">
                     {event.time}
                   </span>
@@ -33,20 +33,20 @@ export function ArchiveDaySchedule({ days }: ArchiveDayScheduleProps) {
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-2">
-                    <h4 className="font-semibold text-navy-800">
+                    <h4 className="font-semibold text-primary-800">
                       {locale === 'fr' ? event.artist_fr : event.artist_en}
                     </h4>
                     {event.isFree && (
-                      <span className="shrink-0 rounded-full bg-gold-100 px-2.5 py-0.5 text-xs font-medium text-gold-800">
+                      <span className="shrink-0 rounded-full bg-accent-100 px-2.5 py-0.5 text-xs font-medium text-accent-800">
                         {t('free')}
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 text-sm text-navy-600">
+                  <p className="mt-1 text-sm text-primary-600">
                     {locale === 'fr' ? event.venue_fr : event.venue_en}
                   </p>
                   {(locale === 'fr' ? event.note_fr : event.note_en) && (
-                    <p className="mt-0.5 text-xs italic text-navy-400">
+                    <p className="mt-0.5 text-xs italic text-primary-400">
                       {locale === 'fr' ? event.note_fr : event.note_en}
                     </p>
                   )}

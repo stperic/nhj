@@ -1,39 +1,39 @@
 @import "tailwindcss";
 
 @theme {
-  /* Navy palette */
-  --color-navy-50: #eef1f6;
-  --color-navy-100: #d5dbe6;
-  --color-navy-200: #aab7cd;
-  --color-navy-300: #8093b4;
-  --color-navy-400: #556f9b;
-  --color-navy-500: #3a5580;
-  --color-navy-600: #2b3f60;
-  --color-navy-700: #1f2e47;
-  --color-navy-800: #1a2744;
-  --color-navy-900: #111b30;
-  --color-navy-950: #0a101d;
+  /* Primary palette (default: Classic Jazz navy) */
+  --color-primary-50: #eef1f6;
+  --color-primary-100: #d5dbe6;
+  --color-primary-200: #aab7cd;
+  --color-primary-300: #8093b4;
+  --color-primary-400: #556f9b;
+  --color-primary-500: #3a5580;
+  --color-primary-600: #2b3f60;
+  --color-primary-700: #1f2e47;
+  --color-primary-800: #1a2744;
+  --color-primary-900: #111b30;
+  --color-primary-950: #0a101d;
 
-  /* Gold/Orange palette (from logo) */
-  --color-gold-50: #fef6ec;
-  --color-gold-100: #fbe8cc;
-  --color-gold-200: #f6cf99;
-  --color-gold-300: #f0b05c;
-  --color-gold-400: #e69535;
-  --color-gold-500: #d4812a;
-  --color-gold-600: #ba6820;
-  --color-gold-700: #9b501d;
-  --color-gold-800: #7e401e;
-  --color-gold-900: #68351c;
-  --color-gold-950: #3b1a0d;
+  /* Accent palette (default: Classic Jazz gold) */
+  --color-accent-50: #fef6ec;
+  --color-accent-100: #fbe8cc;
+  --color-accent-200: #f6cf99;
+  --color-accent-300: #f0b05c;
+  --color-accent-400: #e69535;
+  --color-accent-500: #d4812a;
+  --color-accent-600: #ba6820;
+  --color-accent-700: #9b501d;
+  --color-accent-800: #7e401e;
+  --color-accent-900: #68351c;
+  --color-accent-950: #3b1a0d;
 
-  /* Accent colors */
-  --color-cream: #faf8f0;
-  --color-cream-dark: #f0ede2;
+  /* Surface colors */
+  --color-surface: #faf8f0;
+  --color-surface-dark: #f0ede2;
 
   /* Font families */
-  --font-heading: var(--font-montserrat), system-ui, sans-serif;
-  --font-body: var(--font-montserrat), system-ui, sans-serif;
+  --font-heading: var(--font-montserrat, 'Montserrat'), system-ui, sans-serif;
+  --font-body: var(--font-montserrat, 'Montserrat'), system-ui, sans-serif;
 }
 
 @keyframes shimmer {
@@ -48,13 +48,13 @@ html {
 
 body {
   font-family: var(--font-body);
-  color: var(--color-navy-800);
-  background-color: var(--color-navy-800);
+  color: var(--color-primary-800);
+  background-color: var(--color-surface);
 }
 
 /* Glassmorphism header */
 .glass {
-  background: rgba(26, 39, 68, 0.85);
+  background: var(--glass-bg, rgba(26, 39, 68, 0.85));
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }

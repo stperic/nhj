@@ -51,6 +51,7 @@ export interface HeroButton {
 
 export interface SiteSettings {
   _id: string
+  theme?: string
   heroDefaultHeading_en?: string
   heroDefaultHeading_fr?: string
   heroDefaultSubheading_en?: string
@@ -210,6 +211,7 @@ export interface NewsArticle {
   ctaUrl_fr?: string
   ctaUrl_en?: string
   archived?: boolean
+  featured?: boolean
   promoteToBanner?: boolean
   bannerText_fr?: string
   bannerText_en?: string

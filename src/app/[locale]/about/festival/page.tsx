@@ -32,7 +32,7 @@ export default async function FestivalPage() {
   const storyContent = locale === 'fr' ? data?.story_fr : data?.story_en
 
   return (
-    <div className="mx-auto max-w-7xl bg-cream">
+    <div className="bg-surface">
       <Header />
       <main>
         <PageHero

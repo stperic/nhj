@@ -11,6 +11,7 @@ import { SanityLive } from '@/sanity/live'
 import { DisableDraftMode } from '@/components/sanity/disable-draft-mode'
 import { AnnouncementBannerProvider } from '@/components/layout/announcement-context'
 import { AnnouncementBanner } from '@/components/layout/announcement-banner'
+import { ThemeProvider } from '@/components/layout/theme-provider'
 import { getSiteSettings, getPromotedNews } from '@/sanity/fetchers'
 import { localizedField } from '@/lib/localize'
 
@@ -99,8 +100,11 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
+      <head>
+        <ThemeProvider slug={siteSettings?.theme} />
+      </head>
       <body
-        className={`${montserrat.variable} antialiased bg-cream text-navy-800`}
+        className={`${montserrat.variable} antialiased bg-surface text-primary-800`}
       >
         <NextIntlClientProvider messages={messages}>
           <AnnouncementBannerProvider>

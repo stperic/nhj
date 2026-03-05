@@ -16,11 +16,11 @@ export async function MediaKitLink({ content, url }: MediaKitLinkProps) {
   if (!content?.length && !url) return null
 
   return (
-    <section className="bg-navy-800 py-16 text-white">
+    <section className="bg-primary-800 py-16 text-white">
       <Container className="max-w-3xl text-center">
         <SectionHeading
           title={t('mediaKitTitle')}
-          className="[&_h2]:text-gold-400"
+          className="[&_h2]:text-accent-400"
         />
         {content && content.length > 0 && (
           <RichText value={content} className="mb-8 text-lg text-white/90" />
@@ -30,7 +30,7 @@ export async function MediaKitLink({ content, url }: MediaKitLinkProps) {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block rounded-full bg-gold-500 px-8 py-3 text-base font-semibold text-white transition-colors hover:bg-gold-600"
+            className="inline-block rounded-full bg-accent-500 px-8 py-3 text-base font-semibold text-white transition-colors hover:bg-accent-600"
           >
             {tButtons('downloadMediaKit')}
           </a>

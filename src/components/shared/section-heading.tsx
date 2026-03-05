@@ -19,11 +19,11 @@ export function SectionHeading({
         className
       )}
     >
-      <h2 className="font-heading text-3xl text-navy-800 md:text-4xl lg:text-5xl">
+      <h2 className="font-heading text-3xl text-primary-800 md:text-4xl lg:text-5xl">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-3 text-lg text-navy-600">{subtitle}</p>
+        <p className="mt-3 text-lg text-primary-600">{subtitle}</p>
       )}
     </div>
   )

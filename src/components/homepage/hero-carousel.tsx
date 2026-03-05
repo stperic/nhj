@@ -98,7 +98,7 @@ export function HeroCarousel({
     return (
       <section className="relative h-[80vh] max-h-[750px] w-full overflow-hidden">
         <SlideMedia slide={slide} priority />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-navy-900/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-primary-900/70" />
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center px-4">
             {heading && (
@@ -107,7 +107,7 @@ export function HeroCarousel({
               </h1>
             )}
             {subheading && (
-              <p className="mt-4 text-xl text-cream drop-shadow-md md:text-2xl">
+              <p className="mt-4 text-xl text-surface drop-shadow-md md:text-2xl">
                 {subheading}
               </p>
             )}
@@ -153,7 +153,7 @@ export function HeroCarousel({
       </AnimatePresence>
 
       {/* Dark gradient overlay for bottom text */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-navy-900/70 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-primary-900/70 pointer-events-none" />
 
       {/* Slide text */}
       <AnimatePresence mode="wait">
@@ -172,7 +172,7 @@ export function HeroCarousel({
               </h1>
             )}
             {subheading && (
-              <p className="mt-4 text-xl text-cream drop-shadow-md md:text-2xl">
+              <p className="mt-4 text-xl text-surface drop-shadow-md md:text-2xl">
                 {subheading}
               </p>
             )}
@@ -225,7 +225,7 @@ export function HeroCarousel({
                 className={cn(
                   'h-2 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent',
                   index === current
-                    ? 'w-8 bg-gold-500'
+                    ? 'w-8 bg-accent-500'
                     : 'w-2 bg-white/60 hover:bg-white/80'
                 )}
               />
@@ -284,7 +284,7 @@ function HeroButtons({ buttons, locale }: { buttons?: HeroButton[]; locale: 'en'
             href={url}
             target={url.startsWith('http') ? '_blank' : undefined}
             rel={url.startsWith('http') ? 'noopener noreferrer' : undefined}
-            className="inline-flex items-center gap-2 rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-white shadow-lg transition-all hover:scale-105 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-2 rounded-full bg-accent-500 px-6 py-3 text-sm font-semibold text-white shadow-lg transition-all hover:scale-105 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
             style={Object.keys(customStyle).length > 0 ? customStyle : undefined}
           >
             {label}
@@ -371,7 +371,7 @@ function FallbackHero({ locale }: { locale: 'en' | 'fr' }) {
       <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-black/70 via-black/40 to-transparent pointer-events-none z-10" />
 
       {/* Dark gradient overlay for bottom content */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-navy-900/20 to-navy-900/80 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary-900/20 to-primary-900/80 pointer-events-none" />
 
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center px-4 text-center">
@@ -380,7 +380,7 @@ function FallbackHero({ locale }: { locale: 'en' | 'fr' }) {
             ? 'Festival de Jazz de North Hatley'
             : 'North Hatley Jazz Festival'}
         </h1>
-        <p className="mt-4 text-2xl font-semibold text-gold-300 drop-shadow-md md:text-4xl lg:text-5xl">
+        <p className="mt-4 text-2xl font-semibold text-accent-300 drop-shadow-md md:text-4xl lg:text-5xl">
           {locale === 'fr'
             ? '6 au 9 Août 2026'
             : 'August 6–9, 2026'}
@@ -408,7 +408,7 @@ function FallbackHero({ locale }: { locale: 'en' | 'fr' }) {
               className={cn(
                 'h-2 rounded-full transition-all duration-300',
                 index === current
-                  ? 'w-8 bg-gold-500'
+                  ? 'w-8 bg-accent-500'
                   : 'w-2 bg-white/60 hover:bg-white/80'
               )}
             />
@@ -492,7 +492,7 @@ function SlideMedia({ slide, priority, muted = true, onEnded }: { slide: HeroSli
     )
   }
 
-  return <div className="absolute inset-0 bg-navy-900" />
+  return <div className="absolute inset-0 bg-primary-900" />
 }
 
 function PauseIcon({ className }: { className?: string }) {

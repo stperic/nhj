@@ -41,7 +41,7 @@ export default async function VisitPage() {
   const showActivities = data?.showActivities !== false
 
   return (
-    <div className="mx-auto max-w-7xl bg-cream">
+    <div className="bg-surface">
       <Header />
       <main>
         <PageHero
@@ -57,7 +57,7 @@ export default async function VisitPage() {
               <div>
                 <SectionHeading title={t('gettingThereTitle')} />
                 {gettingThere && gettingThere.length > 0 && (
-                  <RichText value={gettingThere} className="text-navy-700" />
+                  <RichText value={gettingThere} className="text-primary-700" />
                 )}
               </div>
               {data?.mapEmbedUrl && (

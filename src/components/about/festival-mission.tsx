@@ -14,13 +14,13 @@ export async function FestivalMission({ content }: FestivalMissionProps) {
   if (!content || content.length === 0) return null
 
   return (
-    <section className="bg-cream-dark py-16">
+    <section className="bg-surface-dark py-16">
       <Container className="max-w-3xl text-center">
         <SectionHeading
           title={t('missionTitle')}
-          className="[&_h2]:text-gold-500"
+          className="[&_h2]:text-accent-500"
         />
-        <RichText value={content} className="text-lg text-navy-700" />
+        <RichText value={content} className="text-lg text-primary-700" />
       </Container>
     </section>
   )

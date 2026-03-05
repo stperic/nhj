@@ -33,7 +33,7 @@ export default async function TeamPage() {
   const foundersContent = locale === 'fr' ? data?.founders_fr : data?.founders_en
 
   return (
-    <div className="mx-auto max-w-7xl bg-cream">
+    <div className="bg-surface">
       <Header />
       <main>
         <PageHero

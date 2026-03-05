@@ -45,7 +45,7 @@ export default async function ArchiveYearPage({ params }: Props) {
   const t = await getTranslations('archives')
 
   return (
-    <div className="mx-auto max-w-7xl bg-cream">
+    <div className="bg-surface">
       <Header />
       <main>
         <PageHero

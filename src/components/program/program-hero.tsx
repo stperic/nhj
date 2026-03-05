@@ -29,7 +29,7 @@ export function ProgramHero({ heroImage, title, subtitle }: ProgramHeroProps) {
           priority
         />
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-navy-900/40 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-primary-900/80 via-primary-900/40 to-transparent" />
       <div className="absolute inset-0 flex flex-col items-center justify-center pt-20 text-center text-white">
         <h1 className="font-heading text-4xl font-bold md:text-5xl lg:text-6xl">
           {title}

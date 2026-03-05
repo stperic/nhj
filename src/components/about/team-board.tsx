@@ -31,15 +31,15 @@ export async function TeamBoard({ members }: TeamBoardProps) {
                     className="object-cover"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-navy-100 text-navy-400">
+                  <div className="flex h-full w-full items-center justify-center bg-primary-100 text-primary-400">
                     {member.name.charAt(0)}
                   </div>
                 )}
               </div>
-              <h3 className="font-heading text-lg font-semibold text-navy-800">
+              <h3 className="font-heading text-lg font-semibold text-primary-800">
                 {member.name}
               </h3>
-              <p className="mt-1 text-sm text-navy-600">
+              <p className="mt-1 text-sm text-primary-600">
                 {locale === 'fr' ? member.role_fr : member.role_en}
               </p>
             </div>

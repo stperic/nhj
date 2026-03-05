@@ -27,7 +27,7 @@ interface ListingCardProps {
 function ListingCard({ name, description, url, photo, badge, badgeColor = 'blue', promo, officialPartner, locale }: ListingCardProps) {
   const content = (
     <div className="group flex gap-3 rounded-xl bg-white p-3 shadow-sm transition-shadow hover:shadow-md">
-      <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-navy-50">
+      <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-primary-50">
         {photo ? (
           <Image
             src={urlFor(photo).width(128).height(128).url()}
@@ -37,15 +37,15 @@ function ListingCard({ name, description, url, photo, badge, badgeColor = 'blue'
             sizes="64px"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-navy-200">
+          <div className="flex h-full w-full items-center justify-center text-primary-200">
             <span className="text-lg font-semibold">{name.charAt(0)}</span>
           </div>
         )}
       </div>
       <div className="min-w-0 flex-1">
-        <h3 className="text-sm font-semibold text-navy-800">{name}</h3>
+        <h3 className="text-sm font-semibold text-primary-800">{name}</h3>
         {description && (
-          <p className="mt-0.5 line-clamp-2 text-xs text-navy-600">{description}</p>
+          <p className="mt-0.5 line-clamp-2 text-xs text-primary-600">{description}</p>
         )}
         <div className="mt-1 flex flex-wrap gap-1">
           {badge && (
@@ -59,7 +59,7 @@ function ListingCard({ name, description, url, photo, badge, badgeColor = 'blue'
             </span>
           )}
           {officialPartner && (
-            <span className="relative overflow-hidden rounded-full bg-gold-500 px-2 py-0.5 text-[10px] font-medium text-white">
+            <span className="relative overflow-hidden rounded-full bg-accent-500 px-2 py-0.5 text-[10px] font-medium text-white">
               {locale === 'fr' ? 'Partenaire officiel' : 'Official Partner'}
               <span className="absolute inset-0 -translate-x-full animate-[shimmer_3s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white/25 to-transparent" />
             </span>

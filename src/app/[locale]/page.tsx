@@ -139,7 +139,7 @@ export default async function HomePage() {
     : DEFAULT_SECTIONS
 
   return (
-    <div className="mx-auto max-w-7xl bg-cream">
+    <div className="bg-surface">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

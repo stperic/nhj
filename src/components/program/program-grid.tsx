@@ -90,7 +90,7 @@ export function ProgramGrid({ columns, maxColumns = 4, testDateTime }: ProgramGr
 
   return (
     <section className="py-16">
-      <h2 className="mb-10 text-center font-heading text-3xl text-navy-800 md:text-4xl">
+      <h2 className="mb-10 text-center font-heading text-3xl text-primary-800 md:text-4xl">
         {t('scheduleTitle')}
       </h2>
 
@@ -99,11 +99,11 @@ export function ProgramGrid({ columns, maxColumns = 4, testDateTime }: ProgramGr
           <button
             type="button"
             onClick={() => setShowPast((v) => !v)}
-            className="inline-flex items-center gap-2 rounded-full border border-navy-200 px-4 py-2 text-sm font-medium text-navy-600 transition-colors hover:bg-navy-50"
+            className="inline-flex items-center gap-2 rounded-full border border-primary-200 px-4 py-2 text-sm font-medium text-primary-600 transition-colors hover:bg-primary-50"
           >
             <span
               className={`inline-block h-3.5 w-3.5 rounded border-2 transition-colors ${
-                showPast ? 'border-gold-500 bg-gold-500' : 'border-navy-300 bg-white'
+                showPast ? 'border-accent-500 bg-accent-500' : 'border-primary-300 bg-white'
               }`}
             >
               {showPast && (
@@ -122,17 +122,17 @@ export function ProgramGrid({ columns, maxColumns = 4, testDateTime }: ProgramGr
           <div key={colIdx} className="flex flex-col gap-6">
             {column.days.map((day) => (
               <div key={day.date}>
-                <h3 className="text-center font-heading text-lg font-semibold capitalize text-navy-800">
+                <h3 className="text-center font-heading text-lg font-semibold capitalize text-primary-800">
                   {formatDayLabel(day.date, locale)}
                 </h3>
                 {/* Horizontal rule under date */}
-                <div className="mt-2 h-1 rounded-full bg-gold-300" />
+                <div className="mt-2 h-1 rounded-full bg-accent-300" />
                 <div className="flex flex-col items-center">
                   {day.events.map((event) => {
                     const status = getEventStatus(event.startTime, event.endTime, now)
                     return (
                       <Link key={event._id} href={`/${locale}/program/${event._id}` as '/'} className="block w-full">
-                        <div className="mx-auto h-3 w-1 rounded-full bg-gold-300" />
+                        <div className="mx-auto h-3 w-1 rounded-full bg-accent-300" />
                         <EventCard event={event} locale={locale} t={t} status={status} />
                       </Link>
                     )
@@ -182,11 +182,11 @@ function EventCard({
         : isPast
           ? 'bg-white/60 opacity-60 grayscale-[30%]'
           : isLive
-            ? 'bg-white ring-2 ring-gold-400 shadow-md'
+            ? 'bg-white ring-2 ring-accent-400 shadow-md'
             : 'bg-white hover:shadow-md'
     }`}>
       {/* Square photo */}
-      <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-navy-100">
+      <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-primary-100">
         {photo ? (
           <Image
             src={urlFor(photo).width(160).height(160).url()}
@@ -196,7 +196,7 @@ function EventCard({
             sizes="80px"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-navy-300">
+          <div className="flex h-full w-full items-center justify-center text-primary-300">
             <MusicIcon className="h-8 w-8" />
           </div>
         )}
@@ -204,12 +204,12 @@ function EventCard({
 
       {/* Details */}
       <div className="min-w-0 flex-1">
-        <h4 className="text-sm font-semibold leading-tight text-navy-800">{title}</h4>
+        <h4 className="text-sm font-semibold leading-tight text-primary-800">{title}</h4>
 
         {/* Time row + primary tag on the right */}
         <div className="mt-0.5 flex items-center justify-between gap-1">
           <div className="flex items-center gap-1.5">
-            <p className="text-xs font-medium text-gold-600">{time}</p>
+            <p className="text-xs font-medium text-accent-600">{time}</p>
             {isLive && !isCancelled && (
               <span className="inline-flex items-center gap-1" aria-hidden="true">
                 <span className="relative flex h-2 w-2">
@@ -224,15 +224,15 @@ function EventCard({
           </div>
           <div className="flex shrink-0 items-center gap-1">
             {isCancelled ? (
-              <span className="rounded-full bg-navy-700 px-2 py-0.5 text-[10px] font-medium text-white">
+              <span className="rounded-full bg-primary-700 px-2 py-0.5 text-[10px] font-medium text-white">
                 {locale === 'fr' ? 'Annulé' : 'Cancelled'}
               </span>
             ) : ticketUrl && !isSoldOut ? (
-              <span className="rounded-full bg-gold-500 px-2.5 py-0.5 text-[10px] font-medium text-white">
+              <span className="rounded-full bg-accent-500 px-2.5 py-0.5 text-[10px] font-medium text-white">
                 {ticketLabel}
               </span>
             ) : event.isFree ? (
-              <span className="rounded-full bg-gold-100 px-2 py-0.5 text-[10px] font-medium text-gold-800">
+              <span className="rounded-full bg-accent-100 px-2 py-0.5 text-[10px] font-medium text-accent-800">
                 {t('free')}
               </span>
             ) : null}
@@ -240,11 +240,11 @@ function EventCard({
         </div>
 
         {artistNames && (
-          <p className="mt-0.5 text-xs text-navy-600">{artistNames}</p>
+          <p className="mt-0.5 text-xs text-primary-600">{artistNames}</p>
         )}
 
         {venueName && (
-          <p className="text-xs text-navy-400">{venueName}</p>
+          <p className="text-xs text-primary-400">{venueName}</p>
         )}
 
         {/* Secondary tags (only if needed beyond the primary) */}

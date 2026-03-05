@@ -62,7 +62,7 @@ export default async function EventDetailPage({ params }: PageProps) {
     : null
 
   return (
-    <div className="mx-auto max-w-7xl bg-cream">
+    <div className="bg-surface">
       <Header />
       <main>
         {/* Hero */}
@@ -77,9 +77,9 @@ export default async function EventDetailPage({ params }: PageProps) {
               sizes="100vw"
             />
           ) : (
-            <div className="h-full w-full bg-navy-800" />
+            <div className="h-full w-full bg-primary-800" />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-navy-900/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-primary-900/80 via-primary-900/40 to-transparent" />
           <div className="absolute inset-0 flex flex-col items-center justify-end pb-10 text-center text-white">
             <h1 className="font-heading text-3xl font-bold md:text-4xl lg:text-5xl">{title}</h1>
           </div>
@@ -90,7 +90,7 @@ export default async function EventDetailPage({ params }: PageProps) {
           <div className="pt-6">
             <Link
               href={`/${locale}/program`}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-gold-600 transition-colors hover:text-gold-700"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-600 transition-colors hover:text-accent-700"
             >
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
@@ -101,7 +101,7 @@ export default async function EventDetailPage({ params }: PageProps) {
 
           {/* Cancelled banner */}
           {event.cancelled && (
-            <div className="mt-6 rounded-xl bg-navy-700 px-6 py-4 text-center">
+            <div className="mt-6 rounded-xl bg-primary-700 px-6 py-4 text-center">
               <span className="text-sm font-semibold uppercase tracking-wide text-white">
                 {locale === 'fr' ? 'Cet événement a été annulé' : 'This event has been cancelled'}
               </span>
@@ -111,20 +111,20 @@ export default async function EventDetailPage({ params }: PageProps) {
           {/* Event info bar */}
           <section className={`mt-6 rounded-xl bg-white p-6 shadow-sm ${event.cancelled ? 'opacity-60 grayscale-[50%]' : ''}`}>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <div className="flex items-center gap-2 text-navy-700">
-                <CalendarIcon className="h-5 w-5 text-gold-500" />
+              <div className="flex items-center gap-2 text-primary-700">
+                <CalendarIcon className="h-5 w-5 text-accent-500" />
                 <span className="text-sm font-medium capitalize">{dateLabel}</span>
               </div>
-              <div className="flex items-center gap-2 text-navy-700">
-                <ClockIcon className="h-5 w-5 text-gold-500" />
+              <div className="flex items-center gap-2 text-primary-700">
+                <ClockIcon className="h-5 w-5 text-accent-500" />
                 <span className="text-sm font-medium">
                   {startTimeLabel}
                   {endTimeLabel && ` – ${endTimeLabel}`}
                 </span>
               </div>
               {event.venue && (
-                <div className="flex items-center gap-2 text-navy-700">
-                  <MapPinIcon className="h-5 w-5 text-gold-500" />
+                <div className="flex items-center gap-2 text-primary-700">
+                  <MapPinIcon className="h-5 w-5 text-accent-500" />
                   <span className="text-sm font-medium">
                     {locale === 'fr' ? event.venue.name_fr : event.venue.name_en}
                   </span>
@@ -132,11 +132,11 @@ export default async function EventDetailPage({ params }: PageProps) {
               )}
               <div className="flex items-center gap-2">
                 {event.isFree ? (
-                  <span className="rounded-full bg-gold-100 px-3 py-1 text-xs font-semibold text-gold-800">
+                  <span className="rounded-full bg-accent-100 px-3 py-1 text-xs font-semibold text-accent-800">
                     {t('free')}
                   </span>
                 ) : event.price ? (
-                  <span className="text-sm font-semibold text-navy-700">${event.price}</span>
+                  <span className="text-sm font-semibold text-primary-700">${event.price}</span>
                 ) : null}
                 {event.ticketStatus === 'soldOutSoon' && (
                   <span className="rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-800">
@@ -154,7 +154,7 @@ export default async function EventDetailPage({ params }: PageProps) {
                   href={ticketUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ml-auto inline-flex items-center gap-2 rounded-full bg-gold-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gold-600"
+                  className="ml-auto inline-flex items-center gap-2 rounded-full bg-accent-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
                 >
                   {ticketLabel}
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
@@ -168,15 +168,15 @@ export default async function EventDetailPage({ params }: PageProps) {
           {/* Event description */}
           {description && (
             <section className="mt-10">
-              <h2 className="mb-4 font-heading text-2xl font-bold text-navy-800">{t('aboutEvent')}</h2>
-              <RichText value={description} className="text-navy-700" />
+              <h2 className="mb-4 font-heading text-2xl font-bold text-primary-800">{t('aboutEvent')}</h2>
+              <RichText value={description} className="text-primary-700" />
             </section>
           )}
 
           {/* Artists */}
           {event.artists && event.artists.length > 0 && (
             <section className="mt-12">
-              <h2 className="mb-6 font-heading text-2xl font-bold text-navy-800">{t('artists')}</h2>
+              <h2 className="mb-6 font-heading text-2xl font-bold text-primary-800">{t('artists')}</h2>
               <div className="space-y-8">
                 {event.artists.map((artist) => (
                   <ArtistCard key={artist._id} artist={artist} locale={locale} />
@@ -204,7 +204,7 @@ function ArtistCard({ artist, locale }: { artist: Artist; locale: 'en' | 'fr' })
   return (
     <div className="flex flex-col gap-5 rounded-xl bg-white p-5 shadow-sm sm:flex-row">
       {artist.photo && (
-        <div className="relative h-48 w-48 shrink-0 self-center overflow-hidden rounded-lg bg-navy-100 sm:self-start">
+        <div className="relative h-48 w-48 shrink-0 self-center overflow-hidden rounded-lg bg-primary-100 sm:self-start">
           <Image
             src={urlFor(artist.photo).width(384).height(384).url()}
             alt={artist.name}
@@ -215,22 +215,22 @@ function ArtistCard({ artist, locale }: { artist: Artist; locale: 'en' | 'fr' })
         </div>
       )}
       <div className="min-w-0 flex-1">
-        <h3 className="font-heading text-xl font-bold text-navy-800">{artist.name}</h3>
-        {genre && <p className="mt-1 text-sm font-medium text-gold-600">{genre}</p>}
-        {bio && <RichText value={bio} className="mt-3 text-sm text-navy-600" />}
+        <h3 className="font-heading text-xl font-bold text-primary-800">{artist.name}</h3>
+        {genre && <p className="mt-1 text-sm font-medium text-accent-600">{genre}</p>}
+        {bio && <RichText value={bio} className="mt-3 text-sm text-primary-600" />}
         <div className="mt-3 flex gap-3">
           {artist.website && (
-            <a href={artist.website} target="_blank" rel="noopener noreferrer" className="text-navy-400 transition-colors hover:text-navy-600" aria-label={`${artist.name} website`}>
+            <a href={artist.website} target="_blank" rel="noopener noreferrer" className="text-primary-400 transition-colors hover:text-primary-600" aria-label={`${artist.name} website`}>
               <GlobeIcon className="h-5 w-5" />
             </a>
           )}
           {artist.instagram && (
-            <a href={artist.instagram} target="_blank" rel="noopener noreferrer" className="text-navy-400 transition-colors hover:text-navy-600" aria-label={`${artist.name} Instagram`}>
+            <a href={artist.instagram} target="_blank" rel="noopener noreferrer" className="text-primary-400 transition-colors hover:text-primary-600" aria-label={`${artist.name} Instagram`}>
               <InstagramIcon className="h-5 w-5" />
             </a>
           )}
           {artist.spotify && (
-            <a href={artist.spotify} target="_blank" rel="noopener noreferrer" className="text-navy-400 transition-colors hover:text-navy-600" aria-label={`${artist.name} Spotify`}>
+            <a href={artist.spotify} target="_blank" rel="noopener noreferrer" className="text-primary-400 transition-colors hover:text-primary-600" aria-label={`${artist.name} Spotify`}>
               <SpotifyIcon className="h-5 w-5" />
             </a>
           )}
@@ -246,10 +246,10 @@ function VenueCard({ venue, locale, label }: { venue: Venue; locale: 'en' | 'fr'
 
   return (
     <section className="mt-12">
-      <h2 className="mb-4 font-heading text-2xl font-bold text-navy-800">{label}</h2>
+      <h2 className="mb-4 font-heading text-2xl font-bold text-primary-800">{label}</h2>
       <div className="flex flex-col gap-4 rounded-xl bg-white p-5 shadow-sm sm:flex-row">
         {venue.photo && (
-          <div className="relative h-40 w-full shrink-0 overflow-hidden rounded-lg bg-navy-100 sm:w-56">
+          <div className="relative h-40 w-full shrink-0 overflow-hidden rounded-lg bg-primary-100 sm:w-56">
             <Image
               src={urlFor(venue.photo).width(448).height(320).url()}
               alt={name}
@@ -260,12 +260,12 @@ function VenueCard({ venue, locale, label }: { venue: Venue; locale: 'en' | 'fr'
           </div>
         )}
         <div className="min-w-0 flex-1">
-          <h3 className="font-heading text-lg font-bold text-navy-800">{name}</h3>
+          <h3 className="font-heading text-lg font-bold text-primary-800">{name}</h3>
           {venue.address && (
-            <p className="mt-1 text-sm text-navy-500">{venue.address}</p>
+            <p className="mt-1 text-sm text-primary-500">{venue.address}</p>
           )}
           {description && (
-            <p className="mt-2 text-sm text-navy-600">{description}</p>
+            <p className="mt-2 text-sm text-primary-600">{description}</p>
           )}
         </div>
       </div>

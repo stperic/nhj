@@ -31,20 +31,20 @@ export function EditionCard({ edition }: EditionCardProps) {
     >
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h3 className="font-heading text-2xl font-bold text-navy-800 group-hover:text-gold-600 md:text-3xl">
+          <h3 className="font-heading text-2xl font-bold text-primary-800 group-hover:text-accent-600 md:text-3xl">
             {edition.year}
           </h3>
-          <p className="mt-1 text-sm text-navy-500">{formatDateRange()}</p>
-          <p className="mt-2 text-navy-700">
+          <p className="mt-1 text-sm text-primary-500">{formatDateRange()}</p>
+          <p className="mt-2 text-primary-700">
             {locale === 'fr' ? edition.tagline_fr : edition.tagline_en}
           </p>
         </div>
-        <div className="shrink-0 text-right text-sm text-navy-400">
+        <div className="shrink-0 text-right text-sm text-primary-400">
           <p>{t('days', { count: edition.days.length })}</p>
           <p>{t('events', { count: totalEvents })}</p>
         </div>
       </div>
-      <div className="mt-4 flex items-center text-sm font-medium text-gold-600 group-hover:text-gold-700">
+      <div className="mt-4 flex items-center text-sm font-medium text-accent-600 group-hover:text-accent-700">
         {t('viewEdition', { year: edition.year })}
         <svg className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />

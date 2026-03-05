@@ -57,7 +57,7 @@ export default async function NewsArticlePage({ params }: Props) {
   )
 
   return (
-    <div className="mx-auto max-w-7xl bg-cream">
+    <div className="bg-surface">
       <Header />
       <main>
         {article.coverImage && (
@@ -70,7 +70,7 @@ export default async function NewsArticlePage({ params }: Props) {
               className={`object-cover ${alignClass[imageAlign]}`}
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-navy-900/40 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-primary-900/80 via-primary-900/40 to-transparent" />
             <div className="absolute inset-0 flex flex-col items-center justify-end pb-12 pt-20 text-center text-white">
               <time className="mb-3 text-sm text-white/70" dateTime={article.publishedAt}>
                 {date}
@@ -85,10 +85,10 @@ export default async function NewsArticlePage({ params }: Props) {
         <Container className="py-12">
           {!article.coverImage && (
             <div className="mb-8 pt-24">
-              <time className="text-sm text-navy-500" dateTime={article.publishedAt}>
+              <time className="text-sm text-primary-500" dateTime={article.publishedAt}>
                 {date}
               </time>
-              <h1 className="font-heading mt-2 text-3xl font-bold text-navy-800 md:text-4xl lg:text-5xl">
+              <h1 className="font-heading mt-2 text-3xl font-bold text-primary-800 md:text-4xl lg:text-5xl">
                 {title}
               </h1>
             </div>
@@ -103,7 +103,7 @@ export default async function NewsArticlePage({ params }: Props) {
                   href={ctaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-gold-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-gold-600"
+                  className="inline-flex items-center gap-2 rounded-full bg-accent-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-accent-600"
                 >
                   {ctaLabel}
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">
@@ -117,7 +117,7 @@ export default async function NewsArticlePage({ params }: Props) {
           <div className="mt-12 text-center">
             <a
               href={`/${locale}/news`}
-              className="text-sm font-medium text-gold-600 hover:text-gold-700"
+              className="text-sm font-medium text-accent-600 hover:text-accent-700"
             >
               ← {t('seeAll')}
             </a>

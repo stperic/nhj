@@ -9,7 +9,7 @@ export function Badge({ isFree, className }: { isFree: boolean; className?: stri
         'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium',
         isFree
           ? 'bg-green-100 text-green-800'
-          : 'bg-gold-100 text-gold-800',
+          : 'bg-accent-100 text-accent-800',
         className
       )}
     >

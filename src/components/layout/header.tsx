@@ -141,7 +141,7 @@ function HeaderWrapper() {
         ref={headerRef}
         style={{ top: bannerHeight }}
         className={cn(
-          'fixed z-30 w-full max-w-7xl left-1/2 -translate-x-1/2 transition-all duration-300',
+          'fixed z-30 w-full left-0 transition-all duration-300',
           scrolled
             ? 'glass shadow-lg'
             : 'bg-transparent'
@@ -157,7 +157,7 @@ function HeaderWrapper() {
             <div className="w-40 h-20 rounded-[50%] glass -mt-10" />
           </div>
         )}
-        <div className="relative mx-auto w-full px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
 
           {/* Mobile header: logo centered, lang+hamburger right */}
           <div className="flex h-16 items-center lg:hidden">
@@ -206,8 +206,8 @@ function HeaderWrapper() {
                       className={cn(
                         'font-body flex items-center gap-1 text-sm font-medium transition-colors',
                         scrolled
-                          ? 'text-cream hover:text-gold-300'
-                          : 'text-white drop-shadow-md hover:text-gold-300'
+                          ? 'text-surface hover:text-accent-300'
+                          : 'text-white drop-shadow-md hover:text-accent-300'
                       )}
                       aria-expanded={aboutOpen}
                       aria-haspopup="true"
@@ -219,12 +219,12 @@ function HeaderWrapper() {
                     {/* Dropdown panel */}
                     {aboutOpen && (
                       <div className="absolute left-0 top-full pt-2">
-                        <div className="min-w-48 rounded-lg bg-navy-900/95 py-2 shadow-xl backdrop-blur-sm">
+                        <div className="min-w-48 rounded-lg bg-primary-900/95 py-2 shadow-xl backdrop-blur-sm">
                           {aboutItems.map((sub) => (
                             <Link
                               key={sub.href}
                               href={sub.href}
-                              className="block px-4 py-2.5 text-sm text-cream/90 transition-colors hover:bg-navy-800 hover:text-gold-300"
+                              className="block px-4 py-2.5 text-sm text-surface/90 transition-colors hover:bg-primary-800 hover:text-accent-300"
                             >
                               {sub.label}
                             </Link>
@@ -240,8 +240,8 @@ function HeaderWrapper() {
                     className={cn(
                       'font-body text-sm font-medium transition-colors',
                       scrolled
-                        ? 'text-cream hover:text-gold-300'
-                        : 'text-white drop-shadow-md hover:text-gold-300'
+                        ? 'text-surface hover:text-accent-300'
+                        : 'text-white drop-shadow-md hover:text-accent-300'
                     )}
                   >
                     {item.label}
@@ -255,8 +255,8 @@ function HeaderWrapper() {
               <SocialIcons
                 iconClassName={cn(
                   scrolled
-                    ? 'text-cream hover:text-gold-300'
-                    : 'text-white drop-shadow-md hover:text-gold-300'
+                    ? 'text-surface hover:text-accent-300'
+                    : 'text-white drop-shadow-md hover:text-accent-300'
                 )}
               />
               <div className="ml-2">

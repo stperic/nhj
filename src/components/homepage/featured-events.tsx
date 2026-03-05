@@ -21,7 +21,7 @@ export function FeaturedEvents({ events }: FeaturedEventsProps) {
   if (!events || events.length === 0) return null
 
   return (
-    <section className="py-12 md:py-16 bg-cream-dark" aria-labelledby="featured-events-heading">
+    <section className="py-12 md:py-16 bg-surface-dark" aria-labelledby="featured-events-heading">
       <Container>
         <SectionHeading
           title={t('featuredEvents')}
@@ -34,14 +34,14 @@ export function FeaturedEvents({ events }: FeaturedEventsProps) {
         className={cn(
           'flex gap-5 overflow-x-auto px-4 pb-4 pt-2',
           'snap-x snap-mandatory',
-          'scrollbar-thin scrollbar-thumb-navy-300 scrollbar-track-transparent',
+          'scrollbar-thin scrollbar-thumb-primary-300 scrollbar-track-transparent',
           // Full-bleed from container edge on wider screens
           'sm:px-6 lg:px-8',
           // Hide scrollbar visually but keep functional
           '[&::-webkit-scrollbar]:h-1.5',
           '[&::-webkit-scrollbar-track]:bg-transparent',
           '[&::-webkit-scrollbar-thumb]:rounded-full',
-          '[&::-webkit-scrollbar-thumb]:bg-navy-300/60'
+          '[&::-webkit-scrollbar-thumb]:bg-primary-300/60'
         )}
         role="list"
         aria-label={t('featuredEvents')}
@@ -57,7 +57,7 @@ export function FeaturedEvents({ events }: FeaturedEventsProps) {
         ))}
 
         {/* CTA card at the end */}
-        <div className="snap-start shrink-0 flex w-56 items-center justify-center rounded-xl border-2 border-dashed border-navy-300 bg-white/50 p-6">
+        <div className="snap-start shrink-0 flex w-56 items-center justify-center rounded-xl border-2 border-dashed border-primary-300 bg-white/50 p-6">
           <Button href="/program" variant="secondary">
             {tBtn('seeProgram')}
           </Button>

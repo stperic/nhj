@@ -39,7 +39,7 @@ const components = {
         href={value?.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-gold-600 underline transition-colors hover:text-gold-700"
+        className="text-accent-600 underline transition-colors hover:text-accent-700"
       >
         {children}
       </a>

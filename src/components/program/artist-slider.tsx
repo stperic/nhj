@@ -17,7 +17,7 @@ export function ArtistSlider({ artists }: ArtistSliderProps) {
 
   return (
     <section className="py-16">
-      <h2 className="mb-10 text-center font-heading text-3xl text-navy-800 md:text-4xl">
+      <h2 className="mb-10 text-center font-heading text-3xl text-primary-800 md:text-4xl">
         {t('featuredArtists')}
       </h2>
 
@@ -29,7 +29,7 @@ export function ArtistSlider({ artists }: ArtistSliderProps) {
           '[&::-webkit-scrollbar]:h-1.5',
           '[&::-webkit-scrollbar-track]:bg-transparent',
           '[&::-webkit-scrollbar-thumb]:rounded-full',
-          '[&::-webkit-scrollbar-thumb]:bg-navy-300/60'
+          '[&::-webkit-scrollbar-thumb]:bg-primary-300/60'
         )}
         role="list"
         aria-label={t('featuredArtists')}
@@ -40,7 +40,7 @@ export function ArtistSlider({ artists }: ArtistSliderProps) {
             className="w-64 shrink-0 snap-start"
             role="listitem"
           >
-            <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-navy-100">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-primary-100">
               {artist.photo ? (
                 <SanityImage
                   image={artist.photo}
@@ -50,11 +50,11 @@ export function ArtistSlider({ artists }: ArtistSliderProps) {
                   className="object-cover transition-transform duration-300 hover:scale-105"
                 />
               ) : (
-                <div className="flex h-full items-center justify-center text-navy-400">
+                <div className="flex h-full items-center justify-center text-primary-400">
                   <span className="text-4xl">🎵</span>
                 </div>
               )}
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-900/80 to-transparent p-4 pt-12">
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary-900/80 to-transparent p-4 pt-12">
                 <h3 className="font-heading text-lg font-semibold text-white">
                   {artist.name}
                 </h3>

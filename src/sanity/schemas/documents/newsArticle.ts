@@ -185,6 +185,14 @@ export default defineType({
         }).warning('Must be a valid hex color (e.g. #ffffff)'),
     }),
     defineField({
+      name: 'featured',
+      title: 'Featured',
+      type: 'boolean',
+      group: 'promotion',
+      description: 'Display this article with a larger hero card layout on the news page and homepage.',
+      initialValue: false,
+    }),
+    defineField({
       name: 'showcaseOnHomepage',
       title: 'Showcase on Homepage',
       type: 'boolean',

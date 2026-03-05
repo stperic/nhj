@@ -62,7 +62,7 @@ export function InvolvementCards({ data, locale }: InvolvementCardsProps) {
   return (
     <section className="px-4 py-12 md:py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
-        <h2 className="font-heading mb-12 text-center text-3xl font-bold text-navy-900 md:text-4xl lg:text-5xl">
+        <h2 className="font-heading mb-12 text-center text-3xl font-bold text-primary-900 md:text-4xl lg:text-5xl">
           {t('sectionTitle')}
         </h2>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
@@ -90,16 +90,16 @@ export function InvolvementCards({ data, locale }: InvolvementCardsProps) {
                 )}
               </div>
               <div className="p-6">
-                <h3 className="font-heading mb-2 text-xl font-semibold text-navy-900">
+                <h3 className="font-heading mb-2 text-xl font-semibold text-primary-900">
                   {card.title || t(card.titleKey)}
                 </h3>
-                <p className="font-body mb-4 text-sm leading-relaxed text-navy-700/70">
+                <p className="font-body mb-4 text-sm leading-relaxed text-primary-700/70">
                   {card.desc || t(card.descKey)}
                 </p>
                 <div className="flex flex-wrap items-center gap-3">
                   <a
                     href={`/${currentLocale}${card.href}`}
-                    className="text-sm font-semibold text-gold-600 hover:text-gold-700"
+                    className="text-sm font-semibold text-accent-600 hover:text-accent-700"
                   >
                     {t('learnMore')} →
                   </a>
@@ -108,7 +108,7 @@ export function InvolvementCards({ data, locale }: InvolvementCardsProps) {
                       href={card.ctaUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gold-600"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-accent-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
                     >
                       {card.ctaLabel}
                       <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">

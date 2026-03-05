@@ -16,10 +16,10 @@ export function VisitSection({ title, content, variant = 'light', children }: Vi
 
   if (variant === 'dark') {
     return (
-      <section className="bg-navy-800 py-16 text-white">
+      <section className="bg-primary-800 py-16 text-white">
         <Container>
           <div className="mx-auto max-w-3xl">
-            <SectionHeading title={title} className="[&_h2]:text-gold-400" />
+            <SectionHeading title={title} className="[&_h2]:text-accent-400" />
             {content && content.length > 0 && (
               <RichText value={content} className="text-white/90" />
             )}
@@ -36,7 +36,7 @@ export function VisitSection({ title, content, variant = 'light', children }: Vi
         <div className="mx-auto max-w-3xl">
           <SectionHeading title={title} />
           {content && content.length > 0 && (
-            <RichText value={content} className="text-navy-700" />
+            <RichText value={content} className="text-primary-700" />
           )}
         </div>
         {children}

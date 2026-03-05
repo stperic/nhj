@@ -84,7 +84,7 @@ export function AnnouncementBanner({ message, link, color, textColor }: Announce
           exit={{ height: 0, opacity: 0 }}
           transition={{ duration: 0.3, ease: 'easeInOut' }}
           onAnimationComplete={updateHeight}
-          className="fixed top-0 left-1/2 z-40 w-full max-w-7xl -translate-x-1/2 overflow-hidden"
+          className="fixed top-0 left-0 z-40 w-full overflow-hidden"
         >
           <div
             className="relative px-10 py-2.5 text-center text-sm font-medium"

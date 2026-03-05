@@ -41,7 +41,7 @@ export default async function ProgramPage() {
   const artists = extractUniqueArtists(events)
 
   return (
-    <div className="mx-auto max-w-7xl bg-cream">
+    <div className="bg-surface">
       <Header />
       <main>
         <ProgramHero
@@ -52,7 +52,7 @@ export default async function ProgramPage() {
         <Container>
           {aboutContent && (
             <section className="py-12">
-              <RichText value={aboutContent} className="mx-auto max-w-3xl text-center text-navy-700" />
+              <RichText value={aboutContent} className="mx-auto max-w-3xl text-center text-primary-700" />
             </section>
           )}
           {hasEdition && events.length > 0 && (
@@ -61,10 +61,10 @@ export default async function ProgramPage() {
               <ProgramGrid columns={columns} maxColumns={maxColumns} testDateTime={programPage?.testDateTime} />
             </>
           )}
-          <div className="border-t border-navy-200 py-12 text-center">
+          <div className="border-t border-primary-200 py-12 text-center">
             <Link
               href={`/${locale}/program/archives`}
-              className="inline-flex items-center gap-2 rounded-full border-2 border-gold-400 px-6 py-3 font-medium text-gold-700 transition-colors hover:bg-gold-50"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-accent-400 px-6 py-3 font-medium text-accent-700 transition-colors hover:bg-accent-50"
             >
               {t('previousEditions')}
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">

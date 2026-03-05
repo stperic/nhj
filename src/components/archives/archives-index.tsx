@@ -23,7 +23,7 @@ export function ArchivesIndex({ editions }: ArchivesIndexProps) {
       <div className="mt-12 text-center">
         <Link
           href={'/program' as '/'}
-          className="text-sm font-medium text-gold-600 hover:text-gold-700"
+          className="text-sm font-medium text-accent-600 hover:text-accent-700"
         >
           &larr; {t('backToProgram')}
         </Link>

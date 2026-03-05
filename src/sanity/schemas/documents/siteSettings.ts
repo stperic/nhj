@@ -7,12 +7,39 @@ export default defineType({
   type: 'document',
   icon: CogIcon,
   groups: [
+    { name: 'theme', title: 'Theme' },
     { name: 'hero', title: 'Hero', default: true },
     { name: 'announcement', title: 'Announcement' },
     { name: 'homepage', title: 'Homepage' },
     { name: 'contact', title: 'Contact & Social' },
   ],
   fields: [
+    // ── Theme group ───────────────────────────────────
+    defineField({
+      name: 'theme',
+      title: 'Site Theme',
+      description: 'Select a color palette and font pairing for the entire site. Change takes effect immediately after publish.',
+      type: 'string',
+      group: 'theme',
+      initialValue: 'classic-jazz',
+      options: {
+        list: [
+          { title: 'Classic Jazz — Navy / Gold / Montserrat', value: 'classic-jazz' },
+          { title: 'Sapphire Lounge — Deep navy / Brass / Playfair + Lato', value: 'sapphire-lounge' },
+          { title: 'Lakeside Teal — Lake blue / Amber / Lora + Inter', value: 'lakeside-teal' },
+          { title: 'Emerald Velvet — Forest green / Old gold / DM Serif + DM Sans', value: 'emerald-velvet' },
+          { title: 'Copper Cashmere — Earthy brown / Terracotta / Cormorant + Nunito Sans', value: 'copper-cashmere' },
+          { title: 'Garnet Noir — Burgundy / Warm gold / Playfair + Inter', value: 'garnet-noir' },
+          { title: 'Ocean Suite — Teal-navy / Brass / Lora + Plus Jakarta Sans', value: 'ocean-suite' },
+          { title: 'Charcoal Modern — Charcoal / Blue / Space Grotesk + Inter', value: 'charcoal-modern' },
+          { title: 'Slate Pewter — Blue-gray / Teal-green / Figtree', value: 'slate-pewter' },
+          { title: 'Midnight Serenade — Indigo / Sky blue / Bebas Neue + Lato', value: 'midnight-serenade' },
+          { title: 'Champagne Dusk — Champagne / Orange / Cormorant + DM Sans', value: 'champagne-dusk' },
+        ],
+        layout: 'dropdown',
+      },
+    }),
+
     // ── Hero group ──────────────────────────────────────
     defineField({
       name: 'heroDefaultHeading_en',

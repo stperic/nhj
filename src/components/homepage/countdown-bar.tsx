@@ -67,7 +67,7 @@ export function CountdownBar({ startDate, endDate }: CountdownBarProps) {
 
   return (
     <div
-      className="w-full bg-navy-800 py-3"
+      className="w-full bg-primary-800 py-3"
       aria-live="polite"
       aria-atomic="true"
     >
@@ -85,7 +85,7 @@ export function CountdownBar({ startDate, endDate }: CountdownBarProps) {
               <div key={label} className="flex items-center gap-4 sm:gap-8">
                 <TimeUnit value={value} label={label} />
                 {index < 3 && (
-                  <span className="text-gold-400 text-xl font-bold select-none">:</span>
+                  <span className="text-accent-400 text-xl font-bold select-none">:</span>
                 )}
               </div>
             ))}
@@ -95,21 +95,21 @@ export function CountdownBar({ startDate, endDate }: CountdownBarProps) {
         {mounted && state === 'during' && (
           <div className="flex items-center gap-3">
             <span
-              className="inline-block h-3 w-3 rounded-full bg-gold-400 animate-pulse"
+              className="inline-block h-3 w-3 rounded-full bg-accent-400 animate-pulse"
               aria-hidden="true"
             />
-            <p className="text-base font-semibold text-gold-400 sm:text-lg">
+            <p className="text-base font-semibold text-accent-400 sm:text-lg">
               {t('happeningNow')}
             </p>
             <span
-              className="inline-block h-3 w-3 rounded-full bg-gold-400 animate-pulse"
+              className="inline-block h-3 w-3 rounded-full bg-accent-400 animate-pulse"
               aria-hidden="true"
             />
           </div>
         )}
 
         {mounted && state === 'after' && (
-          <p className="text-base font-semibold text-cream sm:text-lg">
+          <p className="text-base font-semibold text-surface sm:text-lg">
             {t('seeYouNextYear')}
           </p>
         )}
@@ -121,10 +121,10 @@ export function CountdownBar({ startDate, endDate }: CountdownBarProps) {
 function TimeUnit({ value, label }: { value: number; label: string }) {
   return (
     <div className="flex flex-col items-center min-w-[3rem]">
-      <span className="font-heading text-2xl font-bold tabular-nums text-gold-400 sm:text-3xl">
+      <span className="font-heading text-2xl font-bold tabular-nums text-accent-400 sm:text-3xl">
         {String(value).padStart(2, '0')}
       </span>
-      <span className="text-xs uppercase tracking-widest text-navy-200 mt-0.5">
+      <span className="text-xs uppercase tracking-widest text-primary-200 mt-0.5">
         {label}
       </span>
     </div>

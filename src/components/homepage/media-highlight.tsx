@@ -12,7 +12,7 @@ export function MediaHighlight({ image, videoUrl }: MediaHighlightProps) {
 
   return (
     <section
-      className="w-full overflow-hidden bg-navy-900"
+      className="w-full overflow-hidden bg-primary-900"
       aria-label="Media highlight"
     >
       {/* 16:9 on desktop, ~9:16 portrait ratio on mobile */}

@@ -23,11 +23,11 @@ export async function FestivalStory({ content, image }: FestivalStoryProps) {
     : undefined
 
   return (
-    <section className="bg-navy-900 py-16 text-white">
+    <section className="bg-primary-900 py-16 text-white">
       <Container>
         <SectionHeading
           title={t('storyTitle')}
-          className="[&_h2]:text-gold-400"
+          className="[&_h2]:text-accent-400"
         />
         <div className={hasImage ? 'grid gap-10 lg:grid-cols-2 lg:gap-16' : 'mx-auto max-w-3xl'}>
           <RichText value={content} className="text-white/90" />

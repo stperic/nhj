@@ -16,7 +16,7 @@ export async function AboutSnippet({ content, locale }: AboutSnippetProps) {
 
   return (
     <section
-      className="py-12 md:py-16 lg:py-20 bg-cream"
+      className="py-12 md:py-16 lg:py-20 bg-surface"
       aria-labelledby="about-heading"
     >
       <Container>
@@ -25,7 +25,7 @@ export async function AboutSnippet({ content, locale }: AboutSnippetProps) {
           <div>
             <h2
               id="about-heading"
-              className="font-heading text-3xl font-bold text-navy-800 md:text-4xl lg:text-5xl mb-6"
+              className="font-heading text-3xl font-bold text-primary-800 md:text-4xl lg:text-5xl mb-6"
             >
               {locale === 'fr'
                 ? 'À propos du festival'
@@ -57,15 +57,15 @@ function DecorativeElement() {
   return (
     <div className="relative w-full max-w-sm aspect-square">
       {/* Layered geometric decorative shapes evoking jazz / North Hatley */}
-      <div className="absolute inset-0 rounded-full border-2 border-gold-300/40" />
-      <div className="absolute inset-8 rounded-full border-2 border-gold-400/50" />
-      <div className="absolute inset-16 rounded-full bg-navy-800/5 border-2 border-navy-200" />
+      <div className="absolute inset-0 rounded-full border-2 border-accent-300/40" />
+      <div className="absolute inset-8 rounded-full border-2 border-accent-400/50" />
+      <div className="absolute inset-16 rounded-full bg-primary-800/5 border-2 border-primary-200" />
 
       {/* Musical note SVG centred */}
       <div className="absolute inset-0 flex items-center justify-center">
         <svg
           viewBox="0 0 80 100"
-          className="h-24 w-24 text-gold-500 opacity-70"
+          className="h-24 w-24 text-accent-500 opacity-70"
           fill="currentColor"
           aria-hidden="true"
         >
@@ -74,10 +74,10 @@ function DecorativeElement() {
       </div>
 
       {/* Corner accent dots */}
-      <div className="absolute top-4 right-4 h-3 w-3 rounded-full bg-gold-400" />
-      <div className="absolute bottom-4 left-4 h-3 w-3 rounded-full bg-gold-400" />
-      <div className="absolute top-4 left-4 h-2 w-2 rounded-full bg-navy-300" />
-      <div className="absolute bottom-4 right-4 h-2 w-2 rounded-full bg-navy-300" />
+      <div className="absolute top-4 right-4 h-3 w-3 rounded-full bg-accent-400" />
+      <div className="absolute bottom-4 left-4 h-3 w-3 rounded-full bg-accent-400" />
+      <div className="absolute top-4 left-4 h-2 w-2 rounded-full bg-primary-300" />
+      <div className="absolute bottom-4 right-4 h-2 w-2 rounded-full bg-primary-300" />
     </div>
   )
 }

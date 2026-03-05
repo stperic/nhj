@@ -14,11 +14,11 @@ export async function TeamFounders({ content }: TeamFoundersProps) {
   if (!content || content.length === 0) return null
 
   return (
-    <section className="bg-navy-800 py-16 text-white">
+    <section className="bg-primary-800 py-16 text-white">
       <Container className="max-w-3xl text-center">
         <SectionHeading
           title={t('foundersTitle')}
-          className="[&_h2]:text-gold-400"
+          className="[&_h2]:text-accent-400"
         />
         <RichText value={content} className="text-lg text-white/90" />
       </Container>

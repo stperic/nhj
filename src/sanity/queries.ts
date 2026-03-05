@@ -37,6 +37,7 @@ export const HOMEPAGE_QUERY = groq`{
     excerpt_fr,
     coverImage,
     publishedAt,
+    featured,
     ctaLabel_fr,
     ctaLabel_en,
     ctaUrl_fr,
@@ -69,6 +70,7 @@ export const HOMEPAGE_QUERY = groq`{
   },
   "siteSettings": *[_type == "siteSettings"][0] {
     _id,
+    theme,
     heroDefaultHeading_en,
     heroDefaultHeading_fr,
     heroDefaultSubheading_en,
@@ -302,7 +304,7 @@ export const GET_INVOLVED_PAGE_QUERY = groq`*[_type == "getInvolvedPage"][0] {
   volunteerBody_en
 }`
 
-export const ALL_NEWS_QUERY = groq`*[_type == "newsArticle" && archived != true] | order(publishedAt desc) {
+export const ALL_NEWS_QUERY = groq`*[_type == "newsArticle" && archived != true] | order(featured desc, publishedAt desc) {
   _id,
   title_en,
   title_fr,
@@ -311,6 +313,7 @@ export const ALL_NEWS_QUERY = groq`*[_type == "newsArticle" && archived != true]
   excerpt_fr,
   coverImage,
   publishedAt,
+  featured,
   ctaLabel_fr,
   ctaLabel_en,
   ctaUrl_fr,
@@ -337,6 +340,7 @@ export const SHOWCASE_NEWS_QUERY = groq`*[_type == "newsArticle" && showcaseOnHo
   excerpt_fr,
   coverImage,
   publishedAt,
+  featured,
   ctaLabel_fr,
   ctaLabel_en,
   ctaUrl_fr,
@@ -452,6 +456,7 @@ export const NEWS_PAGE_QUERY = groq`*[_type == "newsPage"][0] {
 
 export const SITE_SETTINGS_QUERY = groq`*[_type == "siteSettings"][0] {
   _id,
+  theme,
   heroDefaultHeading_en,
   heroDefaultHeading_fr,
   heroDefaultSubheading_en,

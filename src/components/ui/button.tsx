@@ -15,11 +15,11 @@ interface ButtonProps {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    'bg-gold-500 text-white hover:bg-gold-600 focus-visible:ring-gold-500',
+    'bg-accent-500 text-white hover:bg-accent-600 focus-visible:ring-accent-500',
   secondary:
-    'bg-navy-800 text-white hover:bg-navy-700 focus-visible:ring-navy-500',
+    'bg-primary-800 text-white hover:bg-primary-700 focus-visible:ring-primary-500',
   ghost:
-    'bg-transparent text-navy-800 hover:bg-navy-100 focus-visible:ring-navy-500',
+    'bg-transparent text-primary-800 hover:bg-primary-100 focus-visible:ring-primary-500',
 }
 
 export function Button({

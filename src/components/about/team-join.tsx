@@ -17,7 +17,7 @@ export async function TeamJoin({ content }: TeamJoinProps) {
     <section className="py-16">
       <Container className="max-w-3xl text-center">
         <SectionHeading title={t('joinTitle')} />
-        <RichText value={content} className="text-lg text-navy-700" />
+        <RichText value={content} className="text-lg text-primary-700" />
       </Container>
     </section>
   )

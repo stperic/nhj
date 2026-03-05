@@ -27,7 +27,7 @@ export default async function GetInvolvedPage() {
   const data = await getGetInvolvedPageData()
 
   return (
-    <div className="mx-auto max-w-7xl bg-cream">
+    <div className="bg-surface">
       <Header />
       <main>
         <PageHero

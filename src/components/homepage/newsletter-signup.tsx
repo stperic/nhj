@@ -15,7 +15,7 @@ export function NewsletterSignup({ subscribeUrl }: NewsletterSignupProps) {
 
   return (
     <section
-      className="bg-navy-800 py-12 md:py-16 lg:py-20"
+      className="bg-primary-800 py-12 md:py-16 lg:py-20"
       aria-labelledby="newsletter-heading"
     >
       <Container>
@@ -23,14 +23,14 @@ export function NewsletterSignup({ subscribeUrl }: NewsletterSignupProps) {
           <SectionHeading
             title={t('newsletter')}
             subtitle={t('newsletterSubtitle')}
-            className="[&_h2]:text-cream [&_p]:text-navy-200"
+            className="[&_h2]:text-surface [&_p]:text-primary-200"
           />
 
           <div className="mt-8">
             <button
               type="button"
               onClick={() => openSubscribePopup(subscribeUrl)}
-              className="rounded-full bg-gold-500 px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-800"
+              className="rounded-full bg-accent-500 px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-primary-800"
             >
               {tFooter('subscribe')}
             </button>
