@@ -16,7 +16,7 @@ html.dark body { color: #aab7cd; }
 html.dark .bg-white { background-color: rgba(255, 255, 255, 0.05) !important; }
 
 /* Text overrides */
-html.dark .text-primary-900 { color: #eef1f6 !important; }
+html.dark .text-primary-900 { color: #e69535 !important; }
 html.dark .text-primary-800 { color: #e0e5ed !important; }
 html.dark .text-primary-700 { color: #d5dbe6 !important; }
 html.dark .text-primary-600 { color: #aab7cd !important; }
