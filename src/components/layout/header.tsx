@@ -215,7 +215,7 @@ function HeaderWrapper() {
                                 'block px-4 py-2.5 text-sm transition-colors',
                                 scrolled
                                   ? 'text-primary-700 hover:bg-primary-50 hover:text-accent-600'
-                                  : 'text-surface/90 hover:bg-primary-800 hover:text-accent-300'
+                                  : 'text-primary-100 hover:bg-primary-800 hover:text-accent-300'
                               )}
                             >
                               {sub.label}

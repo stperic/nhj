@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
 import { getMessages, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import { draftMode } from 'next/headers'
+import { cookies, draftMode } from 'next/headers'
 import { VisualEditing } from 'next-sanity/visual-editing'
 import { routing } from '@/i18n/routing'
 import { montserrat } from '@/lib/fonts'
@@ -14,6 +14,7 @@ import { AnnouncementBanner } from '@/components/layout/announcement-banner'
 import { ThemeProvider } from '@/components/layout/theme-provider'
 import { getSiteSettings, getPromotedNews } from '@/sanity/fetchers'
 import { localizedField } from '@/lib/localize'
+import { DARK_MODE_COOKIE, DARK_CSS } from '@/lib/dark-mode-css'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -71,6 +72,8 @@ export default async function LocaleLayout({
   setRequestLocale(locale)
   const messages = await getMessages()
   const { isEnabled: isDraftMode } = await draftMode()
+  const cookieStore = await cookies()
+  const isDarkMode = cookieStore.get(DARK_MODE_COOKIE)?.value === 'true'
   const [siteSettings, promotedNews] = await Promise.all([
     getSiteSettings(),
     getPromotedNews(),
@@ -99,9 +102,12 @@ export default async function LocaleLayout({
   }
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} className={isDarkMode ? 'dark' : undefined} suppressHydrationWarning>
       <head>
         <ThemeProvider slug={siteSettings?.theme} />
+        {isDarkMode && (
+          <style dangerouslySetInnerHTML={{ __html: DARK_CSS }} />
+        )}
       </head>
       <body
         className={`${montserrat.variable} antialiased bg-surface text-primary-800`}
