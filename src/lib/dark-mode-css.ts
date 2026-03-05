@@ -50,8 +50,9 @@ html.dark .hover\\:shadow-lg:hover { box-shadow: 0 10px 15px rgba(0, 0, 0, 0.5) 
 html.dark .grayscale { filter: grayscale(1) sepia(1) hue-rotate(190deg) saturate(1.2) brightness(0.7) !important; }
 html.dark .group:hover .grayscale { filter: grayscale(0) !important; }
 
-/* Accent color text on light backgrounds → brighter in dark */
+/* Accent color text → brighter in dark */
 html.dark .text-accent-600 { color: #e69535 !important; }
+html.dark .text-accent-300 { color: #e69535 !important; }
 
 /* Partner logo cards: keep white background in dark mode */
 html.dark .nhj-keep-white { background-color: #ffffff !important; }
