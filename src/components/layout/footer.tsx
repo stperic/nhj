@@ -120,7 +120,7 @@ export async function Footer() {
         <div className="hidden lg:grid lg:grid-cols-[180px_1fr_1fr_1fr] lg:divide-x lg:divide-primary-200 [&>div]:lg:px-8 [&>div:first-child]:lg:pl-0 [&>div:last-child]:lg:pr-0">
 
           {/* Col 1: Logo */}
-          <div className="flex items-center justify-center self-center">
+          <div className="flex items-center justify-center">
             <Link href="/" aria-label="North Hatley Jazz Festival — Home">
               <span className="nhj-logo-color scale-[1.2] origin-center"><Logo variant="color" /></span>
               <span className="nhj-logo-white hidden scale-[1.2] origin-center"><Logo variant="white" /></span>
