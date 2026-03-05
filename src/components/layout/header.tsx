@@ -98,7 +98,7 @@ function HeaderWrapper() {
 
   // Style helpers based on scroll state
   const linkClass = cn(
-    'font-body text-sm font-medium transition-colors',
+    'font-body text-sm font-bold transition-colors',
     scrolled
       ? 'text-primary-800 hover:text-accent-600'
       : 'text-white drop-shadow-md hover:text-accent-300'

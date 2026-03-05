@@ -19,7 +19,7 @@ export function LanguageSwitcher({ scrolled }: LanguageSwitcherProps) {
     <button
       onClick={() => router.replace(pathname, { locale: otherLocale })}
       className={cn(
-        'rounded-full border px-3 py-1.5 text-sm font-medium transition-colors',
+        'rounded-full border px-3 py-1.5 text-sm font-bold transition-colors',
         scrolled
           ? 'border-primary-300 text-primary-800 hover:bg-primary-50'
           : 'border-white/40 text-white drop-shadow-md hover:bg-white/10'
