@@ -41,7 +41,8 @@ export async function Footer() {
           {/* Logo centered */}
           <div className="mb-8 flex justify-center">
             <Link href="/" aria-label="North Hatley Jazz Festival — Home">
-              <Logo variant="color" />
+              <span className="nhj-logo-color"><Logo variant="color" /></span>
+              <span className="nhj-logo-white hidden"><Logo variant="white" /></span>
             </Link>
           </div>
 
@@ -121,7 +122,8 @@ export async function Footer() {
           {/* Col 1: Logo */}
           <div className="flex items-center justify-center self-center">
             <Link href="/" aria-label="North Hatley Jazz Festival — Home">
-              <Logo variant="color" />
+              <span className="nhj-logo-color"><Logo variant="color" /></span>
+              <span className="nhj-logo-white hidden"><Logo variant="white" /></span>
             </Link>
           </div>
 

@@ -3,8 +3,30 @@
 import { useState, useEffect, useCallback } from 'react'
 import { cn } from '@/lib/utils'
 
-const DARK_STYLE_ID = 'nhj-dark-mode'
+const DARK_STYLE_ID = 'nhj-dark-mode-css'
 const STORAGE_KEY = 'nhj-dark-mode'
+
+/**
+ * Hook to read the current dark mode state reactively.
+ * Returns false during SSR / before hydration.
+ */
+export function useDarkMode(): boolean {
+  const [dark, setDark] = useState(false)
+
+  useEffect(() => {
+    // Initial read
+    setDark(document.documentElement.classList.contains('dark'))
+
+    // Watch for changes (from toggle or other tabs)
+    const observer = new MutationObserver(() => {
+      setDark(document.documentElement.classList.contains('dark'))
+    })
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+    return () => observer.disconnect()
+  }, [])
+
+  return dark
+}
 
 // All dark mode CSS — injected at runtime to bypass Tailwind 4's build pipeline
 const DARK_CSS = `
@@ -57,6 +79,10 @@ html.dark .grayscale { filter: grayscale(0) !important; }
 
 /* Accent color text on light backgrounds → brighter in dark */
 html.dark .text-accent-600 { color: #e69535 !important; }
+
+/* Footer logo swap: hide color, show white */
+html.dark .nhj-logo-color { display: none !important; }
+html.dark .nhj-logo-white { display: inline !important; }
 `
 
 interface DarkModeToggleProps {

@@ -9,7 +9,7 @@ import { LanguageSwitcher } from './language-switcher'
 import { MobileMenu } from './mobile-menu'
 import { SocialIcons } from '@/components/shared/social-icons'
 import { HamburgerIcon, ChevronDownIcon } from '@/components/icons'
-import { DarkModeToggle } from './dark-mode-toggle'
+import { DarkModeToggle, useDarkMode } from './dark-mode-toggle'
 import { useAnnouncementBanner } from './announcement-context'
 
 const aboutSubItems = [
@@ -34,6 +34,7 @@ function HeaderWrapper() {
   const aboutTimeoutRef = useRef<ReturnType<typeof setTimeout>>(null)
   const headerRef = useRef<HTMLElement>(null)
   const { height: bannerHeight } = useAnnouncementBanner()
+  const isDark = useDarkMode()
 
   const updateScrollOffset = useCallback(() => {
     const headerH = headerRef.current?.offsetHeight ?? 0
@@ -127,7 +128,7 @@ function HeaderWrapper() {
             <div className="flex flex-1 justify-center">
               <Link href="/" aria-label="North Hatley Jazz Festival — Home">
                 <Logo
-                  variant={scrolled ? 'color' : 'white'}
+                  variant={scrolled && !isDark ? 'color' : 'white'}
                   className={scrolled ? 'w-[100px] lg:w-[120px]' : undefined}
                 />
               </Link>
@@ -171,7 +172,7 @@ function HeaderWrapper() {
             )}>
               <Link href="/" aria-label="North Hatley Jazz Festival — Home">
                 <Logo
-                  variant={scrolled ? 'color' : 'white'}
+                  variant={scrolled && !isDark ? 'color' : 'white'}
                   className={scrolled ? 'w-[120px] lg:w-[140px]' : undefined}
                 />
               </Link>
