@@ -113,11 +113,13 @@ function HeaderWrapper() {
           'fixed z-30 w-full left-0 transition-all duration-300',
           scrolled
             ? 'bg-white shadow-md'
-            : 'bg-transparent'
+            : isDark
+              ? 'bg-primary-950 shadow-md'
+              : 'bg-transparent'
         )}
       >
-        {/* Scrim gradient for readability over hero images */}
-        {!scrolled && (
+        {/* Scrim gradient for readability over hero images (light mode only) */}
+        {!scrolled && !isDark && (
           <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/60 via-black/30 to-transparent pointer-events-none" />
         )}
         <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
