@@ -1,0 +1,69 @@
+import { defineArrayMember, defineField, defineType } from 'sanity'
+
+export default defineType({
+  name: 'edition',
+  title: 'Edition',
+  type: 'document',
+  fields: [
+    defineField({
+      name: 'year',
+      title: 'Year',
+      type: 'number',
+      validation: (Rule) => Rule.required().min(2000).max(2100),
+    }),
+    defineField({
+      name: 'startDate',
+      title: 'Start Date',
+      type: 'date',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'endDate',
+      title: 'End Date',
+      type: 'date',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'live',
+      title: 'Live',
+      description: 'Show artists and schedule publicly',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
+      name: 'archive',
+      title: 'Archive',
+      description: 'Show in archives',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
+      name: 'about_en',
+      title: 'About (English)',
+      type: 'array',
+      of: [defineArrayMember({ type: 'block' })],
+    }),
+    defineField({
+      name: 'about_fr',
+      title: 'About (French)',
+      type: 'array',
+      of: [defineArrayMember({ type: 'block' })],
+    }),
+    defineField({
+      name: 'galleryImages',
+      title: 'Gallery Images',
+      type: 'array',
+      of: [defineArrayMember({ type: 'image' })],
+    }),
+  ],
+  preview: {
+    select: {
+      year: 'year',
+    },
+    prepare({ year }) {
+      return {
+        title: `Edition ${year}`,
+      }
+    },
+  },
+})

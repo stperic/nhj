@@ -1,0 +1,41 @@
+import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
+import Image from 'next/image'
+
+export default function NotFound() {
+  const t = useTranslations('notFound')
+  const tNav = useTranslations('nav')
+  const tButtons = useTranslations('buttons')
+
+  return (
+    <main className="flex min-h-screen flex-col items-center justify-center bg-cream px-4 text-center">
+      <Image
+        src="/images/logos/main-logo-colored/jazz-main-color-logo.svg"
+        alt="North Hatley Jazz Festival"
+        width={160}
+        height={80}
+        className="mb-8"
+      />
+      <h1 className="font-heading mb-4 text-4xl text-navy-800">
+        {t('title')}
+      </h1>
+      <p className="mb-8 max-w-md text-lg text-navy-600">
+        {t('message')}
+      </p>
+      <div className="flex gap-4">
+        <Link
+          href="/"
+          className="rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-gold-600"
+        >
+          {tButtons('backToHome')}
+        </Link>
+        <Link
+          href="/program"
+          className="rounded-full border border-navy-200 px-6 py-3 text-sm font-semibold text-navy-800 transition-colors hover:bg-navy-100"
+        >
+          {tNav('program')}
+        </Link>
+      </div>
+    </main>
+  )
+}

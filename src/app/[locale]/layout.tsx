@@ -1,0 +1,124 @@
+import type { Metadata } from 'next'
+import { NextIntlClientProvider, hasLocale } from 'next-intl'
+import { getMessages, setRequestLocale } from 'next-intl/server'
+import { notFound } from 'next/navigation'
+import { draftMode } from 'next/headers'
+import { VisualEditing } from 'next-sanity/visual-editing'
+import { routing } from '@/i18n/routing'
+import { montserrat } from '@/lib/fonts'
+import { BASE_URL } from '@/lib/metadata'
+import { SanityLive } from '@/sanity/live'
+import { DisableDraftMode } from '@/components/sanity/disable-draft-mode'
+import { AnnouncementBannerProvider } from '@/components/layout/announcement-context'
+import { AnnouncementBanner } from '@/components/layout/announcement-banner'
+import type { BannerStyle } from '@/components/layout/announcement-banner'
+import { getSiteSettings, getPromotedNews } from '@/sanity/fetchers'
+import { localizedField } from '@/lib/localize'
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }))
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  const isFr = locale === 'fr'
+
+  return {
+    title: {
+      template: isFr
+        ? '%s | Festival de Jazz de North Hatley'
+        : '%s | North Hatley Jazz Festival',
+      default: isFr
+        ? 'Festival de Jazz de North Hatley'
+        : 'North Hatley Jazz Festival',
+    },
+    description: isFr
+      ? 'Festival de jazz annuel à North Hatley, Québec. Concerts, artistes et ambiance unique au bord du lac Massawippi.'
+      : 'Annual jazz festival in North Hatley, Quebec. Concerts, artists, and a unique atmosphere on the shores of Lake Massawippi.',
+    metadataBase: new URL(BASE_URL),
+    alternates: {
+      canonical: `/${locale}`,
+      languages: {
+        fr: '/fr',
+        en: '/en',
+      },
+    },
+    openGraph: {
+      siteName: 'Festival de Jazz de North Hatley',
+      locale: isFr ? 'fr_CA' : 'en_CA',
+      alternateLocale: isFr ? 'en_CA' : 'fr_CA',
+      type: 'website',
+    },
+  }
+}
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode
+  params: Promise<{ locale: string }>
+}) {
+  const { locale } = await params
+  if (!hasLocale(routing.locales, locale)) {
+    notFound()
+  }
+
+  setRequestLocale(locale)
+  const messages = await getMessages()
+  const { isEnabled: isDraftMode } = await draftMode()
+  const [siteSettings, promotedNews] = await Promise.all([
+    getSiteSettings(),
+    getPromotedNews(),
+  ])
+
+  const loc = locale as 'en' | 'fr'
+
+  // Site-wide announcement takes priority over promoted news
+  let bannerMessage: string | null = null
+  let bannerLink: string | undefined
+  let bannerStyle: BannerStyle = 'gold'
+
+  if (siteSettings?.announcementEnabled) {
+    bannerMessage = localizedField(siteSettings, 'announcement', loc)
+    bannerLink = localizedField(siteSettings, 'announcementLink', loc)
+    bannerStyle = (siteSettings.announcementStyle as BannerStyle) || 'gold'
+  } else if (promotedNews) {
+    const text = localizedField(promotedNews, 'bannerText', loc)
+    bannerMessage = text || localizedField(promotedNews, 'title', loc)
+    const slug = promotedNews.slug?.current
+    if (slug) bannerLink = `/${loc}/news/${slug}`
+  }
+
+  return (
+    <html lang={locale} suppressHydrationWarning>
+      <body
+        className={`${montserrat.variable} antialiased bg-cream text-navy-800`}
+      >
+        <NextIntlClientProvider messages={messages}>
+          <AnnouncementBannerProvider>
+            {bannerMessage && (
+              <AnnouncementBanner
+                message={bannerMessage}
+                link={bannerLink}
+                style={bannerStyle}
+              />
+            )}
+            {children}
+          </AnnouncementBannerProvider>
+        </NextIntlClientProvider>
+        <SanityLive />
+        {isDraftMode && (
+          <>
+            <VisualEditing />
+            <DisableDraftMode />
+          </>
+        )}
+      </body>
+    </html>
+  )
+}

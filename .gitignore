@@ -32,6 +32,16 @@ yarn-error.log*
 
 # env files
 .env*
+!.env.local.example
+
+# generated / build artifacts
+/dist/
+/test-results/
+schema.json
+
+# large media (serve via CDN instead)
+public/images/**/*.mp4
+public/images/Others/
 
 # vercel
 .vercel

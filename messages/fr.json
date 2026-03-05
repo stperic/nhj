@@ -1,0 +1,138 @@
+{
+  "nav": {
+    "program": "Programmation",
+    "about": "À propos",
+    "festival": "Le Festival",
+    "team": "Notre équipe",
+    "visit": "Planifier votre visite",
+    "mediaKit": "Kit média",
+    "news": "Nouvelles",
+    "getInvolved": "Impliquez-vous"
+  },
+  "footer": {
+    "newsletter": "Infolettre",
+    "subscribe": "S'abonner",
+    "newsletterDescription": "Inscrivez-vous pour recevoir les nouvelles du festival.",
+    "quickLinks": "Liens rapides",
+    "contactUs": "Nous joindre",
+    "followUs": "Suivez-nous",
+    "copyright": "© {year} Festival de Jazz de North Hatley. Tous droits réservés."
+  },
+  "buttons": {
+    "seeProgram": "Voir la programmation",
+    "learnMore": "En savoir plus",
+    "readMore": "Lire la suite",
+    "seeAll": "Voir tout",
+    "backToHome": "Retour à l'accueil",
+    "downloadMediaKit": "Télécharger le kit média"
+  },
+  "countdown": {
+    "days": "jours",
+    "hours": "heures",
+    "minutes": "minutes",
+    "seconds": "secondes",
+    "happeningNow": "Le festival est en cours!",
+    "seeYouNextYear": "Merci! On se revoit l'an prochain."
+  },
+  "sections": {
+    "featuredEvents": "Événements en vedette",
+    "showcaseNews": "À la une",
+    "latestNews": "Dernières nouvelles",
+    "newsletter": "Restez informé",
+    "newsletterSubtitle": "Recevez les dernières nouvelles du festival directement dans votre boîte courriel."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "message": "La page que vous cherchez n'existe pas ou a été déplacée."
+  },
+  "error": {
+    "title": "Une erreur est survenue",
+    "message": "Une erreur inattendue s'est produite. Veuillez réessayer.",
+    "retry": "Réessayer"
+  },
+  "a11y": {
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "switchLanguage": "Switch to English",
+    "pauseCarousel": "Mettre le carrousel en pause",
+    "playCarousel": "Reprendre le carrousel",
+    "free": "Gratuit",
+    "paid": "Payant"
+  },
+  "getInvolved": {
+    "heroTitle": "Impliquez-vous",
+    "heroSubtitle": "Faites partie de l'aventure jazz à North Hatley",
+    "sectionTitle": "S'impliquer",
+    "friendTitle": "Devenez Ami du Festival",
+    "friendDesc": "Soutenez la mission du festival en devenant un Ami. Vos contributions permettent de maintenir la tradition jazz vivante à North Hatley et de rendre les concerts accessibles à tous.",
+    "partnerTitle": "Rejoignez les partenaires du Festival",
+    "partnerDesc": "Associez votre marque à un événement culturel unique sur les rives du lac Massawippi. Plusieurs niveaux de partenariat sont offerts pour répondre à vos objectifs.",
+    "auctionTitle": "Participez à l'encan silencieux",
+    "auctionDesc": "Notre encan-bénéfice annuel propose des oeuvres d'art, des expériences et des objets uniques. Tous les profits soutiennent la programmation du festival.",
+    "volunteerTitle": "Devenez bénévole",
+    "volunteerDesc": "Joignez-vous à notre équipe de bénévoles passionnés et vivez le festival de l'intérieur. Une expérience enrichissante et conviviale vous attend.",
+    "learnMore": "En savoir plus"
+  },
+  "festival": {
+    "heroTitle": "Le Festival",
+    "heroSubtitle": "L'histoire derrière la musique",
+    "missionTitle": "Notre mission",
+    "storyTitle": "Notre histoire"
+  },
+  "team": {
+    "heroTitle": "Notre équipe",
+    "heroSubtitle": "Les gens derrière le festival",
+    "joinTitle": "Rejoindre l'aventure",
+    "boardTitle": "Membres du conseil",
+    "foundersTitle": "Nos fondateurs"
+  },
+  "visit": {
+    "heroTitle": "Planifier votre visite",
+    "heroSubtitle": "Tout ce que vous devez savoir",
+    "mapTitle": "Nous trouver",
+    "gettingThereTitle": "S'y rendre",
+    "whereToStayTitle": "Où dormir",
+    "makeAWeekendTitle": "Faites-en un weekend"
+  },
+  "mediaKit": {
+    "heroTitle": "Kit média",
+    "heroSubtitle": "Ressources presse et informations médias",
+    "pressTitle": "Presse",
+    "mediaKitTitle": "Kit média"
+  },
+  "partners": {
+    "sectionTitle": "Merci à nos partenaires!",
+    "principal": "Partenaire principal",
+    "public": "Partenaires publics",
+    "business": "Partenaires d'affaires",
+    "community": "Partenaires communautaires"
+  },
+  "news": {
+    "heroTitle": "Nouvelles",
+    "heroSubtitle": "Les dernières nouvelles du festival",
+    "noArticles": "Aucune nouvelle pour le moment. Revenez bientôt!",
+    "loadMore": "Voir plus"
+  },
+  "program": {
+    "heroTitle": "Programmation",
+    "heroSubtitle": "Quatre jours de jazz de calibre mondial",
+    "featuredArtists": "Artistes en vedette",
+    "scheduleTitle": "Horaire",
+    "free": "Gratuit",
+    "soldOutSoon": "Presque complet",
+    "soldOut": "Complet",
+    "buyTickets": "Acheter des billets",
+    "previousEditions": "Éditions précédentes"
+  },
+  "archives": {
+    "heroTitle": "Éditions précédentes",
+    "heroSubtitle": "Revivez les moments forts des festivals passés",
+    "viewEdition": "Voir l'édition {year}",
+    "editionTitle": "Édition {year}",
+    "backToArchives": "Retour aux archives",
+    "backToProgram": "Retour à la programmation",
+    "free": "Gratuit",
+    "events": "{count} événements",
+    "days": "{count} jours"
+  }
+}

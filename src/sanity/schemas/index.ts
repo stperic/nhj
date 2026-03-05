@@ -1,0 +1,43 @@
+import siteSettings from './documents/siteSettings'
+import venue from './documents/venue'
+import artist from './documents/artist'
+import partner from './documents/partner'
+import faqItem from './documents/faqItem'
+import lodging from './documents/lodging'
+import dining from './documents/dining'
+import page from './documents/page'
+import newsArticle from './documents/newsArticle'
+import edition from './documents/edition'
+import event from './documents/event'
+import festivalPage from './documents/festivalPage'
+import teamPage from './documents/teamPage'
+import visitPage from './documents/visitPage'
+import mediaKitPage from './documents/mediaKitPage'
+import getInvolvedPage from './documents/getInvolvedPage'
+import heroSlide from './objects/heroSlide'
+import teamMember from './objects/teamMember'
+import galleryImage from './objects/galleryImage'
+
+export const schemaTypes = [
+  // Documents
+  siteSettings,
+  festivalPage,
+  teamPage,
+  visitPage,
+  mediaKitPage,
+  getInvolvedPage,
+  venue,
+  artist,
+  partner,
+  faqItem,
+  lodging,
+  dining,
+  page,
+  newsArticle,
+  edition,
+  event,
+  // Objects
+  heroSlide,
+  teamMember,
+  galleryImage,
+]

@@ -1,0 +1,138 @@
+{
+  "nav": {
+    "program": "Program",
+    "about": "About",
+    "festival": "The Festival",
+    "team": "Our Team",
+    "visit": "Plan Your Visit",
+    "mediaKit": "Media Kit",
+    "news": "News",
+    "getInvolved": "Get Involved"
+  },
+  "footer": {
+    "newsletter": "Newsletter",
+    "subscribe": "Subscribe",
+    "newsletterDescription": "Subscribe to receive festival updates.",
+    "quickLinks": "Quick Links",
+    "contactUs": "Contact Us",
+    "followUs": "Follow Us",
+    "copyright": "© {year} North Hatley Jazz Festival. All rights reserved."
+  },
+  "buttons": {
+    "seeProgram": "See Program",
+    "learnMore": "Learn More",
+    "readMore": "Read More",
+    "seeAll": "See All",
+    "backToHome": "Back to Home",
+    "downloadMediaKit": "Download Media Kit"
+  },
+  "countdown": {
+    "days": "days",
+    "hours": "hours",
+    "minutes": "minutes",
+    "seconds": "seconds",
+    "happeningNow": "The festival is happening now!",
+    "seeYouNextYear": "Thank you! See you next year."
+  },
+  "sections": {
+    "featuredEvents": "Featured Events",
+    "showcaseNews": "Featured News",
+    "latestNews": "Latest News",
+    "newsletter": "Stay Informed",
+    "newsletterSubtitle": "Get the latest festival news delivered straight to your inbox."
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "message": "The page you're looking for doesn't exist or has been moved."
+  },
+  "error": {
+    "title": "Something went wrong",
+    "message": "An unexpected error occurred. Please try again.",
+    "retry": "Try again"
+  },
+  "a11y": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchLanguage": "Passer en français",
+    "pauseCarousel": "Pause carousel",
+    "playCarousel": "Resume carousel",
+    "free": "Free",
+    "paid": "Paid"
+  },
+  "getInvolved": {
+    "heroTitle": "Get Involved",
+    "heroSubtitle": "Be part of the jazz adventure in North Hatley",
+    "sectionTitle": "Get Involved",
+    "friendTitle": "Become a Friend of the Festival",
+    "friendDesc": "Support the festival's mission by becoming a Friend. Your contributions help keep the jazz tradition alive in North Hatley and make concerts accessible to all.",
+    "partnerTitle": "Join the Festival Partners",
+    "partnerDesc": "Associate your brand with a unique cultural event on the shores of Lake Massawippi. Several partnership levels are available to meet your goals.",
+    "auctionTitle": "Participate in the Silent Auction",
+    "auctionDesc": "Our annual benefit auction features artwork, experiences and unique items. All proceeds support the festival's programming.",
+    "volunteerTitle": "Volunteer with Us",
+    "volunteerDesc": "Join our team of passionate volunteers and experience the festival from the inside. A rewarding and friendly experience awaits you.",
+    "learnMore": "Learn more"
+  },
+  "festival": {
+    "heroTitle": "The Festival",
+    "heroSubtitle": "The story behind the music",
+    "missionTitle": "Our Mission",
+    "storyTitle": "Our Story"
+  },
+  "team": {
+    "heroTitle": "Our Team",
+    "heroSubtitle": "The people behind the festival",
+    "joinTitle": "Join the Adventure",
+    "boardTitle": "Board Members",
+    "foundersTitle": "Our Founders"
+  },
+  "visit": {
+    "heroTitle": "Plan Your Visit",
+    "heroSubtitle": "Everything you need to know",
+    "mapTitle": "Find Us",
+    "gettingThereTitle": "Getting There",
+    "whereToStayTitle": "Where to Stay",
+    "makeAWeekendTitle": "Make a Weekend of It"
+  },
+  "mediaKit": {
+    "heroTitle": "Media Kit",
+    "heroSubtitle": "Press resources and media information",
+    "pressTitle": "Press",
+    "mediaKitTitle": "Media Kit"
+  },
+  "partners": {
+    "sectionTitle": "Thank You to Our Partners!",
+    "principal": "Principal Partner",
+    "public": "Public Partners",
+    "business": "Business Partners",
+    "community": "Community Partners"
+  },
+  "news": {
+    "heroTitle": "News",
+    "heroSubtitle": "The latest festival updates",
+    "noArticles": "No news at the moment. Check back soon!",
+    "loadMore": "Load More"
+  },
+  "program": {
+    "heroTitle": "Program",
+    "heroSubtitle": "Four days of world-class jazz",
+    "featuredArtists": "Featured Artists",
+    "scheduleTitle": "Schedule",
+    "free": "Free",
+    "soldOutSoon": "Almost Sold Out",
+    "soldOut": "Sold Out",
+    "buyTickets": "Buy Tickets",
+    "previousEditions": "Previous Editions"
+  },
+  "archives": {
+    "heroTitle": "Previous Editions",
+    "heroSubtitle": "Relive the highlights of past festivals",
+    "viewEdition": "View {year} edition",
+    "editionTitle": "{year} Edition",
+    "backToArchives": "Back to archives",
+    "backToProgram": "Back to program",
+    "free": "Free",
+    "events": "{count} events",
+    "days": "{count} days"
+  }
+}

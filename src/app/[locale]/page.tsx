@@ -1,0 +1,163 @@
+import { getHomepageData, getGetInvolvedPageData, getShowcaseNews } from '@/sanity/fetchers'
+import { getLocale } from 'next-intl/server'
+import { HeroCarousel } from '@/components/homepage/hero-carousel'
+import { CountdownBar } from '@/components/homepage/countdown-bar'
+import { FeaturedEvents } from '@/components/homepage/featured-events'
+import { AboutSnippet } from '@/components/homepage/about-snippet'
+import { LatestNews } from '@/components/homepage/latest-news'
+import { InvolvementCards } from '@/components/shared/involvement-cards'
+import { MediaHighlight } from '@/components/homepage/media-highlight'
+import { PartnerShowcase } from '@/components/shared/partner-showcase'
+import { NewsletterSignup } from '@/components/homepage/newsletter-signup'
+import { NewsShowcase } from '@/components/homepage/news-showcase'
+import { ArtistSlider } from '@/components/program/artist-slider'
+import { ProgramCta } from '@/components/homepage/program-cta'
+import { groupEventsByDay, extractUniqueArtists } from '@/lib/group-events'
+import Header from '@/components/layout/header'
+import { Footer } from '@/components/layout/footer'
+import { createMetadata } from '@/lib/metadata'
+import { getFestivalJsonLd, getOrganizationJsonLd } from '@/lib/structured-data'
+import type { PortableTextBlock } from '@portabletext/types'
+import type { HomepageData, GetInvolvedPageData, NewsArticle } from '@/types/sanity'
+
+const DEFAULT_SECTIONS = [
+  'showcaseNews',
+  'latestNews',
+  'countdown',
+  'artists',
+  'program',
+  'featuredEvents',
+  'about',
+  'partners',
+  'getInvolved',
+  'mediaHighlight',
+  'newsletter',
+]
+
+export async function generateMetadata() {
+  const locale = (await getLocale()) as 'en' | 'fr'
+
+  return createMetadata({
+    title: locale === 'fr' ? 'Accueil' : 'Home',
+    description:
+      locale === 'fr'
+        ? 'Festival de jazz annuel à North Hatley, Québec. Concerts, artistes et ambiance unique au bord du lac Massawippi.'
+        : 'Annual jazz festival in North Hatley, Quebec. Concerts, artists, and a unique atmosphere on the shores of Lake Massawippi.',
+    locale,
+  })
+}
+
+function renderSection(
+  key: string,
+  data: HomepageData,
+  locale: 'en' | 'fr',
+  getInvolvedData: GetInvolvedPageData | null,
+  showcaseArticles: NewsArticle[],
+  aboutContent: PortableTextBlock[] | null | undefined,
+) {
+  switch (key) {
+    case 'showcaseNews':
+      return showcaseArticles.length > 0 ? (
+        <NewsShowcase key={key} articles={showcaseArticles} />
+      ) : null
+    case 'latestNews':
+      return data.latestNews.length > 0 ? (
+        <LatestNews key={key} articles={data.latestNews} locale={locale} />
+      ) : null
+    case 'countdown':
+      return data.edition ? (
+        <CountdownBar
+          key={key}
+          startDate={data.edition.startDate}
+          endDate={data.edition.endDate}
+        />
+      ) : null
+    case 'artists': {
+      if (!data.edition?.live) return null
+      const uniqueArtists = extractUniqueArtists(data.allEvents)
+      return uniqueArtists.length > 0 ? (
+        <ArtistSlider key={key} artists={uniqueArtists} />
+      ) : null
+    }
+    case 'program': {
+      if (!data.edition?.live) return null
+      const programDays = groupEventsByDay(data.allEvents)
+      return programDays.length > 0 ? (
+        <ProgramCta key={key} days={programDays} />
+      ) : null
+    }
+    case 'featuredEvents':
+      return data.featuredEvents.length > 0 ? (
+        <FeaturedEvents key={key} events={data.featuredEvents} />
+      ) : null
+    case 'about':
+      return aboutContent ? (
+        <AboutSnippet key={key} content={aboutContent} locale={locale} />
+      ) : null
+    case 'partners':
+      return <PartnerShowcase key={key} partners={data.partners} />
+    case 'getInvolved':
+      return (
+        <InvolvementCards key={key} data={getInvolvedData} locale={locale} />
+      )
+    case 'mediaHighlight':
+      return data.edition?.galleryImages?.[0] ? (
+        <MediaHighlight key={key} image={data.edition.galleryImages[0]} />
+      ) : null
+    case 'newsletter': {
+      const subscribeUrl = locale === 'fr'
+        ? data.siteSettings?.subscribeUrl_fr
+        : data.siteSettings?.subscribeUrl_en
+      return <NewsletterSignup key={key} subscribeUrl={subscribeUrl} />
+    }
+    default:
+      return null
+  }
+}
+
+export default async function HomePage() {
+  const locale = (await getLocale()) as 'en' | 'fr'
+  const [data, getInvolvedData, showcaseArticles] = await Promise.all([
+    getHomepageData(),
+    getGetInvolvedPageData(),
+    getShowcaseNews(),
+  ])
+
+  const aboutContent =
+    locale === 'fr'
+      ? data.edition?.about_fr
+      : data.edition?.about_en
+
+  const sections = data.siteSettings?.homepageSections?.length
+    ? data.siteSettings.homepageSections.map((s) => s.key)
+    : DEFAULT_SECTIONS
+
+  return (
+    <div className="mx-auto max-w-7xl bg-cream">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(getFestivalJsonLd(locale)),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(getOrganizationJsonLd()),
+        }}
+      />
+      <Header />
+      <main>
+        <HeroCarousel
+          slides={data.siteSettings?.heroSlides}
+          autoplay={data.siteSettings?.heroAutoplay}
+          transitionInterval={data.siteSettings?.heroTransitionInterval}
+        />
+        {sections.map((key) =>
+          renderSection(key, data, locale, getInvolvedData, showcaseArticles, aboutContent)
+        )}
+      </main>
+      <Footer />
+    </div>
+  )
+}
