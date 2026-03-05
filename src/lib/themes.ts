@@ -12,7 +12,7 @@ export interface ThemeDefinition {
     body: string
     google: string // Google Fonts family parameter
   }
-  glass: string // rgba for glassmorphism header
+
 }
 
 export const THEMES: ThemeDefinition[] = [
@@ -36,7 +36,6 @@ export const THEMES: ThemeDefinition[] = [
       surfaceDark: '#f0ede2',
     },
     fonts: { heading: 'Montserrat', body: 'Montserrat', google: 'Montserrat:wght@400;500;600;700' },
-    glass: 'rgba(26, 39, 68, 0.85)',
   },
 
   // ── 2. SAPPHIRE LOUNGE ─────────────────────────────────
@@ -60,7 +59,6 @@ export const THEMES: ThemeDefinition[] = [
       surfaceDark: '#ede9e0',
     },
     fonts: { heading: 'Playfair Display', body: 'Lato', google: 'Playfair+Display:wght@400;600;700&family=Lato:wght@400;700' },
-    glass: 'rgba(26, 46, 74, 0.88)',
   },
 
   // ── 3. LAKESIDE TEAL ───────────────────────────────────
@@ -84,7 +82,6 @@ export const THEMES: ThemeDefinition[] = [
       surfaceDark: '#e7eff4',
     },
     fonts: { heading: 'Lora', body: 'Inter', google: 'Lora:wght@400;600;700&family=Inter:wght@400;500;600' },
-    glass: 'rgba(22, 41, 57, 0.88)',
   },
 
   // ── 4. EMERALD VELVET ──────────────────────────────────
@@ -108,7 +105,6 @@ export const THEMES: ThemeDefinition[] = [
       surfaceDark: '#e9ede6',
     },
     fonts: { heading: 'DM Serif Display', body: 'DM Sans', google: 'DM+Serif+Display:wght@400&family=DM+Sans:wght@400;500;600;700' },
-    glass: 'rgba(18, 30, 24, 0.88)',
   },
 
   // ── 5. COPPER CASHMERE ─────────────────────────────────
@@ -132,7 +128,6 @@ export const THEMES: ThemeDefinition[] = [
       surfaceDark: '#f0ebe3',
     },
     fonts: { heading: 'Cormorant Garamond', body: 'Nunito Sans', google: 'Cormorant+Garamond:wght@400;600;700&family=Nunito+Sans:wght@400;500;600' },
-    glass: 'rgba(43, 30, 26, 0.88)',
   },
 
   // ── 6. GARNET NOIR ─────────────────────────────────────
@@ -156,7 +151,6 @@ export const THEMES: ThemeDefinition[] = [
       surfaceDark: '#f2ece6',
     },
     fonts: { heading: 'Playfair Display', body: 'Inter', google: 'Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600' },
-    glass: 'rgba(56, 15, 27, 0.88)',
   },
 
   // ── 7. OCEAN SUITE ─────────────────────────────────────
@@ -180,7 +174,6 @@ export const THEMES: ThemeDefinition[] = [
       surfaceDark: '#e7eef0',
     },
     fonts: { heading: 'Lora', body: 'Plus Jakarta Sans', google: 'Lora:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600' },
-    glass: 'rgba(20, 36, 46, 0.88)',
   },
 
   // ── 8. CHARCOAL MODERN ─────────────────────────────────
@@ -204,7 +197,6 @@ export const THEMES: ThemeDefinition[] = [
       surfaceDark: '#f0f0f0',
     },
     fonts: { heading: 'Space Grotesk', body: 'Inter', google: 'Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600' },
-    glass: 'rgba(28, 29, 30, 0.88)',
   },
 
   // ── 9. SLATE PEWTER ────────────────────────────────────
@@ -228,7 +220,6 @@ export const THEMES: ThemeDefinition[] = [
       surfaceDark: '#ebeef0',
     },
     fonts: { heading: 'Figtree', body: 'Figtree', google: 'Figtree:wght@400;500;600;700' },
-    glass: 'rgba(29, 34, 41, 0.88)',
   },
 
   // ── 10. MIDNIGHT SERENADE ──────────────────────────────
@@ -252,7 +243,6 @@ export const THEMES: ThemeDefinition[] = [
       surfaceDark: '#e8eaf0',
     },
     fonts: { heading: 'Bebas Neue', body: 'Lato', google: 'Bebas+Neue&family=Lato:wght@400;700' },
-    glass: 'rgba(26, 30, 51, 0.88)',
   },
 
   // ── 11. CHAMPAGNE DUSK ─────────────────────────────────
@@ -276,7 +266,6 @@ export const THEMES: ThemeDefinition[] = [
       surfaceDark: '#f0ece4',
     },
     fonts: { heading: 'Cormorant Garamond', body: 'DM Sans', google: 'Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@400;500;600' },
-    glass: 'rgba(44, 35, 32, 0.88)',
   },
 ]
 

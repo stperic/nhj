@@ -21,7 +21,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
       <div
         className={cn(
           'mx-auto flex w-full max-w-7xl flex-wrap gap-6 px-4 sm:px-6 lg:px-8',
-          images.length === 1 ? 'justify-center' : 'justify-center'
+          'justify-center'
         )}
       >
         {images.map((item) => {

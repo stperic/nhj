@@ -16,7 +16,6 @@ export function ThemeProvider({ slug }: ThemeProviderProps) {
   const vars: Record<string, string> = {
     '--color-surface': theme.colors.surface,
     '--color-surface-dark': theme.colors.surfaceDark,
-    '--glass-bg': theme.glass,
     '--font-heading': `'${theme.fonts.heading}', system-ui, sans-serif`,
     '--font-body': `'${theme.fonts.body}', system-ui, sans-serif`,
   }
