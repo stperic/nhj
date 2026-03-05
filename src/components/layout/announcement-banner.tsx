@@ -7,7 +7,7 @@ import { CloseIcon } from '@/components/icons'
 import { useAnnouncementBanner } from './announcement-context'
 
 const STORAGE_KEY = 'announcement-dismissed'
-const DEFAULT_BG = '#c9942e' // gold
+const DEFAULT_BG = '#e69535' // accent-400
 
 function hashMessage(msg: string): string {
   let hash = 0
