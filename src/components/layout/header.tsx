@@ -163,9 +163,12 @@ function HeaderWrapper() {
         )}
       >
         {/* Scrim gradient for readability over hero images */}
-        {!scrolled && (
-          <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/60 via-black/30 to-transparent pointer-events-none" />
-        )}
+        <div
+          className={cn(
+            'absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/60 via-black/30 to-transparent pointer-events-none transition-opacity duration-300',
+            scrolled ? 'opacity-0' : 'opacity-100'
+          )}
+        />
         <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
 
           {/* Mobile header: logo centered, lang+hamburger right */}
@@ -229,7 +232,7 @@ function HeaderWrapper() {
                   variant={scrolled ? (isDark ? 'dark-color' : 'color') : 'white'}
                   className={cn(
                     'transition-all duration-300',
-                    scrolled ? 'w-[75px] lg:w-[85px]' : undefined
+                    scrolled ? 'w-[75px] lg:w-[85px]' : 'w-[120px] lg:w-[160px]'
                   )}
                 />
               </Link>
