@@ -1,12 +1,15 @@
 'use client'
 
+import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { SanityImage } from '@/components/shared/sanity-image'
-import type { Artist } from '@/types/sanity'
+import { localizedField } from '@/lib/localize'
+import { artistHref } from '@/lib/routes'
+import type { SliderArtist } from '@/lib/group-events'
 
 interface ArtistSliderProps {
-  artists: Pick<Artist, '_id' | 'name' | 'slug' | 'photo' | 'genre_en' | 'genre_fr'>[]
+  artists: SliderArtist[]
 }
 
 export function ArtistSlider({ artists }: ArtistSliderProps) {
@@ -35,8 +38,9 @@ export function ArtistSlider({ artists }: ArtistSliderProps) {
         aria-label={t('featuredArtists')}
       >
         {artists.map((artist) => (
-          <div
+          <Link
             key={artist._id}
+            href={artistHref(artist, locale)}
             className="w-64 shrink-0 snap-start"
             role="listitem"
           >
@@ -60,12 +64,12 @@ export function ArtistSlider({ artists }: ArtistSliderProps) {
                 </h3>
                 {(artist.genre_en || artist.genre_fr) && (
                   <p className="text-sm text-white/70">
-                    {locale === 'fr' ? (artist.genre_fr || artist.genre_en) : (artist.genre_en || artist.genre_fr)}
+                    {localizedField(artist, 'genre', locale)}
                   </p>
                 )}
               </div>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </section>

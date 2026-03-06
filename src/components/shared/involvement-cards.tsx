@@ -6,6 +6,7 @@ import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { SanityImage } from '@/components/shared/sanity-image'
 import { ExternalLinkIcon } from '@/components/icons'
+import { localizedField } from '@/lib/localize'
 import type { GetInvolvedPageData, SanityImage as SanityImageType } from '@/types/sanity'
 
 interface InvolvementCardsProps {
@@ -19,7 +20,7 @@ interface BentoCardProps {
   ctaLabel?: string
   ctaUrl?: string
   sanityImage?: SanityImageType
-  fallbackImage: string
+  fallbackImage?: string
   href: string
   learnMore: string
   locale: string
@@ -71,14 +72,14 @@ function BentoCard({
             sizes={isLarge ? '(max-width: 768px) 100vw, 50vw' : '(max-width: 768px) 100vw, 25vw'}
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
-        ) : (
+        ) : fallbackImage ? (
           <Image
             src={fallbackImage}
             alt={title}
             fill
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
-        )}
+        ) : null}
 
         {/* Gradient overlay — stronger at bottom for text readability */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
@@ -138,17 +139,19 @@ export function InvolvementCards({ data, locale }: InvolvementCardsProps) {
   const currentLocale = useLocale()
   const t = useTranslations('getInvolved')
 
+  const lf = (field: string) => localizedField(data ?? {}, field, locale)
+
   // Card config: first and last are "large" (tall), middle two are "small" (stacked)
   const cards = [
     {
       titleKey: 'friendTitle' as const,
       descKey: 'friendDesc' as const,
-      title: locale === 'fr' ? data?.friendTitle_fr : data?.friendTitle_en,
-      desc: locale === 'fr' ? data?.friendDescription_fr : data?.friendDescription_en,
-      ctaLabel: locale === 'fr' ? data?.friendCtaLabel_fr : data?.friendCtaLabel_en,
-      ctaUrl: locale === 'fr' ? data?.friendCtaUrl_fr : data?.friendCtaUrl_en,
+      title: lf('friendTitle'),
+      desc: lf('friendDescription'),
+      ctaLabel: lf('friendCtaLabel'),
+      ctaUrl: lf('friendCtaUrl'),
       sanityImage: data?.friendImage,
-      fallbackImage: '/images/donateurs.jpg',
+      fallbackImage: undefined,
       href: '/get-involved#friends',
       size: 'large' as const,
       bgColor: 'bg-primary-900',
@@ -156,12 +159,12 @@ export function InvolvementCards({ data, locale }: InvolvementCardsProps) {
     {
       titleKey: 'partnerTitle' as const,
       descKey: 'partnerDesc' as const,
-      title: locale === 'fr' ? data?.partnerTitle_fr : data?.partnerTitle_en,
-      desc: locale === 'fr' ? data?.partnerDescription_fr : data?.partnerDescription_en,
-      ctaLabel: locale === 'fr' ? data?.partnerCtaLabel_fr : data?.partnerCtaLabel_en,
-      ctaUrl: locale === 'fr' ? data?.partnerCtaUrl_fr : data?.partnerCtaUrl_en,
+      title: lf('partnerTitle'),
+      desc: lf('partnerDescription'),
+      ctaLabel: lf('partnerCtaLabel'),
+      ctaUrl: lf('partnerCtaUrl'),
       sanityImage: data?.partnerImage,
-      fallbackImage: '/images/PartenaireFinancier.jpg',
+      fallbackImage: undefined,
       href: '/get-involved#partners',
       size: 'small' as const,
       bgColor: 'bg-primary-800',
@@ -169,12 +172,12 @@ export function InvolvementCards({ data, locale }: InvolvementCardsProps) {
     {
       titleKey: 'auctionTitle' as const,
       descKey: 'auctionDesc' as const,
-      title: locale === 'fr' ? data?.auctionTitle_fr : data?.auctionTitle_en,
-      desc: locale === 'fr' ? data?.auctionDescription_fr : data?.auctionDescription_en,
-      ctaLabel: locale === 'fr' ? data?.auctionCtaLabel_fr : data?.auctionCtaLabel_en,
-      ctaUrl: locale === 'fr' ? data?.auctionCtaUrl_fr : data?.auctionCtaUrl_en,
+      title: lf('auctionTitle'),
+      desc: lf('auctionDescription'),
+      ctaLabel: lf('auctionCtaLabel'),
+      ctaUrl: lf('auctionCtaUrl'),
       sanityImage: data?.auctionImage,
-      fallbackImage: '/images/ConcertBenefice.jpg',
+      fallbackImage: undefined,
       href: '/get-involved#auction',
       size: 'small' as const,
       bgColor: 'bg-primary-800',
@@ -182,12 +185,12 @@ export function InvolvementCards({ data, locale }: InvolvementCardsProps) {
     {
       titleKey: 'volunteerTitle' as const,
       descKey: 'volunteerDesc' as const,
-      title: locale === 'fr' ? data?.volunteerTitle_fr : data?.volunteerTitle_en,
-      desc: locale === 'fr' ? data?.volunteerDescription_fr : data?.volunteerDescription_en,
-      ctaLabel: locale === 'fr' ? data?.volunteerCtaLabel_fr : data?.volunteerCtaLabel_en,
-      ctaUrl: locale === 'fr' ? data?.volunteerCtaUrl_fr : data?.volunteerCtaUrl_en,
+      title: lf('volunteerTitle'),
+      desc: lf('volunteerDescription'),
+      ctaLabel: lf('volunteerCtaLabel'),
+      ctaUrl: lf('volunteerCtaUrl'),
       sanityImage: data?.volunteerImage,
-      fallbackImage: '/images/Volunteers.jpg',
+      fallbackImage: undefined,
       href: '/get-involved#volunteer',
       size: 'large' as const,
       bgColor: 'bg-primary-900',
@@ -276,14 +279,14 @@ export function InvolvementCards({ data, locale }: InvolvementCardsProps) {
                 sizes="100vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
-            ) : (
+            ) : cards[3].fallbackImage ? (
               <Image
                 src={cards[3].fallbackImage}
                 alt={cards[3].title || t(cards[3].titleKey)}
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
-            )}
+            ) : null}
             <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
             <div className="absolute inset-0 flex items-center p-6 sm:p-8 lg:p-12">
               <div className="max-w-lg">

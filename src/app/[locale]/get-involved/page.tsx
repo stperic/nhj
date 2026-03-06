@@ -1,7 +1,5 @@
 import { getLocale, getTranslations } from 'next-intl/server'
 import { getGetInvolvedPageData } from '@/sanity/fetchers'
-import Header from '@/components/layout/header'
-import { Footer } from '@/components/layout/footer'
 import { PageHero } from '@/components/shared/page-hero'
 import { InvolvementSections } from '@/components/shared/involvement-sections'
 import { createMetadata } from '@/lib/metadata'
@@ -27,18 +25,14 @@ export default async function GetInvolvedPage() {
   const data = await getGetInvolvedPageData()
 
   return (
-    <div className="bg-surface">
-      <Header />
-      <main>
-        <PageHero
-          heroImage={data?.heroImage}
-          fallbackImage="/images/Volunteers.jpg"
-          title={localizedField(data ?? {}, 'heroTitle', locale) || t('heroTitle')}
-          subtitle={localizedField(data ?? {}, 'heroSubtitle', locale) || t('heroSubtitle')}
-        />
-        <InvolvementSections data={data} locale={locale} />
-      </main>
-      <Footer />
-    </div>
+    <>
+      <PageHero
+        heroImage={data?.heroImage}
+        heroImageAlign={data?.heroImageAlign}
+        title={localizedField(data ?? {}, 'heroTitle', locale) || t('heroTitle')}
+        subtitle={localizedField(data ?? {}, 'heroSubtitle', locale) || t('heroSubtitle')}
+      />
+      <InvolvementSections data={data} locale={locale} />
+    </>
   )
 }

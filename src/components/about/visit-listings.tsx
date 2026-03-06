@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { getLocale } from 'next-intl/server'
 import { urlFor } from '@/sanity/image'
+import { localizedField } from '@/lib/localize'
 import type { Lodging, Dining, Shopping, Activity } from '@/types/sanity'
 
 type BadgeColor = 'blue' | 'orange' | 'purple' | 'teal'
@@ -103,6 +104,8 @@ const ACTIVITY_TYPE_LABELS: Record<string, { en: string; fr: string }> = {
   other: { en: 'Other', fr: 'Autre' },
 }
 
+type ListingItem = Lodging | Dining | Shopping | Activity
+
 function sortListings<T extends { officialPartner?: boolean; promo?: boolean; order?: number; name_en: string; name_fr: string }>(
   items: T[],
   locale: 'en' | 'fr',
@@ -122,11 +125,13 @@ function sortListings<T extends { officialPartner?: boolean; promo?: boolean; or
   })
 }
 
-interface LodgingGridProps {
-  items: Lodging[]
+interface ListingGridProps<T extends ListingItem> {
+  items: T[]
+  badgeColor: BadgeColor
+  getBadge: (item: T, locale: 'en' | 'fr') => string | undefined
 }
 
-export async function LodgingGrid({ items }: LodgingGridProps) {
+async function ListingGrid<T extends ListingItem>({ items, badgeColor, getBadge }: ListingGridProps<T>) {
   const locale = (await getLocale()) as 'en' | 'fr'
 
   if (items.length === 0) return null
@@ -138,12 +143,12 @@ export async function LodgingGrid({ items }: LodgingGridProps) {
       {sorted.map((item) => (
         <ListingCard
           key={item._id}
-          name={locale === 'fr' ? item.name_fr : item.name_en}
-          description={locale === 'fr' ? item.description_fr : item.description_en}
+          name={localizedField(item, 'name', locale)}
+          description={localizedField(item, 'description', locale) || undefined}
           url={item.url}
           photo={item.photo}
-          badge={item.type ? LODGING_TYPE_LABELS[item.type]?.[locale] : undefined}
-          badgeColor="blue"
+          badge={getBadge(item, locale)}
+          badgeColor={badgeColor}
           promo={item.promo}
           officialPartner={item.officialPartner}
           locale={locale}
@@ -153,95 +158,29 @@ export async function LodgingGrid({ items }: LodgingGridProps) {
   )
 }
 
-interface DiningGridProps {
-  items: Dining[]
+function typeLabelBadge(labels: Record<string, { en: string; fr: string }>) {
+  return (item: { type?: string }, locale: 'en' | 'fr') =>
+    item.type ? labels[item.type]?.[locale] : undefined
 }
 
-export async function DiningGrid({ items }: DiningGridProps) {
-  const locale = (await getLocale()) as 'en' | 'fr'
+export function LodgingGrid({ items }: { items: Lodging[] }) {
+  return <ListingGrid items={items} badgeColor="blue" getBadge={typeLabelBadge(LODGING_TYPE_LABELS)} />
+}
 
-  if (items.length === 0) return null
-
-  const sorted = sortListings(items, locale)
-
+export function DiningGrid({ items }: { items: Dining[] }) {
   return (
-    <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {sorted.map((item) => (
-        <ListingCard
-          key={item._id}
-          name={locale === 'fr' ? item.name_fr : item.name_en}
-          description={locale === 'fr' ? item.description_fr : item.description_en}
-          url={item.url}
-          photo={item.photo}
-          badge={locale === 'fr' ? item.cuisineType_fr : item.cuisineType_en}
-          badgeColor="orange"
-          promo={item.promo}
-          officialPartner={item.officialPartner}
-          locale={locale}
-        />
-      ))}
-    </div>
+    <ListingGrid
+      items={items}
+      badgeColor="orange"
+      getBadge={(item, locale) => localizedField(item, 'cuisineType', locale) || undefined}
+    />
   )
 }
 
-interface ShoppingGridProps {
-  items: Shopping[]
+export function ShoppingGrid({ items }: { items: Shopping[] }) {
+  return <ListingGrid items={items} badgeColor="purple" getBadge={typeLabelBadge(SHOPPING_TYPE_LABELS)} />
 }
 
-export async function ShoppingGrid({ items }: ShoppingGridProps) {
-  const locale = (await getLocale()) as 'en' | 'fr'
-
-  if (items.length === 0) return null
-
-  const sorted = sortListings(items, locale)
-
-  return (
-    <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {sorted.map((item) => (
-        <ListingCard
-          key={item._id}
-          name={locale === 'fr' ? item.name_fr : item.name_en}
-          description={locale === 'fr' ? item.description_fr : item.description_en}
-          url={item.url}
-          photo={item.photo}
-          badge={item.type ? SHOPPING_TYPE_LABELS[item.type]?.[locale] : undefined}
-          badgeColor="purple"
-          promo={item.promo}
-          officialPartner={item.officialPartner}
-          locale={locale}
-        />
-      ))}
-    </div>
-  )
-}
-
-interface ActivityGridProps {
-  items: Activity[]
-}
-
-export async function ActivityGrid({ items }: ActivityGridProps) {
-  const locale = (await getLocale()) as 'en' | 'fr'
-
-  if (items.length === 0) return null
-
-  const sorted = sortListings(items, locale)
-
-  return (
-    <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {sorted.map((item) => (
-        <ListingCard
-          key={item._id}
-          name={locale === 'fr' ? item.name_fr : item.name_en}
-          description={locale === 'fr' ? item.description_fr : item.description_en}
-          url={item.url}
-          photo={item.photo}
-          badge={item.type ? ACTIVITY_TYPE_LABELS[item.type]?.[locale] : undefined}
-          badgeColor="teal"
-          promo={item.promo}
-          officialPartner={item.officialPartner}
-          locale={locale}
-        />
-      ))}
-    </div>
-  )
+export function ActivityGrid({ items }: { items: Activity[] }) {
+  return <ListingGrid items={items} badgeColor="teal" getBadge={typeLabelBadge(ACTIVITY_TYPE_LABELS)} />
 }

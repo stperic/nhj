@@ -10,6 +10,7 @@ interface SanityImageProps {
   fill?: boolean
   sizes?: string
   className?: string
+  style?: React.CSSProperties
   priority?: boolean
 }
 
@@ -21,6 +22,7 @@ export function SanityImage({
   fill,
   sizes,
   className,
+  style,
   priority,
 }: SanityImageProps) {
   if (!image?.asset) return null
@@ -38,6 +40,7 @@ export function SanityImage({
         fill
         sizes={sizes || '100vw'}
         className={className}
+        style={style}
         priority={priority}
       />
     )
@@ -51,6 +54,7 @@ export function SanityImage({
       height={height || 600}
       sizes={sizes}
       className={className}
+      style={style}
       priority={priority}
     />
   )

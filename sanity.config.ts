@@ -18,6 +18,9 @@ const SINGLETON_TYPES = new Set([
   'getInvolvedPage',
   'programPage',
   'newsPage',
+  'contactPage',
+  'privacyPage',
+  'accessibilityPage',
 ])
 
 const resolveDocumentActions: DocumentActionsResolver = (prev, context) => {
@@ -128,6 +131,38 @@ export default defineConfig({
                           .title('News Page Settings')
                       ),
                     S.documentTypeListItem('newsArticle').title('Articles'),
+                  ])
+              ),
+            S.listItem()
+              .title('Contact')
+              .child(
+                S.document()
+                  .schemaType('contactPage')
+                  .documentId('contactPage')
+                  .title('Contact')
+              ),
+            S.listItem()
+              .title('Legal')
+              .child(
+                S.list()
+                  .title('Legal')
+                  .items([
+                    S.listItem()
+                      .title('Privacy Policy')
+                      .child(
+                        S.document()
+                          .schemaType('privacyPage')
+                          .documentId('privacyPage')
+                          .title('Privacy Policy')
+                      ),
+                    S.listItem()
+                      .title('Accessibility Statement')
+                      .child(
+                        S.document()
+                          .schemaType('accessibilityPage')
+                          .documentId('accessibilityPage')
+                          .title('Accessibility Statement')
+                      ),
                   ])
               ),
             S.divider(),

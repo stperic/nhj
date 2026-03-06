@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import NextLink from 'next/link'
+import { useTranslations } from 'next-intl'
 import { CloseIcon } from '@/components/icons'
 import { useAnnouncementBanner } from './announcement-context'
 
@@ -28,10 +29,15 @@ export function AnnouncementBanner({ message, link, color, textColor }: Announce
   const [visible, setVisible] = useState(false)
   const bannerRef = useRef<HTMLDivElement>(null)
   const { setHeight } = useAnnouncementBanner()
+  const tA11y = useTranslations('a11y')
 
   useEffect(() => {
-    const dismissedHash = localStorage.getItem(STORAGE_KEY)
-    if (dismissedHash !== hashMessage(message)) {
+    try {
+      const dismissedHash = localStorage.getItem(STORAGE_KEY)
+      if (dismissedHash !== hashMessage(message)) {
+        setVisible(true)
+      }
+    } catch {
       setVisible(true)
     }
   }, [message])
@@ -58,7 +64,7 @@ export function AnnouncementBanner({ message, link, color, textColor }: Announce
   }, [updateHeight])
 
   function dismiss() {
-    localStorage.setItem(STORAGE_KEY, hashMessage(message))
+    try { localStorage.setItem(STORAGE_KEY, hashMessage(message)) } catch { /* incognito */ }
     setVisible(false)
     setHeight(0)
   }
@@ -95,7 +101,7 @@ export function AnnouncementBanner({ message, link, color, textColor }: Announce
 
             <button
               onClick={dismiss}
-              aria-label="Dismiss announcement"
+              aria-label={tA11y('dismissAnnouncement')}
               className="absolute right-3 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full opacity-70 transition-opacity hover:opacity-100"
             >
               <CloseIcon className="h-4 w-4" />

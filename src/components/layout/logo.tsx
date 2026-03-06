@@ -2,30 +2,49 @@ import Image from 'next/image'
 import { cn } from '@/lib/utils'
 
 interface LogoProps {
-  variant?: 'color' | 'white'
+  variant?: 'color' | 'white' | 'dark-color'
+  shape?: 'main' | 'circle'
   className?: string
   size?: 'default' | 'footer'
 }
 
 const SIZE_CLASSES = {
-  default: 'w-[158px] lg:w-[211px]',
-  footer: 'w-[190px] lg:w-[253px]',
+  main: {
+    default: 'w-[120px] lg:w-[160px]',
+    footer: 'w-[140px] lg:w-[180px]',
+  },
+  circle: {
+    default: 'w-[80px] lg:w-[100px]',
+    footer: 'w-[120px] lg:w-[140px]',
+  },
 } as const
 
-export function Logo({ variant = 'color', className, size = 'default' }: LogoProps) {
-  const src =
-    variant === 'white'
-      ? '/images/logos/monochrome/white.svg'
-      : '/images/logos/main-logo-colored/jazz-main-color-logo.svg'
+const LOGO_SRC = {
+  main: {
+    white: '/images/logos/main_white.svg',
+    color: '/images/logos/main_light_color.svg',
+    'dark-color': '/images/logos/main_dark_color.svg',
+  },
+  circle: {
+    white: '/images/logos/circle_white.svg',
+    color: '/images/logos/circle_light_color.svg',
+    'dark-color': '/images/logos/circle_dark_color.svg',
+  },
+} as const
+
+export function Logo({ variant = 'color', shape = 'main', className, size = 'default' }: LogoProps) {
+  const src = LOGO_SRC[shape][variant]
+  const isCircle = shape === 'circle'
 
   return (
     <Image
       src={src}
       alt="North Hatley Jazz Festival"
-      width={160}
-      height={80}
-      className={cn(SIZE_CLASSES[size], 'h-auto transition-all duration-300', className)}
+      width={isCircle ? 100 : 130}
+      height={isCircle ? 100 : 78}
+      className={cn(SIZE_CLASSES[shape][size], 'h-auto', className)}
       priority
+      unoptimized
     />
   )
 }

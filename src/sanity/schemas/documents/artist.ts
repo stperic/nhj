@@ -8,6 +8,13 @@ export default defineType({
   type: 'document',
   fields: [
     defineField({
+      name: 'featured',
+      title: 'Featured',
+      description: 'Featured artists appear first in the artist slider',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
       name: 'name',
       title: 'Name',
       type: 'string',
@@ -28,6 +35,22 @@ export default defineType({
       options: {
         hotspot: true,
       },
+    }),
+    defineField({
+      name: 'photoAlign',
+      title: 'Photo Alignment',
+      type: 'string',
+      description: 'Vertical position of the photo when cropped',
+      options: {
+        list: [
+          { title: 'Top', value: 'top' },
+          { title: 'Center', value: 'center' },
+          { title: 'Bottom', value: 'bottom' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'center',
+      hidden: ({ document }) => !document?.photo,
     }),
     defineField({
       name: 'bio_en',
@@ -54,6 +77,16 @@ export default defineType({
     defineField({
       name: 'spotify',
       title: 'Spotify',
+      type: 'url',
+    }),
+    defineField({
+      name: 'facebook',
+      title: 'Facebook',
+      type: 'url',
+    }),
+    defineField({
+      name: 'bandcamp',
+      title: 'Bandcamp',
       type: 'url',
     }),
     defineField({

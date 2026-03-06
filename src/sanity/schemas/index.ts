@@ -17,6 +17,9 @@ import mediaKitPage from './documents/mediaKitPage'
 import getInvolvedPage from './documents/getInvolvedPage'
 import programPage from './documents/programPage'
 import newsPage from './documents/newsPage'
+import contactPage from './documents/contactPage'
+import privacyPage from './documents/privacyPage'
+import accessibilityPage from './documents/accessibilityPage'
 import heroSlide from './objects/heroSlide'
 import teamMember from './objects/teamMember'
 import galleryImage from './objects/galleryImage'
@@ -31,6 +34,9 @@ export const schemaTypes = [
   getInvolvedPage,
   programPage,
   newsPage,
+  contactPage,
+  privacyPage,
+  accessibilityPage,
   venue,
   artist,
   partner,

@@ -30,9 +30,13 @@ function HeaderWrapper() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [aboutOpen, setAboutOpen] = useState(false)
+  const [compact, setCompact] = useState(false)
   const aboutRef = useRef<HTMLDivElement>(null)
   const aboutTimeoutRef = useRef<ReturnType<typeof setTimeout>>(null)
   const headerRef = useRef<HTMLElement>(null)
+  const navRef = useRef<HTMLElement>(null)
+  const logoRef = useRef<HTMLDivElement>(null)
+  const rightRef = useRef<HTMLDivElement>(null)
   const { height: bannerHeight } = useAnnouncementBanner()
   const isDark = useDarkMode()
 
@@ -58,6 +62,45 @@ function HeaderWrapper() {
     }
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  // Auto-detect when nav or right zone overlaps the centered logo
+  // Auto-detect when nav overlaps the centered logo.
+  // Desktop row is always in flow (visibility:hidden when compact) so measurements stay stable.
+  // Hysteresis prevents oscillation at the threshold.
+  useEffect(() => {
+    const LG = 1024
+    let isCompact = false
+
+    function checkOverlap() {
+      if (window.innerWidth < LG) {
+        if (isCompact) { isCompact = false; setCompact(false) }
+        return
+      }
+      const nav = navRef.current
+      const logo = logoRef.current
+      const right = rightRef.current
+      if (!nav || !logo || !right) return
+
+      const navRect = nav.getBoundingClientRect()
+      const logoRect = logo.getBoundingClientRect()
+      const rightRect = right.getBoundingClientRect()
+
+      const gap = isCompact ? 48 : 16 // hysteresis: wider gap to exit compact
+      const overlaps = navRect.right + gap > logoRect.left || logoRect.right + gap > rightRect.left
+
+      if (overlaps && !isCompact) {
+        isCompact = true
+        setCompact(true)
+      } else if (!overlaps && isCompact) {
+        isCompact = false
+        setCompact(false)
+      }
+    }
+
+    checkOverlap()
+    window.addEventListener('resize', checkOverlap)
+    return () => window.removeEventListener('resize', checkOverlap)
   }, [])
 
   const handleAboutEnter = () => {
@@ -95,12 +138,15 @@ function HeaderWrapper() {
     }
     return [{ label: tNav(item.key), href: item.href }]
   })
+  mobileNavItems.push({ label: tNav('contact'), href: '/contact' as typeof mobileNavItems[0]['href'] })
 
   // Style helpers based on scroll state
   const linkClass = cn(
-    'font-body text-sm font-bold transition-colors',
+    'font-body text-[15px] font-bold transition-colors',
     scrolled
-      ? 'text-primary-800 hover:text-accent-600'
+      ? isDark
+        ? 'text-primary-500 hover:text-accent-300'
+        : 'text-primary-800 hover:text-accent-600'
       : 'text-white drop-shadow-md hover:text-accent-300'
   )
 
@@ -123,13 +169,13 @@ function HeaderWrapper() {
         <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
 
           {/* Mobile header: logo centered, lang+hamburger right */}
-          <div className="flex h-16 items-center lg:hidden">
+          <div className={cn('flex h-16 items-center', compact ? '' : 'lg:hidden')}>
             <div className="w-20" /> {/* Spacer to balance right side */}
             <div className="flex flex-1 justify-center">
               <Link href="/" aria-label="North Hatley Jazz Festival — Home">
                 <Logo
-                  variant={scrolled && !isDark ? 'color' : 'white'}
-                  className={scrolled ? 'w-[100px] lg:w-[120px]' : undefined}
+                  variant={scrolled ? (isDark ? 'dark-color' : 'color') : 'white'}
+                  className={scrolled ? 'w-[65px] lg:w-[75px]' : undefined}
                 />
               </Link>
             </div>
@@ -159,27 +205,32 @@ function HeaderWrapper() {
             </div>
           </div>
 
-          {/* Desktop header */}
-          <div className={cn(
-            'hidden lg:flex h-20 justify-between transition-all duration-300',
-            scrolled ? 'items-center' : 'items-start pt-5'
-          )}>
+          {/* Desktop header — always in flow for overlap measurement; invisible when compact */}
+          <div
+            className={cn(
+              'h-20 justify-between items-center transition-[padding] duration-300',
+              compact ? 'invisible hidden lg:flex' : 'hidden lg:flex',
+            )}
+            aria-hidden={compact || undefined}
+            style={{ paddingTop: scrolled ? '0px' : '2rem' }}
+          >
 
             {/* Center: Logo (absolute for true centering) */}
-            <div className={cn(
-              'absolute left-1/2 -translate-x-1/2 z-10 transition-all duration-300',
-              scrolled ? 'top-1/2 -translate-y-1/2' : '-mt-8'
-            )}>
+            <div
+              ref={logoRef}
+              className="absolute left-1/2 z-10 transition-[top] duration-300"
+              style={{ top: scrolled ? '50%' : '3.5rem', translate: '-50% -50%' }}
+            >
               <Link href="/" aria-label="North Hatley Jazz Festival — Home">
                 <Logo
-                  variant={scrolled && !isDark ? 'color' : 'white'}
-                  className={scrolled ? 'w-[120px] lg:w-[140px]' : undefined}
+                  variant={scrolled ? (isDark ? 'dark-color' : 'color') : 'white'}
+                  className={scrolled ? 'w-[75px] lg:w-[85px]' : undefined}
                 />
               </Link>
             </div>
 
             {/* Left zone: All nav items */}
-            <nav className="flex items-center gap-6" aria-label="Main navigation">
+            <nav ref={navRef} className="flex items-center gap-6" aria-label="Main navigation">
               {navItems.map((item) =>
                 item.hasDropdown ? (
                   <div
@@ -193,6 +244,7 @@ function HeaderWrapper() {
                       className={cn(linkClass, 'flex items-center gap-1 whitespace-nowrap')}
                       aria-expanded={aboutOpen}
                       aria-haspopup="true"
+                      onClick={() => setAboutOpen((v) => !v)}
                     >
                       {item.label}
                       <ChevronDownIcon className={cn('transition-transform', aboutOpen && 'rotate-180')} />
@@ -204,7 +256,9 @@ function HeaderWrapper() {
                         <div className={cn(
                           'min-w-48 rounded-lg py-2 shadow-xl backdrop-blur-sm',
                           scrolled
-                            ? 'bg-white border border-primary-100'
+                            ? isDark
+                              ? 'bg-primary-900 border border-primary-700'
+                              : 'bg-white border border-primary-100'
                             : 'bg-primary-900/95'
                         )}>
                           {aboutItems.map((sub) => (
@@ -214,8 +268,10 @@ function HeaderWrapper() {
                               className={cn(
                                 'block px-4 py-2.5 text-sm font-bold transition-colors',
                                 scrolled
-                                  ? 'text-primary-700 hover:bg-primary-50 hover:text-accent-600'
-                                  : 'text-primary-100 hover:bg-primary-800 hover:text-accent-300'
+                                  ? isDark
+                                    ? 'text-primary-500 hover:bg-primary-800 hover:text-accent-300'
+                                    : 'text-primary-700 hover:bg-primary-50 hover:text-accent-600'
+                                  : 'text-white hover:bg-primary-800 hover:text-accent-300'
                               )}
                             >
                               {sub.label}
@@ -238,7 +294,7 @@ function HeaderWrapper() {
             </nav>
 
             {/* Right zone: Social icons + dark mode + language */}
-            <div className="flex items-center gap-4">
+            <div ref={rightRef} className="flex items-center gap-4">
               <SocialIcons
                 iconClassName={cn(
                   scrolled

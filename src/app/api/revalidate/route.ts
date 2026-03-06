@@ -4,10 +4,16 @@ import { parseBody } from 'next-sanity/webhook'
 
 export async function POST(req: NextRequest) {
   try {
+    const secret = process.env.SANITY_REVALIDATION_SECRET
+    if (!secret) {
+      console.error('SANITY_REVALIDATION_SECRET is not configured')
+      return new NextResponse('Server misconfigured', { status: 500 })
+    }
+
     const { isValidSignature, body } = await parseBody<{
       _type: string
       slug?: { current?: string }
-    }>(req, process.env.SANITY_REVALIDATION_SECRET)
+    }>(req, secret)
 
     if (!isValidSignature) {
       return new NextResponse('Invalid signature', { status: 401 })

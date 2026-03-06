@@ -1,5 +1,9 @@
 import { sanityFetch } from './live'
 import {
+  PRIVACY_PAGE_QUERY,
+  ACCESSIBILITY_PAGE_QUERY,
+  CONTACT_PAGE_QUERY,
+  FAQS_BY_PAGE_QUERY,
   FESTIVAL_PAGE_QUERY,
   TEAM_PAGE_QUERY,
   VISIT_PAGE_QUERY,
@@ -14,6 +18,8 @@ import {
   SHOWCASE_NEWS_QUERY,
   NEWS_ARTICLE_BY_SLUG_QUERY,
   EVENT_DETAIL_QUERY,
+  ARTIST_DETAIL_QUERY,
+  GALLERY_QUERY,
 } from './queries'
 import type {
   FestivalPageData,
@@ -28,6 +34,12 @@ import type {
   ProgramPageData,
   ProgramEvent,
   EventDetail,
+  ArtistDetail,
+  Venue,
+  FaqItem,
+  ContactPageData,
+  LegalPageData,
+  GalleryEdition,
 } from '@/types/sanity'
 
 const EMPTY_HOMEPAGE: HomepageData = {
@@ -55,16 +67,28 @@ export async function getHomepageData(): Promise<HomepageData> {
 export async function getProgramPageData(): Promise<{
   events: ProgramEvent[]
   programPage: ProgramPageData | null
+  venues: Venue[]
+  faqs: FaqItem[]
 }> {
   try {
     const { data } = await sanityFetch({
       query: PROGRAM_PAGE_QUERY,
     })
-    const result = data as { events: ProgramEvent[]; programPage: ProgramPageData | null } | null
-    return { events: result?.events ?? [], programPage: result?.programPage ?? null }
+    const result = data as {
+      events: ProgramEvent[]
+      programPage: ProgramPageData | null
+      venues: Venue[]
+      faqs: FaqItem[]
+    } | null
+    return {
+      events: result?.events ?? [],
+      programPage: result?.programPage ?? null,
+      venues: result?.venues ?? [],
+      faqs: result?.faqs ?? [],
+    }
   } catch (error) {
     console.error('Failed to fetch program page data:', error)
-    return { events: [], programPage: null }
+    return { events: [], programPage: null, venues: [], faqs: [] }
   }
 }
 
@@ -196,16 +220,90 @@ export async function getShowcaseNews(): Promise<NewsArticle[]> {
   }
 }
 
-export async function getEventDetail(eventId: string): Promise<EventDetail | null> {
+export async function getArtistBySlug(slug: string): Promise<ArtistDetail | null> {
+  try {
+    const { data } = await sanityFetch({
+      query: ARTIST_DETAIL_QUERY,
+      params: { slug },
+    })
+    return data as ArtistDetail | null
+  } catch (error) {
+    console.error('Failed to fetch artist:', error)
+    return null
+  }
+}
+
+export async function getEventDetail(slug: string): Promise<EventDetail | null> {
   try {
     const { data } = await sanityFetch({
       query: EVENT_DETAIL_QUERY,
-      params: { eventId },
+      params: { slug },
     })
     return data as EventDetail | null
   } catch (error) {
     console.error('Failed to fetch event detail:', error)
     return null
+  }
+}
+
+export async function getContactPageData(): Promise<ContactPageData | null> {
+  try {
+    const { data } = await sanityFetch({
+      query: CONTACT_PAGE_QUERY,
+    })
+    return data as ContactPageData | null
+  } catch (error) {
+    console.error('Failed to fetch contact page data:', error)
+    return null
+  }
+}
+
+export async function getFaqsByPage(page: string): Promise<FaqItem[]> {
+  try {
+    const { data } = await sanityFetch({
+      query: FAQS_BY_PAGE_QUERY,
+      params: { page },
+    })
+    return (data as FaqItem[]) ?? []
+  } catch (error) {
+    console.error('Failed to fetch FAQs for page:', page, error)
+    return []
+  }
+}
+
+export async function getPrivacyPageData(): Promise<LegalPageData | null> {
+  try {
+    const { data } = await sanityFetch({
+      query: PRIVACY_PAGE_QUERY,
+    })
+    return data as LegalPageData | null
+  } catch (error) {
+    console.error('Failed to fetch privacy page data:', error)
+    return null
+  }
+}
+
+export async function getAccessibilityPageData(): Promise<LegalPageData | null> {
+  try {
+    const { data } = await sanityFetch({
+      query: ACCESSIBILITY_PAGE_QUERY,
+    })
+    return data as LegalPageData | null
+  } catch (error) {
+    console.error('Failed to fetch accessibility page data:', error)
+    return null
+  }
+}
+
+export async function getGalleryData(): Promise<GalleryEdition[]> {
+  try {
+    const { data } = await sanityFetch({
+      query: GALLERY_QUERY,
+    })
+    return (data as GalleryEdition[]) ?? []
+  } catch (error) {
+    console.error('Failed to fetch gallery data:', error)
+    return []
   }
 }
 

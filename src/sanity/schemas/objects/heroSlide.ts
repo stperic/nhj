@@ -42,6 +42,22 @@ export default defineType({
       description: 'External video URL (fallback if no file uploaded).',
     }),
     defineField({
+      name: 'imageAlign',
+      title: 'Image Alignment',
+      type: 'string',
+      description: 'Vertical position of the image when cropped',
+      options: {
+        list: [
+          { title: 'Top', value: 'top' },
+          { title: 'Center', value: 'center' },
+          { title: 'Bottom', value: 'bottom' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'center',
+      hidden: ({ parent }) => parent?.mediaType === 'video',
+    }),
+    defineField({
       name: 'heading_en',
       title: 'Heading (English)',
       type: 'string',

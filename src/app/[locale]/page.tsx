@@ -13,8 +13,6 @@ import { NewsShowcase } from '@/components/homepage/news-showcase'
 import { ArtistSlider } from '@/components/program/artist-slider'
 import { ProgramCta } from '@/components/homepage/program-cta'
 import { groupEventsByDay, extractUniqueArtists } from '@/lib/group-events'
-import Header from '@/components/layout/header'
-import { Footer } from '@/components/layout/footer'
 import { createMetadata } from '@/lib/metadata'
 import { getFestivalJsonLd, getOrganizationJsonLd } from '@/lib/structured-data'
 import type { PortableTextBlock } from '@portabletext/types'
@@ -76,23 +74,26 @@ function renderSection(
           key={key}
           startDate={data.edition.startDate}
           endDate={data.edition.endDate}
+          testDateTime={data.testDateTime}
+          events={data.allEvents}
         />
       ) : null
     case 'artists': {
-      if (!data.editionId) return null
+      if (!data.editionId || !data.edition?.live) return null
       const uniqueArtists = extractUniqueArtists(data.allEvents)
       return uniqueArtists.length > 0 ? (
         <ArtistSlider key={key} artists={uniqueArtists} />
       ) : null
     }
     case 'program': {
-      if (!data.editionId) return null
+      if (!data.editionId || !data.edition?.live) return null
       const programDays = groupEventsByDay(data.allEvents)
       return programDays.length > 0 ? (
         <ProgramCta key={key} days={programDays} />
       ) : null
     }
     case 'featuredEvents':
+      if (!data.edition?.live) return null
       return data.featuredEvents.length > 0 ? (
         <FeaturedEvents key={key} events={data.featuredEvents} />
       ) : null
@@ -121,6 +122,14 @@ function renderSection(
   }
 }
 
+function SectionDivider({ bg }: { bg: 'bg-surface' | 'bg-surface-dark' }) {
+  return (
+    <div className={`flex justify-center py-4 ${bg}`}>
+      <div className="h-0.5 w-20 rounded-full bg-accent-500/60" />
+    </div>
+  )
+}
+
 export default async function HomePage() {
   const locale = (await getLocale()) as 'en' | 'fr'
   const [data, getInvolvedData, showcaseArticles] = await Promise.all([
@@ -139,11 +148,14 @@ export default async function HomePage() {
     : DEFAULT_SECTIONS
 
   return (
-    <div className="bg-surface">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(getFestivalJsonLd(locale)),
+          __html: JSON.stringify(getFestivalJsonLd(locale, {
+            startDate: data.edition?.startDate,
+            endDate: data.edition?.endDate,
+          })),
         }}
       />
       <script
@@ -152,8 +164,6 @@ export default async function HomePage() {
           __html: JSON.stringify(getOrganizationJsonLd()),
         }}
       />
-      <Header />
-      <main>
         <HeroCarousel
           slides={data.siteSettings?.heroSlides}
           buttons={data.siteSettings?.heroButtons}
@@ -169,10 +179,15 @@ export default async function HomePage() {
             const content = renderSection(key, data, locale, getInvolvedData, showcaseArticles, aboutContent)
             if (content) {
               const isEven = acc.visibleIndex % 2 === 0
+              if (acc.visibleIndex > 0) {
+                acc.elements.push(
+                  <SectionDivider key={`divider-${key}`} bg={isEven ? 'bg-surface' : 'bg-surface-dark'} />
+                )
+              }
               acc.elements.push(
                 <div
                   key={key}
-                  className={`${isEven ? 'bg-surface' : 'bg-surface-dark'} ${acc.visibleIndex > 0 ? 'border-t border-primary-100' : ''}`}
+                  className={isEven ? 'bg-surface' : 'bg-surface-dark'}
                 >
                   {content}
                 </div>
@@ -183,8 +198,6 @@ export default async function HomePage() {
           },
           { elements: [], visibleIndex: 0 }
         ).elements}
-      </main>
-      <Footer />
-    </div>
+    </>
   )
 }

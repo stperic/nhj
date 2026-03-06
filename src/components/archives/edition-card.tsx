@@ -1,6 +1,7 @@
 import { Link } from '@/i18n/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { toLocaleId } from '@/lib/format-date'
+import { localizedField } from '@/lib/localize'
 import type { EditionArchive } from '@/types/edition-archive'
 
 interface EditionCardProps {
@@ -37,7 +38,7 @@ export function EditionCard({ edition }: EditionCardProps) {
           </h3>
           <p className="mt-1 text-sm text-primary-500">{formatDateRange()}</p>
           <p className="mt-2 text-primary-700">
-            {locale === 'fr' ? edition.tagline_fr : edition.tagline_en}
+            {localizedField(edition, 'tagline', locale)}
           </p>
         </div>
         <div className="shrink-0 text-right text-sm text-primary-400">

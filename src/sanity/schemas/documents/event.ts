@@ -20,6 +20,25 @@ export default defineType({
   ],
   fields: [
     defineField({
+      name: 'edition',
+      title: 'Edition',
+      type: 'reference',
+      to: [{ type: 'edition' }],
+    }),
+    defineField({
+      name: 'confirmed',
+      title: 'Confirmed',
+      description: 'Only confirmed events appear in the public schedule and artist list',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
+      name: 'featured',
+      title: 'Featured',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
       name: 'title_en',
       title: 'Title (English)',
       type: 'string',
@@ -30,6 +49,14 @@ export default defineType({
       title: 'Title (French)',
       type: 'string',
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'slug',
+      title: 'Slug',
+      type: 'slug',
+      options: {
+        source: 'title_en',
+      },
     }),
     defineField({
       name: 'startTime',
@@ -54,18 +81,6 @@ export default defineType({
       type: 'number',
     }),
     defineField({
-      name: 'featured',
-      title: 'Featured',
-      type: 'boolean',
-      initialValue: false,
-    }),
-    defineField({
-      name: 'edition',
-      title: 'Edition',
-      type: 'reference',
-      to: [{ type: 'edition' }],
-    }),
-    defineField({
       name: 'venue',
       title: 'Venue',
       type: 'reference',
@@ -76,6 +91,36 @@ export default defineType({
       title: 'Artists',
       type: 'array',
       of: [defineArrayMember({ type: 'reference', to: [{ type: 'artist' }] })],
+    }),
+    defineField({
+      name: 'useArtistPhoto',
+      title: 'Use first artist photo as cover',
+      description: 'When enabled, the event hero uses the first artist\'s photo instead of a custom image',
+      type: 'boolean',
+      initialValue: true,
+    }),
+    defineField({
+      name: 'coverImage',
+      title: 'Cover Image',
+      type: 'image',
+      options: { hotspot: true },
+      hidden: ({ document }) => document?.useArtistPhoto === true,
+    }),
+    defineField({
+      name: 'coverImageAlign',
+      title: 'Cover Image Alignment',
+      type: 'string',
+      description: 'Vertical position of the cover image when cropped',
+      options: {
+        list: [
+          { title: 'Top', value: 'top' },
+          { title: 'Center', value: 'center' },
+          { title: 'Bottom', value: 'bottom' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'center',
+      hidden: ({ document }) => document?.useArtistPhoto === true,
     }),
     defineField({
       name: 'description_en',
@@ -132,16 +177,18 @@ export default defineType({
     select: {
       title: 'title_en',
       startTime: 'startTime',
+      confirmed: 'confirmed',
     },
-    prepare({ title, startTime }) {
+    prepare({ title, startTime, confirmed }) {
+      const date = startTime
+        ? new Date(startTime).toLocaleString('en-CA', {
+            dateStyle: 'medium',
+            timeStyle: 'short',
+          })
+        : 'No date set'
       return {
-        title,
-        subtitle: startTime
-          ? new Date(startTime).toLocaleString('en-CA', {
-              dateStyle: 'medium',
-              timeStyle: 'short',
-            })
-          : 'No date set',
+        title: `${confirmed ? '' : '[Draft] '}${title}`,
+        subtitle: date,
       }
     },
   },

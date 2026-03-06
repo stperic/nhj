@@ -35,6 +35,7 @@ export interface HeroSlide {
   caption_en?: PortableTextBlock[]
   caption_fr?: PortableTextBlock[]
   captionColor?: string
+  imageAlign?: string
   duration?: number
 }
 
@@ -85,6 +86,7 @@ export interface Edition {
   year: number
   startDate: string
   endDate: string
+  live?: boolean
   archive?: boolean
   about_en?: PortableTextBlock[]
   about_fr?: PortableTextBlock[]
@@ -95,15 +97,23 @@ export interface Artist {
   _id: string
   name: string
   slug: { current: string }
+  featured?: boolean
   bio_en?: PortableTextBlock[]
   bio_fr?: PortableTextBlock[]
   photo?: SanityImage
+  photoAlign?: string
   genre_en?: string
   genre_fr?: string
   website?: string
   instagram?: string
   spotify?: string
+  facebook?: string
+  bandcamp?: string
   isCoreMember?: boolean
+}
+
+export interface ArtistDetail extends Artist {
+  events: Event[]
 }
 
 export interface Venue {
@@ -114,6 +124,7 @@ export interface Venue {
   address?: string
   coordinates?: { lat: number; lng: number }
   photo?: SanityImage
+  photoAlign?: string
   description_en?: string
   description_fr?: string
 }
@@ -122,6 +133,7 @@ export interface Event {
   _id: string
   title_en: string
   title_fr: string
+  slug?: { current: string }
   description_en?: PortableTextBlock[]
   description_fr?: PortableTextBlock[]
   startTime: string
@@ -144,6 +156,7 @@ export interface ProgramEvent {
   _id: string
   title_en: string
   title_fr: string
+  slug: { current: string }
   startTime: string
   endTime?: string
   isFree: boolean
@@ -155,7 +168,7 @@ export interface ProgramEvent {
   cancelled?: boolean
   ticketStatus?: 'available' | 'soldOutSoon' | 'soldOut'
   venue?: { name_en: string; name_fr: string }
-  artists?: Pick<Artist, '_id' | 'name' | 'slug' | 'photo' | 'genre_en' | 'genre_fr'>[]
+  artists?: Pick<Artist, '_id' | 'name' | 'slug' | 'photo' | 'genre_en' | 'genre_fr' | 'featured'>[]
 }
 
 // Full event detail with complete artist + venue data
@@ -163,6 +176,7 @@ export interface EventDetail {
   _id: string
   title_en: string
   title_fr: string
+  slug: { current: string }
   description_en?: PortableTextBlock[]
   description_fr?: PortableTextBlock[]
   startTime: string
@@ -170,6 +184,9 @@ export interface EventDetail {
   isFree: boolean
   price?: number
   featured?: boolean
+  useArtistPhoto?: boolean
+  coverImage?: SanityImage
+  coverImageAlign?: string
   cancelled?: boolean
   ticketLabel_en?: string
   ticketLabel_fr?: string
@@ -222,6 +239,7 @@ export interface NewsArticle {
 
 export interface FaqItem {
   _id: string
+  pages?: string[]
   category_en?: string
   category_fr?: string
   question_en: string
@@ -304,6 +322,7 @@ export interface GalleryImage {
 export interface FestivalPageData {
   _id: string
   heroImage?: SanityImage
+  heroImageAlign?: string
   heroTitle_en?: string
   heroTitle_fr?: string
   heroSubtitle_en?: string
@@ -319,6 +338,7 @@ export interface FestivalPageData {
 export interface TeamPageData {
   _id: string
   heroImage?: SanityImage
+  heroImageAlign?: string
   heroTitle_en?: string
   heroTitle_fr?: string
   heroSubtitle_en?: string
@@ -334,6 +354,7 @@ export interface TeamPageData {
 export interface VisitPageData {
   _id: string
   heroImage?: SanityImage
+  heroImageAlign?: string
   heroTitle_en?: string
   heroTitle_fr?: string
   heroSubtitle_en?: string
@@ -366,6 +387,7 @@ export interface VisitPageResult {
 export interface MediaKitPageData {
   _id: string
   heroImage?: SanityImage
+  heroImageAlign?: string
   heroTitle_en?: string
   heroTitle_fr?: string
   heroSubtitle_en?: string
@@ -380,6 +402,7 @@ export interface MediaKitPageData {
 export interface GetInvolvedPageData {
   _id: string
   heroImage?: SanityImage
+  heroImageAlign?: string
   heroTitle_en?: string
   heroTitle_fr?: string
   heroSubtitle_en?: string
@@ -430,13 +453,44 @@ export interface GetInvolvedPageData {
   volunteerBody_en?: PortableTextBlock[]
 }
 
-export interface ProgramPageData {
+export interface ContactPageData {
   _id: string
   heroImage?: SanityImage
+  heroImageAlign?: string
   heroTitle_en?: string
   heroTitle_fr?: string
   heroSubtitle_en?: string
   heroSubtitle_fr?: string
+  intro_fr?: PortableTextBlock[]
+  intro_en?: PortableTextBlock[]
+}
+
+export interface LegalPageData {
+  _id: string
+  heroImage?: SanityImage
+  heroImageAlign?: string
+  heroTitle_en?: string
+  heroTitle_fr?: string
+  heroSubtitle_en?: string
+  heroSubtitle_fr?: string
+  body_fr?: PortableTextBlock[]
+  body_en?: PortableTextBlock[]
+}
+
+export interface ProgramSection {
+  _key: string
+  key: string
+}
+
+export interface ProgramPageData {
+  _id: string
+  heroImage?: SanityImage
+  heroImageAlign?: string
+  heroTitle_en?: string
+  heroTitle_fr?: string
+  heroSubtitle_en?: string
+  heroSubtitle_fr?: string
+  sections?: ProgramSection[]
   edition?: Edition
   maxColumns?: number
   mergeThreshold?: number
@@ -450,14 +504,22 @@ export interface ProgramColumn {
 export interface NewsPageData {
   _id: string
   heroImage?: SanityImage
+  heroImageAlign?: string
   heroTitle_en?: string
   heroTitle_fr?: string
   heroSubtitle_en?: string
   heroSubtitle_fr?: string
 }
 
+export interface GalleryEdition {
+  _id: string
+  year: number
+  galleryImages: SanityImage[]
+}
+
 // Aggregated homepage data type
 export interface HomepageData {
+  testDateTime?: string
   edition: Edition | null
   editionId: string | null
   featuredEvents: Event[]

@@ -1,16 +1,17 @@
 import Link from 'next/link'
 import { getLocale, getTranslations } from 'next-intl/server'
-import Header from '@/components/layout/header'
-import { Footer } from '@/components/layout/footer'
 import { Container } from '@/components/ui/container'
 import { PageHero } from '@/components/shared/page-hero'
 import { ArtistSlider } from '@/components/program/artist-slider'
 import { ProgramGrid } from '@/components/program/program-grid'
+import { VenuesSection } from '@/components/program/venues-section'
+import { FaqsSection } from '@/components/program/faqs-section'
 import { RichText } from '@/components/shared/rich-text'
 import { getProgramPageData } from '@/sanity/fetchers'
 import { groupEventsByDay, groupDaysIntoColumns, extractUniqueArtists } from '@/lib/group-events'
 import { createMetadata } from '@/lib/metadata'
 import { localizedField } from '@/lib/localize'
+import type { ProgramEvent, Venue, FaqItem, ProgramColumn } from '@/types/sanity'
 
 export async function generateMetadata() {
   const locale = (await getLocale()) as 'en' | 'fr'
@@ -19,20 +20,56 @@ export async function generateMetadata() {
     title: locale === 'fr' ? 'Programmation' : 'Program',
     description:
       locale === 'fr'
-        ? 'Découvrez les artistes et l\u2019horaire complet du Festival de Jazz de North Hatley, du 6 au 9 août 2026.'
-        : 'Discover the artists and full schedule of the North Hatley Jazz Festival, August 6\u20139, 2026.',
+        ? 'Découvrez les artistes et l\u2019horaire complet du Festival de Jazz de North Hatley.'
+        : 'Discover the artists and full schedule of the North Hatley Jazz Festival.',
     path: '/program',
     locale,
   })
 }
 
+const DEFAULT_SECTIONS = ['artists', 'program']
+
+function renderSection(
+  key: string,
+  {
+    artists,
+    columns,
+    maxColumns,
+    testDateTime,
+    venues,
+    faqs,
+  }: {
+    artists: ReturnType<typeof extractUniqueArtists>
+    columns: ProgramColumn[]
+    maxColumns: number
+    testDateTime?: string
+    venues: Venue[]
+    faqs: FaqItem[]
+  },
+) {
+  switch (key) {
+    case 'artists':
+      return artists.length > 0 ? <ArtistSlider key={key} artists={artists} /> : null
+    case 'program':
+      return columns.length > 0 ? (
+        <ProgramGrid key={key} columns={columns} maxColumns={maxColumns} testDateTime={testDateTime} />
+      ) : null
+    case 'venues':
+      return <VenuesSection key={key} venues={venues} />
+    case 'faqs':
+      return <FaqsSection key={key} faqs={faqs} />
+    default:
+      return null
+  }
+}
+
 export default async function ProgramPage() {
   const locale = (await getLocale()) as 'en' | 'fr'
   const t = await getTranslations('program')
-  const { events, programPage } = await getProgramPageData()
+  const { events, programPage, venues, faqs } = await getProgramPageData()
 
   const edition = programPage?.edition
-  const hasEdition = !!edition
+  const isLive = edition?.live === true
   const aboutContent = locale === 'fr' ? edition?.about_fr : edition?.about_en
   const days = groupEventsByDay(events)
   const maxColumns = programPage?.maxColumns ?? 4
@@ -40,28 +77,28 @@ export default async function ProgramPage() {
   const columns = groupDaysIntoColumns(days, mergeThreshold)
   const artists = extractUniqueArtists(events)
 
+  const sectionKeys = programPage?.sections?.length
+    ? programPage.sections.map((s) => s.key)
+    : DEFAULT_SECTIONS
+
   return (
-    <div className="bg-surface">
-      <Header />
-      <main>
-        <PageHero
-          heroImage={programPage?.heroImage}
-          fallbackImage="/images/Programme.jpg"
-          title={localizedField(programPage ?? {}, 'heroTitle', locale) || t('heroTitle')}
-          subtitle={localizedField(programPage ?? {}, 'heroSubtitle', locale) || t('heroSubtitle')}
-        />
-        <Container>
+    <>
+      <PageHero
+        heroImage={programPage?.heroImage}
+        heroImageAlign={programPage?.heroImageAlign}
+        title={localizedField(programPage ?? {}, 'heroTitle', locale) || t('heroTitle')}
+        subtitle={localizedField(programPage ?? {}, 'heroSubtitle', locale) || t('heroSubtitle')}
+      />
+      <Container>
           {aboutContent && (
             <section className="py-12">
               <RichText value={aboutContent} className="mx-auto max-w-3xl text-center text-primary-700" />
             </section>
           )}
-          {hasEdition && events.length > 0 && (
-            <>
-              <ArtistSlider artists={artists} />
-              <ProgramGrid columns={columns} maxColumns={maxColumns} testDateTime={programPage?.testDateTime} />
-            </>
-          )}
+          {isLive &&
+            sectionKeys.map((key) =>
+              renderSection(key, { artists, columns, maxColumns, testDateTime: programPage?.testDateTime, venues, faqs })
+            )}
           <div className="border-t border-primary-200 py-12 text-center">
             <Link
               href={`/${locale}/program/archives`}
@@ -73,9 +110,7 @@ export default async function ProgramPage() {
               </svg>
             </Link>
           </div>
-        </Container>
-      </main>
-      <Footer />
-    </div>
+      </Container>
+    </>
   )
 }

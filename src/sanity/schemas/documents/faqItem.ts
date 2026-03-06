@@ -8,6 +8,21 @@ export default defineType({
   type: 'document',
   fields: [
     defineField({
+      name: 'pages',
+      title: 'Show on pages',
+      description: 'Select which pages this FAQ should appear on',
+      type: 'array',
+      of: [{ type: 'string' }],
+      options: {
+        list: [
+          { title: 'Program', value: 'program' },
+          { title: 'Visit', value: 'visit' },
+          { title: 'Get Involved', value: 'get-involved' },
+          { title: 'Festival', value: 'festival' },
+        ],
+      },
+    }),
+    defineField({
       name: 'category_en',
       title: 'Category (English)',
       type: 'string',

@@ -12,6 +12,8 @@ import { DisableDraftMode } from '@/components/sanity/disable-draft-mode'
 import { AnnouncementBannerProvider } from '@/components/layout/announcement-context'
 import { AnnouncementBanner } from '@/components/layout/announcement-banner'
 import { ThemeProvider } from '@/components/layout/theme-provider'
+import Header from '@/components/layout/header'
+import { Footer } from '@/components/layout/footer'
 import { getSiteSettings, getPromotedNews } from '@/sanity/fetchers'
 import { localizedField } from '@/lib/localize'
 import { DARK_MODE_COOKIE, DARK_CSS } from '@/lib/dark-mode-css'
@@ -46,6 +48,9 @@ export async function generateMetadata({
       languages: {
         fr: '/fr',
         en: '/en',
+      },
+      types: {
+        'application/rss+xml': isFr ? '/feed.xml' : '/en/feed.xml',
       },
     },
     openGraph: {
@@ -122,7 +127,11 @@ export default async function LocaleLayout({
                 textColor={bannerTextColor}
               />
             )}
-            {children}
+            <div className="bg-surface">
+              <Header />
+              <main>{children}</main>
+              <Footer />
+            </div>
           </AnnouncementBannerProvider>
         </NextIntlClientProvider>
         <SanityLive />

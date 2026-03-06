@@ -1,7 +1,5 @@
 import { notFound } from 'next/navigation'
 import { getLocale, getTranslations } from 'next-intl/server'
-import Header from '@/components/layout/header'
-import { Footer } from '@/components/layout/footer'
 import { Container } from '@/components/ui/container'
 import { PageHero } from '@/components/shared/page-hero'
 import { ArchiveDaySchedule } from '@/components/archives/archive-day-schedule'
@@ -45,22 +43,17 @@ export default async function ArchiveYearPage({ params }: Props) {
   const t = await getTranslations('archives')
 
   return (
-    <div className="bg-surface">
-      <Header />
-      <main>
-        <PageHero
-          fallbackImage="/images/Programme.jpg"
-          title={t('editionTitle', { year })}
-        />
-        <Container className="py-16">
+    <>
+      <PageHero
+        title={t('editionTitle', { year })}
+      />
+      <Container className="py-16">
+        <ArchiveYearNav />
+        <ArchiveDaySchedule days={edition.days} />
+        <div className="mt-12">
           <ArchiveYearNav />
-          <ArchiveDaySchedule days={edition.days} />
-          <div className="mt-12">
-            <ArchiveYearNav />
-          </div>
-        </Container>
-      </main>
-      <Footer />
-    </div>
+        </div>
+      </Container>
+    </>
   )
 }

@@ -26,6 +26,13 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'live',
+      title: 'Live',
+      description: 'When enabled, the program and artists for this edition are visible on the site',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
       name: 'archive',
       title: 'Archive',
       description: 'Show in archives',
@@ -54,10 +61,11 @@ export default defineType({
   preview: {
     select: {
       year: 'year',
+      live: 'live',
     },
-    prepare({ year }) {
+    prepare({ year, live }) {
       return {
-        title: `Edition ${year}`,
+        title: `Edition ${year}${live ? ' (Live)' : ''}`,
       }
     },
   },

@@ -11,7 +11,7 @@ export function FooterNewsletter({ subscribeUrl }: FooterNewsletterProps) {
   const tFooter = useTranslations('footer')
 
   return (
-    <div>
+    <div className="flex flex-col">
       <h3 className="font-heading mb-4 text-sm font-semibold uppercase tracking-wider text-primary-900">
         {tFooter('newsletter')}
       </h3>
@@ -21,7 +21,7 @@ export function FooterNewsletter({ subscribeUrl }: FooterNewsletterProps) {
       <button
         type="button"
         onClick={() => openSubscribePopup(subscribeUrl)}
-        className="font-body rounded-lg bg-accent-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
+        className="mt-auto self-start inline-flex items-center rounded-full bg-accent-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
       >
         {tFooter('subscribe')}
       </button>

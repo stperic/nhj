@@ -56,12 +56,14 @@ export function groupDaysIntoColumns(
   return columns
 }
 
-/** Extract unique artists from all events (for the artist slider) */
+export type SliderArtist = Pick<Artist, '_id' | 'name' | 'slug' | 'photo' | 'genre_en' | 'genre_fr' | 'featured'>
+
+/** Extract unique artists from all events (for the artist slider), featured first */
 export function extractUniqueArtists(
   events: ProgramEvent[]
-): Pick<Artist, '_id' | 'name' | 'slug' | 'photo' | 'genre_en' | 'genre_fr'>[] {
+): SliderArtist[] {
   const seen = new Set<string>()
-  const artists: Pick<Artist, '_id' | 'name' | 'slug' | 'photo' | 'genre_en' | 'genre_fr'>[] = []
+  const artists: SliderArtist[] = []
 
   for (const event of events) {
     if (!event.artists) continue
@@ -73,5 +75,5 @@ export function extractUniqueArtists(
     }
   }
 
-  return artists
+  return artists.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0))
 }

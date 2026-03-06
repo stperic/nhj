@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
 import { ComposeIcon } from '@sanity/icons'
+import { hexColorValidation } from '../shared/validation'
 
 export default defineType({
   name: 'newsArticle',
@@ -59,11 +60,11 @@ export default defineType({
       title: 'Cover Image Alignment',
       type: 'string',
       group: 'content',
-      description: 'Vertical alignment of the image in the hero banner.',
+      description: 'Vertical position of the cover image when cropped',
       options: {
         list: [
           { title: 'Top', value: 'top' },
-          { title: 'Middle', value: 'center' },
+          { title: 'Center', value: 'center' },
           { title: 'Bottom', value: 'bottom' },
         ],
         layout: 'radio',
@@ -126,14 +127,6 @@ export default defineType({
       group: 'content',
       description: 'Link for English audience',
     }),
-    defineField({
-      name: 'archived',
-      title: 'Archived',
-      type: 'boolean',
-      group: 'content',
-      description: 'Hide this article from the news page and homepage. The direct URL will still work.',
-      initialValue: false,
-    }),
     // — Promotion —
     defineField({
       name: 'promoteToBanner',
@@ -166,11 +159,7 @@ export default defineType({
       type: 'string',
       group: 'promotion',
       hidden: ({ parent }) => !parent?.promoteToBanner,
-      validation: (Rule) =>
-        Rule.regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, {
-          name: 'hex color',
-          invert: false,
-        }).warning('Must be a valid hex color (e.g. #c9942e)'),
+      validation: hexColorValidation,
     }),
     defineField({
       name: 'bannerTextColor',
@@ -179,11 +168,7 @@ export default defineType({
       type: 'string',
       group: 'promotion',
       hidden: ({ parent }) => !parent?.promoteToBanner,
-      validation: (Rule) =>
-        Rule.regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, {
-          name: 'hex color',
-          invert: false,
-        }).warning('Must be a valid hex color (e.g. #ffffff)'),
+      validation: hexColorValidation,
     }),
     defineField({
       name: 'featured',
@@ -195,10 +180,18 @@ export default defineType({
     }),
     defineField({
       name: 'showcaseOnHomepage',
-      title: 'Showcase on Homepage',
+      title: 'Featured News Section',
       type: 'boolean',
       group: 'promotion',
-      description: 'Display this article as a highlight below the hero on the homepage.',
+      description: 'Display this article in the Featured News section on the homepage.',
+      initialValue: false,
+    }),
+    defineField({
+      name: 'archived',
+      title: 'Archived',
+      type: 'boolean',
+      group: 'content',
+      description: 'Hide this article from the news page and homepage. The direct URL will still work.',
       initialValue: false,
     }),
   ],

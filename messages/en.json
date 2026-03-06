@@ -7,7 +7,9 @@
     "visit": "Plan Your Visit",
     "mediaKit": "Media Kit",
     "news": "News",
-    "getInvolved": "Get Involved"
+    "getInvolved": "Get Involved",
+    "contact": "Contact",
+    "gallery": "Gallery"
   },
   "footer": {
     "newsletter": "Newsletter",
@@ -16,7 +18,9 @@
     "quickLinks": "Quick Links",
     "contactUs": "Contact Us",
     "followUs": "Follow Us",
-    "copyright": "© {year} North Hatley Jazz Festival. All rights reserved."
+    "copyright": "© {year} North Hatley Jazz Festival. All rights reserved.",
+    "privacyPolicy": "Privacy Policy",
+    "accessibilityStatement": "Accessibility"
   },
   "buttons": {
     "seeProgram": "See Program",
@@ -32,6 +36,9 @@
     "minutes": "minutes",
     "seconds": "seconds",
     "happeningNow": "The festival is happening now!",
+    "nextUp": "Next up",
+    "nowPlaying": "Now",
+    "tomorrow": "Tomorrow",
     "seeYouNextYear": "Thank you! See you next year."
   },
   "sections": {
@@ -59,7 +66,11 @@
     "muteVideo": "Mute video",
     "unmuteVideo": "Unmute video",
     "free": "Free",
-    "paid": "Paid"
+    "paid": "Paid",
+    "dismissAnnouncement": "Dismiss announcement",
+    "darkMode": "Switch to dark mode",
+    "lightMode": "Switch to light mode",
+    "comingSoon": "Content coming soon..."
   },
   "getInvolved": {
     "heroTitle": "Get Involved",
@@ -73,7 +84,8 @@
     "auctionDesc": "Our annual benefit auction features artwork, experiences and unique items. All proceeds support the festival's programming.",
     "volunteerTitle": "Volunteer with Us",
     "volunteerDesc": "Join our team of passionate volunteers and experience the festival from the inside. A rewarding and friendly experience awaits you.",
-    "learnMore": "Learn more"
+    "learnMore": "Learn more",
+    "comingSoon": "Content coming soon..."
   },
   "festival": {
     "heroTitle": "The Festival",
@@ -125,14 +137,59 @@
     "free": "Free",
     "soldOutSoon": "Almost Sold Out",
     "soldOut": "Sold Out",
-    "buyTickets": "Buy Tickets",
+    "buyTickets": "Tickets",
     "previousEditions": "Previous Editions",
     "backToProgram": "Back to Program",
     "aboutEvent": "About This Event",
     "artists": "Artists",
     "venue": "Venue",
     "eventNotFound": "Event not found",
-    "eventNotFoundMessage": "This event doesn't exist or has been removed."
+    "eventNotFoundMessage": "This event doesn't exist or has been removed.",
+    "venuesTitle": "Venues",
+    "faqTitle": "Frequently Asked Questions",
+    "showPastEvents": "Show past events",
+    "live": "Live",
+    "cancelled": "Cancelled",
+    "eventCancelled": "This event has been cancelled",
+    "allDays": "All Days",
+    "upcomingEvents": "Upcoming Events",
+    "backToArtists": "Back to Program"
+  },
+  "contact": {
+    "heroTitle": "Contact Us",
+    "heroSubtitle": "We'd love to hear from you",
+    "formTitle": "Send Us a Message",
+    "name": "Name",
+    "email": "Email",
+    "subject": "Subject",
+    "message": "Message",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "successTitle": "Message sent!",
+    "successMessage": "Thank you for reaching out. We'll get back to you shortly.",
+    "errorGeneric": "An error occurred. Please try again.",
+    "phone": "Phone",
+    "address": "Address",
+    "followUs": "Follow Us"
+  },
+  "privacy": {
+    "heroTitle": "Privacy Policy",
+    "heroSubtitle": "How we protect your information"
+  },
+  "accessibility": {
+    "heroTitle": "Accessibility Statement",
+    "heroSubtitle": "Our commitment to accessibility"
+  },
+  "gallery": {
+    "heroTitle": "Gallery",
+    "heroSubtitle": "Moments captured from the festival",
+    "allEditions": "All Editions",
+    "edition": "{year} Edition",
+    "noPhotos": "No photos available yet. Check back soon!",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "photoOf": "Photo {current} of {total}"
   },
   "archives": {
     "heroTitle": "Previous Editions",

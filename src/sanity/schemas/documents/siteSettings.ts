@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
 import { CogIcon } from '@sanity/icons'
+import { hexColorValidation } from '../shared/validation'
 
 export default defineType({
   name: 'siteSettings',
@@ -123,22 +124,14 @@ export default defineType({
               title: 'Button Background Color',
               description: 'Optional hex color (e.g. #c9942e). Uses default gold when empty.',
               type: 'string',
-              validation: (Rule) =>
-                Rule.regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, {
-                  name: 'hex color',
-                  invert: false,
-                }).warning('Must be a valid hex color (e.g. #c9942e)'),
+              validation: hexColorValidation,
             }),
             defineField({
               name: 'textColor',
               title: 'Button Text Color',
               description: 'Optional hex color (e.g. #ffffff). Uses white when empty.',
               type: 'string',
-              validation: (Rule) =>
-                Rule.regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, {
-                  name: 'hex color',
-                  invert: false,
-                }).warning('Must be a valid hex color (e.g. #ffffff)'),
+              validation: hexColorValidation,
             }),
           ],
           preview: {
@@ -202,11 +195,7 @@ export default defineType({
       description: 'Optional hex color (e.g. #c9942e). Uses default gold when empty.',
       type: 'string',
       group: 'announcement',
-      validation: (Rule) =>
-        Rule.regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, {
-          name: 'hex color',
-          invert: false,
-        }).warning('Must be a valid hex color (e.g. #c9942e)'),
+      validation: hexColorValidation,
     }),
     defineField({
       name: 'announcementTextColor',
@@ -214,11 +203,7 @@ export default defineType({
       description: 'Optional hex color (e.g. #ffffff). Uses white when empty.',
       type: 'string',
       group: 'announcement',
-      validation: (Rule) =>
-        Rule.regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, {
-          name: 'hex color',
-          invert: false,
-        }).warning('Must be a valid hex color (e.g. #ffffff)'),
+      validation: hexColorValidation,
     }),
 
     // ── Homepage group ──────────────────────────────────

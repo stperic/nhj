@@ -1,9 +1,11 @@
+'use client'
+
 import { useLocale, useTranslations } from 'next-intl'
 import { SanityImage } from './sanity-image'
 import { Link } from '@/i18n/navigation'
 import { ExternalLinkIcon } from '@/components/icons'
 import { localizedField } from '@/lib/localize'
-import { toLocaleId } from '@/lib/format-date'
+import { formatLongDate } from '@/lib/format-date'
 import type { NewsArticle } from '@/types/sanity'
 
 interface NewsCardProps {
@@ -18,12 +20,9 @@ export function NewsCard({ article, featured }: NewsCardProps) {
   const excerpt = localizedField(article, 'excerpt', locale)
   const slug = article.slug?.current
   const ctaLabel = localizedField(article, 'ctaLabel', locale)
-  const ctaUrl = locale === 'fr' ? article.ctaUrl_fr : article.ctaUrl_en
+  const ctaUrl = localizedField(article, 'ctaUrl', locale)
 
-  const date = new Date(article.publishedAt).toLocaleDateString(
-    toLocaleId(locale),
-    { year: 'numeric', month: 'long', day: 'numeric' }
-  )
+  const date = article.publishedAt ? formatLongDate(article.publishedAt, locale) : null
 
   if (featured) {
     return (
@@ -43,9 +42,11 @@ export function NewsCard({ article, featured }: NewsCardProps) {
             </div>
           )}
           <div className="flex flex-col justify-center p-6 md:p-8">
-            <time className="mb-2 text-sm font-medium text-accent-600" dateTime={article.publishedAt}>
-              {date}
-            </time>
+            {date && (
+              <time className="mb-2 text-sm font-medium text-accent-600" dateTime={article.publishedAt}>
+                {date}
+              </time>
+            )}
             <h3 className="font-heading mb-3 text-2xl font-bold text-primary-800 md:text-3xl">
               {title}
             </h3>
@@ -95,9 +96,11 @@ export function NewsCard({ article, featured }: NewsCardProps) {
         </div>
       )}
       <div className="flex flex-1 flex-col p-5">
-        <time className="mb-2 text-sm font-medium text-accent-600" dateTime={article.publishedAt}>
-          {date}
-        </time>
+        {date && (
+          <time className="mb-2 text-sm font-medium text-accent-600" dateTime={article.publishedAt}>
+            {date}
+          </time>
+        )}
         <h3 className="font-heading mb-2 text-xl font-bold text-primary-800">
           {title}
         </h3>

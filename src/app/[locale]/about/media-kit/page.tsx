@@ -1,12 +1,11 @@
 import { getLocale, getTranslations } from 'next-intl/server'
-import Header from '@/components/layout/header'
-import { Footer } from '@/components/layout/footer'
 import { PageHero } from '@/components/shared/page-hero'
 import { MediaPress } from '@/components/about/media-press'
 import { MediaKitLink } from '@/components/about/media-kit-link'
 import { createMetadata } from '@/lib/metadata'
 import { getMediaKitPageData } from '@/sanity/fetchers'
-import { localizedField } from '@/lib/localize'
+import { localizedField, localizedContent } from '@/lib/localize'
+import type { PortableTextBlock } from '@portabletext/types'
 
 export async function generateMetadata() {
   const locale = (await getLocale()) as 'en' | 'fr'
@@ -27,23 +26,19 @@ export default async function MediaKitPage() {
   const t = await getTranslations('mediaKit')
   const data = await getMediaKitPageData()
 
-  const pressContent = locale === 'fr' ? data?.press_fr : data?.press_en
-  const mediaKitDesc = locale === 'fr' ? data?.mediaKitDescription_fr : data?.mediaKitDescription_en
+  const pressContent = localizedContent<PortableTextBlock[]>(data, 'press', locale)
+  const mediaKitDesc = localizedContent<PortableTextBlock[]>(data, 'mediaKitDescription', locale)
 
   return (
-    <div className="bg-surface">
-      <Header />
-      <main>
-        <PageHero
-          heroImage={data?.heroImage}
-          fallbackImage="/images/AboutUs.jpg"
-          title={localizedField(data ?? {}, 'heroTitle', locale) || t('heroTitle')}
-          subtitle={localizedField(data ?? {}, 'heroSubtitle', locale) || t('heroSubtitle')}
-        />
-        <MediaPress content={pressContent} />
-        <MediaKitLink content={mediaKitDesc} url={data?.mediaKitUrl} />
-      </main>
-      <Footer />
-    </div>
+    <>
+      <PageHero
+        heroImage={data?.heroImage}
+        heroImageAlign={data?.heroImageAlign}
+        title={localizedField(data ?? {}, 'heroTitle', locale) || t('heroTitle')}
+        subtitle={localizedField(data ?? {}, 'heroSubtitle', locale) || t('heroSubtitle')}
+      />
+      <MediaPress content={pressContent} />
+      <MediaKitLink content={mediaKitDesc} url={data?.mediaKitUrl} />
+    </>
   )
 }

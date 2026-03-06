@@ -1,6 +1,4 @@
 import { getLocale, getTranslations } from 'next-intl/server'
-import Header from '@/components/layout/header'
-import { Footer } from '@/components/layout/footer'
 import { PageHero } from '@/components/shared/page-hero'
 import { VisitSection } from '@/components/about/visit-section'
 import { Container } from '@/components/ui/container'
@@ -9,7 +7,8 @@ import { RichText } from '@/components/shared/rich-text'
 import { LodgingGrid, DiningGrid, ShoppingGrid, ActivityGrid } from '@/components/about/visit-listings'
 import { createMetadata } from '@/lib/metadata'
 import { getVisitPageData } from '@/sanity/fetchers'
-import { localizedField } from '@/lib/localize'
+import { localizedField, localizedContent } from '@/lib/localize'
+import type { PortableTextBlock } from '@portabletext/types'
 
 export async function generateMetadata() {
   const locale = (await getLocale()) as 'en' | 'fr'
@@ -30,23 +29,21 @@ export default async function VisitPage() {
   const t = await getTranslations('visit')
   const { visitPage: data, lodging, dining, shopping, activities } = await getVisitPageData()
 
-  const gettingThere = locale === 'fr' ? data?.gettingThere_fr : data?.gettingThere_en
-  const whereToStay = locale === 'fr' ? data?.whereToStay_fr : data?.whereToStay_en
-  const whereToEat = locale === 'fr' ? data?.whereToEat_fr : data?.whereToEat_en
-  const whereToShop = locale === 'fr' ? data?.whereToShop_fr : data?.whereToShop_en
-  const thingsToDo = locale === 'fr' ? data?.thingsToDo_fr : data?.thingsToDo_en
+  const gettingThere = localizedContent<PortableTextBlock[]>(data, 'gettingThere', locale)
+  const whereToStay = localizedContent<PortableTextBlock[]>(data, 'whereToStay', locale)
+  const whereToEat = localizedContent<PortableTextBlock[]>(data, 'whereToEat', locale)
+  const whereToShop = localizedContent<PortableTextBlock[]>(data, 'whereToShop', locale)
+  const thingsToDo = localizedContent<PortableTextBlock[]>(data, 'thingsToDo', locale)
   const showLodging = data?.showLodging !== false
   const showDining = data?.showDining !== false
   const showShopping = data?.showShopping !== false
   const showActivities = data?.showActivities !== false
 
   return (
-    <div className="bg-surface">
-      <Header />
-      <main>
-        <PageHero
+    <>
+      <PageHero
           heroImage={data?.heroImage}
-          fallbackImage="/images/AboutUs.jpg"
+          heroImageAlign={data?.heroImageAlign}
           title={localizedField(data ?? {}, 'heroTitle', locale) || t('heroTitle')}
           subtitle={localizedField(data ?? {}, 'heroSubtitle', locale) || t('heroSubtitle')}
         />
@@ -89,8 +86,6 @@ export default async function VisitPage() {
         <VisitSection title={t('thingsToDoTitle')} content={thingsToDo}>
           {showActivities && <ActivityGrid items={activities} />}
         </VisitSection>
-      </main>
-      <Footer />
-    </div>
+    </>
   )
 }

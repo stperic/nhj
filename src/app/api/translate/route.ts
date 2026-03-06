@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
   // Only allow requests from the same origin (Studio)
   const origin = request.headers.get('origin')
   const host = request.headers.get('host')
-  if (origin && host && new URL(origin).host !== host) {
+  if (!origin || !host || new URL(origin).host !== host) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   }
 
@@ -25,7 +25,13 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  const body = await request.json()
+  let body: unknown
+  try {
+    body = await request.json()
+  } catch {
+    return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 })
+  }
+
   const { texts, sourceLang, targetLang, context } = body as {
     texts: string[]
     sourceLang: 'EN' | 'FR'

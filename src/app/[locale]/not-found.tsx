@@ -10,7 +10,7 @@ export default function NotFound() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-surface px-4 text-center">
       <Image
-        src="/images/logos/main-logo-colored/jazz-main-color-logo.svg"
+        src="/images/logos/main_light_color.svg"
         alt="North Hatley Jazz Festival"
         width={160}
         height={80}

@@ -1,6 +1,4 @@
 import { getLocale, getTranslations } from 'next-intl/server'
-import Header from '@/components/layout/header'
-import { Footer } from '@/components/layout/footer'
 import { Container } from '@/components/ui/container'
 import { PageHero } from '@/components/shared/page-hero'
 import { ArchivesIndex } from '@/components/archives/archives-index'
@@ -33,19 +31,14 @@ export default async function ArchivesPage() {
   }
 
   return (
-    <div className="bg-surface">
-      <Header />
-      <main>
-        <PageHero
-          fallbackImage="/images/Programme.jpg"
-          title={t('heroTitle')}
-          subtitle={t('heroSubtitle')}
-        />
-        <Container className="py-16">
-          <ArchivesIndex editions={editions} />
-        </Container>
-      </main>
-      <Footer />
-    </div>
+    <>
+      <PageHero
+        title={t('heroTitle')}
+        subtitle={t('heroSubtitle')}
+      />
+      <Container className="py-16">
+        <ArchivesIndex editions={editions} />
+      </Container>
+    </>
   )
 }

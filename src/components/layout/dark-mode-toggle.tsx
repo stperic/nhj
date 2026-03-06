@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { DARK_MODE_COOKIE, DARK_STYLE_ID, DARK_CSS } from '@/lib/dark-mode-css'
 
@@ -40,6 +41,7 @@ interface DarkModeToggleProps {
 export function DarkModeToggle({ className, iconClassName }: DarkModeToggleProps) {
   const [dark, setDark] = useState(false)
   const [mounted, setMounted] = useState(false)
+  const tA11y = useTranslations('a11y')
 
   const applyDark = useCallback((enabled: boolean) => {
     document.documentElement.classList.toggle('dark', enabled)
@@ -70,7 +72,8 @@ export function DarkModeToggle({ className, iconClassName }: DarkModeToggleProps
       }
     } else {
       // Fallback: check localStorage for legacy or first-load
-      const stored = localStorage.getItem(STORAGE_KEY)
+      let stored: string | null = null
+      try { stored = localStorage.getItem(STORAGE_KEY) } catch { /* incognito */ }
       if (stored === 'true') {
         setDark(true)
         applyDark(true)
@@ -84,7 +87,7 @@ export function DarkModeToggle({ className, iconClassName }: DarkModeToggleProps
     const next = !dark
     setDark(next)
     applyDark(next)
-    localStorage.setItem(STORAGE_KEY, String(next))
+    try { localStorage.setItem(STORAGE_KEY, String(next)) } catch { /* incognito */ }
     setDarkCookie(next)
   }
 
@@ -95,9 +98,8 @@ export function DarkModeToggle({ className, iconClassName }: DarkModeToggleProps
   return (
     <button
       onClick={toggle}
-      aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+      aria-label={dark ? tA11y('lightMode') : tA11y('darkMode')}
       className={cn('transition-colors', className)}
-      title={dark ? 'Light mode' : 'Dark mode'}
     >
       {dark ? (
         <SunIcon className={iconClassName} />

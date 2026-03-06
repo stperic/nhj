@@ -5,7 +5,7 @@ import { SanityImage } from './sanity-image'
 import { Badge } from '@/components/ui/badge'
 import { ExternalLinkIcon } from '@/components/icons'
 import { localizedField } from '@/lib/localize'
-import { toLocaleId } from '@/lib/format-date'
+import { formatTime } from '@/lib/format-date'
 import type { Event } from '@/types/sanity'
 
 export function EventCard({ event }: { event: Event }) {
@@ -17,13 +17,10 @@ export function EventCard({ event }: { event: Event }) {
     : ''
   const artist = event.artists?.[0]
 
-  const time = new Date(event.startTime).toLocaleTimeString(
-    toLocaleId(locale),
-    { hour: '2-digit', minute: '2-digit' }
-  )
+  const time = formatTime(event.startTime, locale)
 
-  const ticketUrl = locale === 'fr' ? event.ticketUrl_fr : event.ticketUrl_en
-  const ticketLabel = (locale === 'fr' ? event.ticketLabel_fr : event.ticketLabel_en) || t('buyTickets')
+  const ticketUrl = localizedField(event, 'ticketUrl', locale)
+  const ticketLabel = localizedField(event, 'ticketLabel', locale) || t('buyTickets')
   const isSoldOut = event.ticketStatus === 'soldOut'
 
   return (

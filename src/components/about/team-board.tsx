@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { urlFor } from '@/sanity/image'
+import { localizedField } from '@/lib/localize'
 import { Container } from '@/components/ui/container'
 import { SectionHeading } from '@/components/shared/section-heading'
 import type { TeamMember } from '@/types/sanity'
@@ -41,7 +42,7 @@ export async function TeamBoard({ members }: TeamBoardProps) {
                 {member.name}
               </h3>
               <p className="mt-1 text-sm text-primary-600">
-                {locale === 'fr' ? member.role_fr : member.role_en}
+                {localizedField(member, 'role', locale)}
               </p>
             </div>
           ))}

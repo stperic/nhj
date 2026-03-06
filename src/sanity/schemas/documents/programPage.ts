@@ -1,4 +1,4 @@
-import { defineType, defineField } from 'sanity'
+import { defineType, defineField, defineArrayMember } from 'sanity'
 import { CalendarIcon } from '@sanity/icons'
 import { heroFields } from '../shared/heroFields'
 
@@ -24,6 +24,46 @@ export default defineType({
       description: 'Select the active edition to display on the program page and homepage',
       type: 'reference',
       to: [{ type: 'edition' }],
+    }),
+    defineField({
+      name: 'sections',
+      title: 'Page Sections',
+      description: 'Drag to reorder sections on the program page. Remove a section to hide it.',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'programSection',
+          fields: [
+            defineField({
+              name: 'key',
+              title: 'Section',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Program Schedule', value: 'program' },
+                  { title: 'Artists', value: 'artists' },
+                  { title: 'Venues', value: 'venues' },
+                  { title: 'FAQ', value: 'faqs' },
+                ],
+              },
+              validation: (Rule) => Rule.required(),
+            }),
+          ],
+          preview: {
+            select: { key: 'key' },
+            prepare(selection) {
+              const labels: Record<string, string> = {
+                program: 'Program Schedule',
+                artists: 'Artists',
+                venues: 'Venues',
+                faqs: 'FAQ',
+              }
+              return { title: labels[selection.key as string] || (selection.key as string) }
+            },
+          },
+        }),
+      ],
     }),
     defineField({
       name: 'testDateTime',

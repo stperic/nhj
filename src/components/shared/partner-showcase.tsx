@@ -1,8 +1,11 @@
+'use client'
+
 import { useLocale, useTranslations } from 'next-intl'
 import { SanityImage } from '@/components/shared/sanity-image'
 import { SectionHeading } from '@/components/shared/section-heading'
 import { Container } from '@/components/ui/container'
 import { cn } from '@/lib/utils'
+import { localizedField } from '@/lib/localize'
 import type { Partner } from '@/types/sanity'
 
 type PartnerTier = Partner['tier']
@@ -39,7 +42,7 @@ const PLACEHOLDER_NAMES: Record<PartnerTier, { fr: string; en: string }> = {
   community: { fr: 'Partenaire communautaire', en: 'Community Partner' },
 }
 
-function makePlaceholder(tier: PartnerTier, locale: string): Partner {
+function makePlaceholder(tier: PartnerTier): Partner {
   return {
     _id: `placeholder-${tier}`,
     name_fr: PLACEHOLDER_NAMES[tier].fr,
@@ -49,8 +52,8 @@ function makePlaceholder(tier: PartnerTier, locale: string): Partner {
   }
 }
 
-function getPartnerName(partner: Partner, locale: string): string {
-  return locale === 'fr' ? partner.name_fr : partner.name_en
+function getPartnerName(partner: Partner, locale: 'en' | 'fr'): string {
+  return localizedField(partner, 'name', locale)
 }
 
 function TierDivider({ label, id, isFirst, isPrincipal }: { label: string; id: string; isFirst: boolean; isPrincipal: boolean }) {
@@ -75,7 +78,7 @@ function TierDivider({ label, id, isFirst, isPrincipal }: { label: string; id: s
   )
 }
 
-function PartnerCard({ partner, tier, locale }: { partner: Partner; tier: PartnerTier; locale: string }) {
+function PartnerCard({ partner, tier, locale }: { partner: Partner; tier: PartnerTier; locale: 'en' | 'fr' }) {
   const styles = TIER_LOGO_STYLES[tier]
   const name = getPartnerName(partner, locale)
 
@@ -129,7 +132,7 @@ function PartnerCard({ partner, tier, locale }: { partner: Partner; tier: Partne
   return inner
 }
 
-function TierGrid({ partners, tier, locale }: { partners: Partner[]; tier: PartnerTier; locale: string }) {
+function TierGrid({ partners, tier, locale }: { partners: Partner[]; tier: PartnerTier; locale: 'en' | 'fr' }) {
   return (
     <ul className={cn(
       'flex flex-wrap items-center justify-center',
@@ -151,7 +154,7 @@ interface PartnerShowcaseProps {
 
 export function PartnerShowcase({ partners, tiers }: PartnerShowcaseProps) {
   const t = useTranslations('partners')
-  const locale = useLocale()
+  const locale = useLocale() as 'en' | 'fr'
 
   const displayTiers = tiers ?? TIER_ORDER
 
@@ -163,7 +166,7 @@ export function PartnerShowcase({ partners, tiers }: PartnerShowcaseProps) {
         <div className="space-y-10 md:space-y-14">
           {displayTiers.map((tier, index) => {
             const tierPartners = partners.filter((p) => p.tier === tier)
-            const display = tierPartners.length > 0 ? tierPartners : [makePlaceholder(tier, locale)]
+            const display = tierPartners.length > 0 ? tierPartners : [makePlaceholder(tier)]
             const headingId = `partners-${tier}-heading`
 
             return (

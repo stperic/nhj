@@ -1,13 +1,12 @@
 import { getLocale, getTranslations } from 'next-intl/server'
-import Header from '@/components/layout/header'
-import { Footer } from '@/components/layout/footer'
 import { PageHero } from '@/components/shared/page-hero'
 import { FestivalMission } from '@/components/about/festival-mission'
 import { FestivalStory } from '@/components/about/festival-story'
 import { ImageGallery } from '@/components/shared/image-gallery'
 import { createMetadata } from '@/lib/metadata'
 import { getFestivalPageData } from '@/sanity/fetchers'
-import { localizedField } from '@/lib/localize'
+import { localizedField, localizedContent } from '@/lib/localize'
+import type { PortableTextBlock } from '@portabletext/types'
 
 export async function generateMetadata() {
   const locale = (await getLocale()) as 'en' | 'fr'
@@ -28,24 +27,20 @@ export default async function FestivalPage() {
   const t = await getTranslations('festival')
   const data = await getFestivalPageData()
 
-  const missionContent = locale === 'fr' ? data?.mission_fr : data?.mission_en
-  const storyContent = locale === 'fr' ? data?.story_fr : data?.story_en
+  const missionContent = localizedContent<PortableTextBlock[]>(data, 'mission', locale)
+  const storyContent = localizedContent<PortableTextBlock[]>(data, 'story', locale)
 
   return (
-    <div className="bg-surface">
-      <Header />
-      <main>
-        <PageHero
-          heroImage={data?.heroImage}
-          fallbackImage="/images/AboutUs.jpg"
-          title={localizedField(data ?? {}, 'heroTitle', locale) || t('heroTitle')}
-          subtitle={localizedField(data ?? {}, 'heroSubtitle', locale) || t('heroSubtitle')}
-        />
-        <FestivalMission content={missionContent} />
-        <FestivalStory content={storyContent} image={data?.storyImage} />
-        <ImageGallery images={data?.bottomImages} />
-      </main>
-      <Footer />
-    </div>
+    <>
+      <PageHero
+        heroImage={data?.heroImage}
+        heroImageAlign={data?.heroImageAlign}
+        title={localizedField(data ?? {}, 'heroTitle', locale) || t('heroTitle')}
+        subtitle={localizedField(data ?? {}, 'heroSubtitle', locale) || t('heroSubtitle')}
+      />
+      <FestivalMission content={missionContent} />
+      <FestivalStory content={storyContent} image={data?.storyImage} />
+      <ImageGallery images={data?.bottomImages} />
+    </>
   )
 }

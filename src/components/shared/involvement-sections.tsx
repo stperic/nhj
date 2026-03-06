@@ -1,8 +1,11 @@
+'use client'
+
 import type { PortableTextBlock } from '@portabletext/types'
 import { useTranslations } from 'next-intl'
 import { Container } from '@/components/ui/container'
 import { RichText } from '@/components/shared/rich-text'
 import { ExternalLinkIcon } from '@/components/icons'
+import { localizedField } from '@/lib/localize'
 import type { GetInvolvedPageData } from '@/types/sanity'
 
 interface InvolvementSectionsProps {
@@ -11,10 +14,10 @@ interface InvolvementSectionsProps {
 }
 
 const SECTIONS = [
-  { id: 'friends', titleKey: 'friendTitle', bodyFr: 'friendBody_fr', bodyEn: 'friendBody_en', ctaLabelFr: 'friendCtaLabel_fr', ctaLabelEn: 'friendCtaLabel_en', ctaUrlFr: 'friendCtaUrl_fr', ctaUrlEn: 'friendCtaUrl_en' },
-  { id: 'partners', titleKey: 'partnerTitle', bodyFr: 'partnerBody_fr', bodyEn: 'partnerBody_en', ctaLabelFr: 'partnerCtaLabel_fr', ctaLabelEn: 'partnerCtaLabel_en', ctaUrlFr: 'partnerCtaUrl_fr', ctaUrlEn: 'partnerCtaUrl_en' },
-  { id: 'auction', titleKey: 'auctionTitle', bodyFr: 'auctionBody_fr', bodyEn: 'auctionBody_en', ctaLabelFr: 'auctionCtaLabel_fr', ctaLabelEn: 'auctionCtaLabel_en', ctaUrlFr: 'auctionCtaUrl_fr', ctaUrlEn: 'auctionCtaUrl_en' },
-  { id: 'volunteer', titleKey: 'volunteerTitle', bodyFr: 'volunteerBody_fr', bodyEn: 'volunteerBody_en', ctaLabelFr: 'volunteerCtaLabel_fr', ctaLabelEn: 'volunteerCtaLabel_en', ctaUrlFr: 'volunteerCtaUrl_fr', ctaUrlEn: 'volunteerCtaUrl_en' },
+  { id: 'friends', titleKey: 'friendTitle', prefix: 'friend' },
+  { id: 'partners', titleKey: 'partnerTitle', prefix: 'partner' },
+  { id: 'auction', titleKey: 'auctionTitle', prefix: 'auction' },
+  { id: 'volunteer', titleKey: 'volunteerTitle', prefix: 'volunteer' },
 ] as const
 
 export function InvolvementSections({ data, locale }: InvolvementSectionsProps) {
@@ -22,12 +25,11 @@ export function InvolvementSections({ data, locale }: InvolvementSectionsProps) 
 
   return (
     <div className="divide-y divide-primary-100">
-      {SECTIONS.map(({ id, titleKey, bodyFr, bodyEn, ctaLabelFr, ctaLabelEn, ctaUrlFr, ctaUrlEn }, i) => {
-        const body = (locale === 'fr'
-          ? data?.[bodyFr]
-          : data?.[bodyEn]) as PortableTextBlock[] | undefined
-        const ctaLabel = (locale === 'fr' ? data?.[ctaLabelFr] : data?.[ctaLabelEn]) as string | undefined
-        const ctaUrl = (locale === 'fr' ? data?.[ctaUrlFr] : data?.[ctaUrlEn]) as string | undefined
+      {SECTIONS.map(({ id, titleKey, prefix }, i) => {
+        const d = data ?? {}
+        const body = (d as Record<string, unknown>)[`${prefix}Body_${locale}`] as PortableTextBlock[] | undefined
+        const ctaLabel = localizedField(d, `${prefix}CtaLabel`, locale) || undefined
+        const ctaUrl = localizedField(d, `${prefix}CtaUrl`, locale) || undefined
         const isDark = i % 2 === 1
 
         return (
@@ -53,7 +55,7 @@ export function InvolvementSections({ data, locale }: InvolvementSectionsProps) 
                 />
               ) : (
                 <p className={isDark ? 'text-center text-white/60' : 'text-center text-primary-400'}>
-                  {locale === 'fr' ? 'Contenu à venir...' : 'Content coming soon...'}
+                  {t('comingSoon')}
                 </p>
               )}
               {ctaLabel && ctaUrl && (

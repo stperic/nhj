@@ -41,6 +41,23 @@ export default defineType({
       name: 'photo',
       title: 'Photo',
       type: 'image',
+      options: { hotspot: true },
+    }),
+    defineField({
+      name: 'photoAlign',
+      title: 'Photo Alignment',
+      type: 'string',
+      description: 'Vertical position of the photo when cropped',
+      options: {
+        list: [
+          { title: 'Top', value: 'top' },
+          { title: 'Center', value: 'center' },
+          { title: 'Bottom', value: 'bottom' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'center',
+      hidden: ({ document }) => !document?.photo,
     }),
     defineField({
       name: 'description_en',

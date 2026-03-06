@@ -10,3 +10,13 @@ export function localizedField(
   const fallback = doc[`${field}_${locale === 'fr' ? 'en' : 'fr'}`] as string | undefined
   return primary || fallback || ''
 }
+
+/** Like localizedField but for non-string types (rich text, arrays, etc.) */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function localizedContent<T>(
+  doc: any,
+  field: string,
+  locale: Locale
+): T | undefined {
+  return (doc?.[`${field}_${locale}`] ?? doc?.[`${field}_${locale === 'fr' ? 'en' : 'fr'}`]) as T | undefined
+}

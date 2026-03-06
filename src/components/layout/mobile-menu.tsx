@@ -96,7 +96,7 @@ export function MobileMenu({ isOpen, onClose, navItems, closeLabel = 'Close menu
               <button
                 onClick={onClose}
                 aria-label={closeLabel}
-                className="flex h-10 w-10 items-center justify-center rounded-full text-surface transition-colors hover:bg-primary-800"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors hover:bg-primary-800"
               >
                 <CloseIcon className="h-5.5 w-5.5" />
               </button>
@@ -115,12 +115,12 @@ export function MobileMenu({ isOpen, onClose, navItems, closeLabel = 'Close menu
                               expandedItem === item.href ? null : item.href
                             )
                           }
-                          className="font-heading flex w-full items-center justify-between rounded-lg px-4 py-3 text-xl text-surface transition-colors hover:bg-primary-800 hover:text-accent-300"
+                          className="font-heading flex w-full items-center justify-between rounded-lg px-4 py-3 text-xl text-white transition-colors hover:bg-primary-800 hover:text-accent-300"
                           aria-expanded={expandedItem === item.href}
                         >
                           {item.label}
                           <ChevronDownIcon
-                            className={`transition-transform ${
+                            className={`h-5 w-5 transition-transform ${
                               expandedItem === item.href ? 'rotate-180' : ''
                             }`}
                           />
@@ -139,7 +139,7 @@ export function MobileMenu({ isOpen, onClose, navItems, closeLabel = 'Close menu
                                   <Link
                                     href={child.href as '/'}
                                     onClick={onClose}
-                                    className="font-body block rounded-lg px-4 py-2.5 text-lg text-surface/80 transition-colors hover:bg-primary-800 hover:text-accent-300"
+                                    className="font-body block rounded-lg px-4 py-2.5 text-lg text-white/80 transition-colors hover:bg-primary-800 hover:text-accent-300"
                                   >
                                     {child.label}
                                   </Link>
@@ -153,7 +153,7 @@ export function MobileMenu({ isOpen, onClose, navItems, closeLabel = 'Close menu
                       <Link
                         href={item.href as '/'}
                         onClick={onClose}
-                        className="font-heading block rounded-lg px-4 py-3 text-xl text-surface transition-colors hover:bg-primary-800 hover:text-accent-300"
+                        className="font-heading block rounded-lg px-4 py-3 text-xl text-white transition-colors hover:bg-primary-800 hover:text-accent-300"
                       >
                         {item.label}
                       </Link>

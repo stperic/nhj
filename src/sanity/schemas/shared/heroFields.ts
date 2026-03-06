@@ -14,6 +14,23 @@ export const heroFields = [
     fieldset: 'hero',
   }),
   defineField({
+    name: 'heroImageAlign',
+    title: 'Image Alignment',
+    type: 'string',
+    description: 'Vertical position of the image when cropped',
+    fieldset: 'hero',
+    options: {
+      list: [
+        { title: 'Top', value: 'top' },
+        { title: 'Center', value: 'center' },
+        { title: 'Bottom', value: 'bottom' },
+      ],
+      layout: 'radio',
+    },
+    initialValue: 'center',
+    hidden: ({ document }) => !document?.heroImage,
+  }),
+  defineField({
     name: 'heroTitle_en',
     title: 'Hero Title (English)',
     type: 'string',

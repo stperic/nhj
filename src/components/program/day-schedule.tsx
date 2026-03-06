@@ -2,19 +2,12 @@
 
 import { useLocale, useTranslations } from 'next-intl'
 import { ExternalLinkIcon } from '@/components/icons'
-import { formatDayLabel } from '@/lib/format-date'
+import { formatDayLabel, formatTime } from '@/lib/format-date'
+import { localizedField } from '@/lib/localize'
 import type { ProgramDay } from '@/types/sanity'
 
 interface DayScheduleProps {
   days: ProgramDay[]
-}
-
-function extractTime(isoDatetime: string): { hour: string; minute: string } {
-  const date = new Date(isoDatetime)
-  return {
-    hour: String(date.getHours()).padStart(2, '0'),
-    minute: String(date.getMinutes()).padStart(2, '0'),
-  }
 }
 
 export function DaySchedule({ days }: DayScheduleProps) {
@@ -38,14 +31,14 @@ export function DaySchedule({ days }: DayScheduleProps) {
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {day.events.map((event) => {
-                const { hour, minute } = extractTime(event.startTime)
-                const title = locale === 'fr' ? event.title_fr : event.title_en
+                const time = formatTime(event.startTime, locale)
+                const title = localizedField(event, 'title', locale)
                 const venueName = event.venue
-                  ? (locale === 'fr' ? event.venue.name_fr : event.venue.name_en)
+                  ? localizedField(event.venue, 'name', locale)
                   : undefined
                 const artistName = event.artists?.[0]?.name
-                const ticketUrl = locale === 'fr' ? event.ticketUrl_fr : event.ticketUrl_en
-                const ticketLabel = (locale === 'fr' ? event.ticketLabel_fr : event.ticketLabel_en) || t('buyTickets')
+                const ticketUrl = localizedField(event, 'ticketUrl', locale)
+                const ticketLabel = localizedField(event, 'ticketLabel', locale) || t('buyTickets')
                 const isSoldOut = event.ticketStatus === 'soldOut'
 
                 return (
@@ -53,12 +46,9 @@ export function DaySchedule({ days }: DayScheduleProps) {
                     key={event._id}
                     className="flex gap-4 rounded-xl bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
                   >
-                    <div className="flex w-16 shrink-0 flex-col items-center justify-center rounded-lg bg-primary-800 py-2 text-white">
+                    <div className="flex w-16 shrink-0 items-center justify-center rounded-lg bg-primary-800 py-2 text-white">
                       <span className="text-lg font-bold leading-none">
-                        {hour}
-                      </span>
-                      <span className="text-xs text-white/70">
-                        {minute}
+                        {time}
                       </span>
                     </div>
 

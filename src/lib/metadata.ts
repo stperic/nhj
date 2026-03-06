@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 export const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://northhatleyjazz.ca'
 
-const OG_IMAGE_PATH = '/images/logos/main-logo-colored/jazz-main-color-logo.jpg'
+const OG_IMAGE_PATH = '/images/socialmedia_2026.png'
 
 export function createMetadata({
   title,

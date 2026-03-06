@@ -1,6 +1,7 @@
 'use client'
 
 import { useLocale, useTranslations } from 'next-intl'
+import { localizedField } from '@/lib/localize'
 import type { ArchiveDay } from '@/types/edition-archive'
 
 interface ArchiveDayScheduleProps {
@@ -16,7 +17,7 @@ export function ArchiveDaySchedule({ days }: ArchiveDayScheduleProps) {
       {days.map((day) => (
         <div key={day.date}>
           <h3 className="mb-6 border-l-4 border-accent-400 pl-4 font-heading text-xl font-semibold text-primary-800 md:text-2xl">
-            {locale === 'fr' ? day.label_fr : day.label_en}
+            {localizedField(day, 'label', locale)}
           </h3>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -34,7 +35,7 @@ export function ArchiveDaySchedule({ days }: ArchiveDayScheduleProps) {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-2">
                     <h4 className="font-semibold text-primary-800">
-                      {locale === 'fr' ? event.artist_fr : event.artist_en}
+                      {localizedField(event, 'artist', locale)}
                     </h4>
                     {event.isFree && (
                       <span className="shrink-0 rounded-full bg-accent-100 px-2.5 py-0.5 text-xs font-medium text-accent-800">
@@ -43,11 +44,11 @@ export function ArchiveDaySchedule({ days }: ArchiveDayScheduleProps) {
                     )}
                   </div>
                   <p className="mt-1 text-sm text-primary-600">
-                    {locale === 'fr' ? event.venue_fr : event.venue_en}
+                    {localizedField(event, 'venue', locale)}
                   </p>
-                  {(locale === 'fr' ? event.note_fr : event.note_en) && (
+                  {localizedField(event, 'note', locale) && (
                     <p className="mt-0.5 text-xs italic text-primary-400">
-                      {locale === 'fr' ? event.note_fr : event.note_en}
+                      {localizedField(event, 'note', locale)}
                     </p>
                   )}
                 </div>

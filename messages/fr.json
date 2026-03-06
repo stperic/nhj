@@ -7,7 +7,9 @@
     "visit": "Planifier votre visite",
     "mediaKit": "Kit média",
     "news": "Nouvelles",
-    "getInvolved": "Impliquez-vous"
+    "getInvolved": "Impliquez-vous",
+    "contact": "Nous joindre",
+    "gallery": "Galerie"
   },
   "footer": {
     "newsletter": "Infolettre",
@@ -16,7 +18,9 @@
     "quickLinks": "Liens rapides",
     "contactUs": "Nous joindre",
     "followUs": "Suivez-nous",
-    "copyright": "© {year} Festival de Jazz de North Hatley. Tous droits réservés."
+    "copyright": "© {year} Festival de Jazz de North Hatley. Tous droits réservés.",
+    "privacyPolicy": "Confidentialité",
+    "accessibilityStatement": "Accessibilité"
   },
   "buttons": {
     "seeProgram": "Voir la programmation",
@@ -32,6 +36,9 @@
     "minutes": "minutes",
     "seconds": "secondes",
     "happeningNow": "Le festival est en cours!",
+    "nextUp": "À venir",
+    "nowPlaying": "En cours",
+    "tomorrow": "Demain",
     "seeYouNextYear": "Merci! On se revoit l'an prochain."
   },
   "sections": {
@@ -59,7 +66,11 @@
     "muteVideo": "Couper le son",
     "unmuteVideo": "Activer le son",
     "free": "Gratuit",
-    "paid": "Payant"
+    "paid": "Payant",
+    "dismissAnnouncement": "Fermer l'annonce",
+    "darkMode": "Passer en mode sombre",
+    "lightMode": "Passer en mode clair",
+    "comingSoon": "Contenu à venir..."
   },
   "getInvolved": {
     "heroTitle": "Impliquez-vous",
@@ -73,7 +84,8 @@
     "auctionDesc": "Notre encan-bénéfice annuel propose des oeuvres d'art, des expériences et des objets uniques. Tous les profits soutiennent la programmation du festival.",
     "volunteerTitle": "Devenez bénévole",
     "volunteerDesc": "Joignez-vous à notre équipe de bénévoles passionnés et vivez le festival de l'intérieur. Une expérience enrichissante et conviviale vous attend.",
-    "learnMore": "En savoir plus"
+    "learnMore": "En savoir plus",
+    "comingSoon": "Contenu à venir..."
   },
   "festival": {
     "heroTitle": "Le Festival",
@@ -125,14 +137,59 @@
     "free": "Gratuit",
     "soldOutSoon": "Presque complet",
     "soldOut": "Complet",
-    "buyTickets": "Acheter des billets",
+    "buyTickets": "Billets",
     "previousEditions": "Éditions précédentes",
     "backToProgram": "Retour à la programmation",
     "aboutEvent": "À propos de cet événement",
     "artists": "Artistes",
     "venue": "Lieu",
     "eventNotFound": "Événement introuvable",
-    "eventNotFoundMessage": "Cet événement n'existe pas ou a été supprimé."
+    "eventNotFoundMessage": "Cet événement n'existe pas ou a été supprimé.",
+    "venuesTitle": "Lieux",
+    "faqTitle": "Foire aux questions",
+    "showPastEvents": "Afficher les événements passés",
+    "live": "En direct",
+    "cancelled": "Annulé",
+    "eventCancelled": "Cet événement a été annulé",
+    "allDays": "Tous les jours",
+    "upcomingEvents": "Spectacles",
+    "backToArtists": "Retour à la programmation"
+  },
+  "contact": {
+    "heroTitle": "Nous joindre",
+    "heroSubtitle": "N'hésitez pas à communiquer avec nous",
+    "formTitle": "Envoyez-nous un message",
+    "name": "Nom",
+    "email": "Courriel",
+    "subject": "Sujet",
+    "message": "Message",
+    "send": "Envoyer",
+    "sending": "Envoi en cours...",
+    "successTitle": "Message envoyé!",
+    "successMessage": "Merci de nous avoir écrit. Nous vous répondrons dans les meilleurs délais.",
+    "errorGeneric": "Une erreur est survenue. Veuillez réessayer.",
+    "phone": "Téléphone",
+    "address": "Adresse",
+    "followUs": "Suivez-nous"
+  },
+  "privacy": {
+    "heroTitle": "Politique de confidentialité",
+    "heroSubtitle": "Comment nous protégeons vos informations"
+  },
+  "accessibility": {
+    "heroTitle": "Déclaration d'accessibilité",
+    "heroSubtitle": "Notre engagement envers l'accessibilité"
+  },
+  "gallery": {
+    "heroTitle": "Galerie",
+    "heroSubtitle": "Moments captés du festival",
+    "allEditions": "Toutes les éditions",
+    "edition": "Édition {year}",
+    "noPhotos": "Aucune photo disponible pour le moment. Revenez bientôt!",
+    "close": "Fermer",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "photoOf": "Photo {current} sur {total}"
   },
   "archives": {
     "heroTitle": "Éditions précédentes",

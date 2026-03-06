@@ -13,7 +13,8 @@ html.dark {
 html.dark body { color: #aab7cd; }
 
 /* White cards → dark elevated surface */
-html.dark .bg-white { background-color: rgba(255, 255, 255, 0.05) !important; }
+html.dark .bg-white { background-color: #131b2b !important; }
+html.dark .bg-white\\/60 { background-color: rgba(19, 27, 43, 0.6) !important; }
 
 /* Text overrides */
 html.dark .text-primary-900 { color: #e69535 !important; }
