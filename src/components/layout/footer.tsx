@@ -117,7 +117,7 @@ export async function Footer() {
         </div>
 
         {/* ── Desktop layout (lg+) ── */}
-        <div className="hidden lg:grid lg:grid-cols-[220px_1fr_1fr_1fr] lg:divide-x lg:divide-primary-200 [&>div]:lg:px-8 [&>div:first-child]:lg:pl-0 [&>div:last-child]:lg:pr-0">
+        <div className="hidden lg:grid lg:grid-cols-[220px_1fr_1fr_1fr] [&>div]:lg:px-8 [&>div:first-child]:lg:pl-0 [&>div:last-child]:lg:pr-0 [&>div:not(:first-child)]:lg:border-l [&>div:not(:first-child)]:lg:border-primary-200">
 
           {/* Col 1: Logo */}
           <div className="flex items-center justify-center self-center">
