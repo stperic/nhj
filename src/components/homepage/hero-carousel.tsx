@@ -333,9 +333,9 @@ function FallbackHero({ locale }: { locale: 'en' | 'fr' }) {
   const isVideo = media.type === 'video'
 
   return (
-    <section className="relative flex h-[80vh] max-h-[750px] w-full items-center justify-center overflow-hidden">
+    <section className="relative flex h-[80vh] max-h-[750px] w-full items-center justify-center overflow-hidden bg-black">
       {/* Background media */}
-      <AnimatePresence mode="wait">
+      <AnimatePresence>
         <motion.div
           key={current}
           className="absolute inset-0"
