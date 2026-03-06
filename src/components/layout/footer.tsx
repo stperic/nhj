@@ -41,8 +41,8 @@ export async function Footer() {
           {/* Logo centered */}
           <div className="mb-8 flex justify-center">
             <Link href="/" aria-label="North Hatley Jazz Festival — Home">
-              <span className="nhj-logo-color inline-block scale-[1.2]"><Logo variant="color" /></span>
-              <span className="nhj-logo-white hidden inline-block scale-[1.2]"><Logo variant="white" /></span>
+              <span className="nhj-logo-color"><Logo variant="color" size="footer" /></span>
+              <span className="nhj-logo-white hidden"><Logo variant="white" size="footer" /></span>
             </Link>
           </div>
 
@@ -117,13 +117,13 @@ export async function Footer() {
         </div>
 
         {/* ── Desktop layout (lg+) ── */}
-        <div className="hidden lg:grid lg:grid-cols-[220px_1fr_1fr_1fr] lg:items-stretch lg:divide-x lg:divide-primary-200 [&>div]:lg:px-8 [&>div:first-child]:lg:pl-0 [&>div:last-child]:lg:pr-0">
+        <div className="hidden lg:grid lg:grid-cols-[220px_1fr_1fr_1fr] lg:divide-x lg:divide-primary-200 [&>div]:lg:px-8 [&>div:first-child]:lg:pl-0 [&>div:last-child]:lg:pr-0">
 
           {/* Col 1: Logo */}
-          <div className="flex items-center justify-center">
+          <div className="flex items-center justify-center self-center">
             <Link href="/" aria-label="North Hatley Jazz Festival — Home">
-              <span className="nhj-logo-color inline-block scale-[1.2]"><Logo variant="color" /></span>
-              <span className="nhj-logo-white hidden inline-block scale-[1.2]"><Logo variant="white" /></span>
+              <span className="nhj-logo-color"><Logo variant="color" size="footer" /></span>
+              <span className="nhj-logo-white hidden"><Logo variant="white" size="footer" /></span>
             </Link>
           </div>
 
