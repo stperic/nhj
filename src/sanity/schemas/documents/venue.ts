@@ -24,7 +24,7 @@ export default defineType({
       title: 'Slug',
       type: 'slug',
       options: {
-        source: 'name_en',
+        source: 'name_fr',
       },
     }),
     defineField({

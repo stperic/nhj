@@ -187,13 +187,13 @@ export function CountdownBar({ startDate, endDate, testDateTime, events }: Count
                 href={eventHref(currentSlot.event) as '/'}
                 className="group flex items-center gap-2 sm:gap-3 animate-fade-in"
               >
-                <span className="text-xs font-medium uppercase tracking-wider text-primary-200 sm:text-sm">
+                <span className="text-base font-medium uppercase tracking-wider text-primary-200 sm:text-lg">
                   {t(currentSlot.label)}
                 </span>
-                <span className="text-lg font-bold text-white sm:text-xl group-hover:text-accent-400 transition-colors">
+                <span className="text-2xl font-bold text-white sm:text-3xl group-hover:text-accent-400 transition-colors">
                   {eventTitle}
                 </span>
-                <span className="text-sm font-medium text-accent-400 sm:text-base">
+                <span className="text-lg font-medium text-accent-400 sm:text-xl">
                   {formatTime(currentSlot.event.startTime, locale)}
                 </span>
               </Link>
