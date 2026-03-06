@@ -5,38 +5,34 @@ const resend = new Resend(process.env.RESEND_API_KEY)
 const TO_EMAIL = 'info@northhatleyjazz.ca'
 
 // Simple in-memory rate limiter: max 3 submissions per IP per 15 minutes
+// For low-traffic sites - uses max size cap to prevent unbounded growth
 const submissions = new Map<string, number[]>()
 const RATE_LIMIT = 3
 const RATE_WINDOW_MS = 15 * 60 * 1000
-const CLEANUP_INTERVAL_MS = 5 * 60 * 1000 // Clean up every 5 minutes
-let lastCleanup = Date.now()
-
-function cleanupOldEntries(): void {
-  const now = Date.now()
-  // Only run cleanup periodically to avoid performance overhead
-  if (now - lastCleanup < CLEANUP_INTERVAL_MS) return
-  lastCleanup = now
-  
-  for (const [ip, timestamps] of submissions.entries()) {
-    const validTimestamps = timestamps.filter((t) => now - t < RATE_WINDOW_MS)
-    if (validTimestamps.length === 0) {
-      submissions.delete(ip)
-    } else {
-      submissions.set(ip, validTimestamps)
-    }
-  }
-}
+const MAX_ENTRIES = 100 // Hard cap on stored IPs
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now()
   
-  // Periodic cleanup to prevent memory leak
-  cleanupOldEntries()
-  
+  // Filter to only valid (non-expired) timestamps for this IP
   const timestamps = submissions.get(ip)?.filter((t) => now - t < RATE_WINDOW_MS) ?? []
-  submissions.set(ip, timestamps)
-  if (timestamps.length >= RATE_LIMIT) return true
+  
+  // If at rate limit, reject
+  if (timestamps.length >= RATE_LIMIT) {
+    submissions.set(ip, timestamps)
+    return true
+  }
+  
+  // Add new timestamp
   timestamps.push(now)
+  
+  // If Map is full, remove oldest entry before adding new one
+  if (!submissions.has(ip) && submissions.size >= MAX_ENTRIES) {
+    const oldestKey = submissions.keys().next().value
+    if (oldestKey) submissions.delete(oldestKey)
+  }
+  
+  submissions.set(ip, timestamps)
   return false
 }
 
