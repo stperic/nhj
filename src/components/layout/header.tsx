@@ -57,8 +57,15 @@ function HeaderWrapper() {
   const tA11y = useTranslations('a11y')
 
   useEffect(() => {
+    let ticking = false
     function handleScroll() {
-      setScrolled(window.scrollY > 20)
+      if (!ticking) {
+        ticking = true
+        requestAnimationFrame(() => {
+          setScrolled(window.scrollY > 20)
+          ticking = false
+        })
+      }
     }
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
