@@ -155,10 +155,10 @@ export function HeroCarousel({
       {/* Dark gradient overlay for bottom text */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-primary-900/70 pointer-events-none" />
 
-      {/* Slide text */}
+      {/* Slide text — only animates when text actually changes */}
       <AnimatePresence mode="wait">
         <motion.div
-          key={`text-${current}`}
+          key={`${heading}-${subheading}`}
           className="absolute inset-0 flex items-center justify-center"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
