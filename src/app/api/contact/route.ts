@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+let resend: Resend | null = null
+function getResend() {
+  if (!resend) resend = new Resend(process.env.RESEND_API_KEY)
+  return resend
+}
 const TO_EMAIL = 'info@northhatleyjazz.ca'
 
 // Simple in-memory rate limiter: max 3 submissions per IP per 15 minutes
@@ -64,7 +68,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: msg }, { status: 400 })
     }
 
-    await resend.emails.send({
+    await getResend().emails.send({
       from: 'North Hatley Jazz <noreply@northhatleyjazz.ca>',
       to: TO_EMAIL,
       replyTo: email,
