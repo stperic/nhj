@@ -108,15 +108,12 @@ function HeaderWrapper() {
     <>
       <header
         ref={headerRef}
-        style={{
-          top: bannerHeight,
-          backgroundColor: scrolled
-            ? isDark ? 'var(--color-primary-950)' : '#ffffff'
-            : 'transparent',
-        }}
+        style={{ top: bannerHeight }}
         className={cn(
-          'fixed z-30 w-full left-0 transition-[background-color,box-shadow] duration-500 ease-in-out',
-          scrolled && 'shadow-md'
+          'fixed z-30 w-full left-0 transition-all duration-300',
+          scrolled
+            ? isDark ? 'bg-primary-950 shadow-md' : 'bg-white shadow-md'
+            : 'bg-transparent'
         )}
       >
         {/* Scrim gradient for readability over hero images */}
