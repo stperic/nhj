@@ -135,18 +135,18 @@ export function HeroCarousel({
 
   return (
     <section
-      className="relative h-[80vh] max-h-[750px] w-full overflow-hidden"
+      className="relative h-[80vh] max-h-[750px] w-full overflow-hidden bg-black"
       aria-label="Hero carousel"
     >
-      {/* Slides */}
-      <AnimatePresence mode="wait">
+      {/* Slides — crossfade (no mode="wait" so both render simultaneously) */}
+      <AnimatePresence>
         <motion.div
           key={current}
           className="absolute inset-0"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: 'easeInOut' }}
+          transition={{ duration: 1, ease: 'easeInOut' }}
         >
           <SlideMedia slide={slide} priority={current === 0} muted={isMuted} onEnded={isFullVideo ? advanceSlide : undefined} />
         </motion.div>
@@ -333,16 +333,16 @@ function FallbackHero({ locale }: { locale: 'en' | 'fr' }) {
   const isVideo = media.type === 'video'
 
   return (
-    <section className="relative flex h-[80vh] max-h-[750px] w-full items-center justify-center overflow-hidden">
-      {/* Background media */}
-      <AnimatePresence mode="wait">
+    <section className="relative flex h-[80vh] max-h-[750px] w-full items-center justify-center overflow-hidden bg-black">
+      {/* Background media — crossfade */}
+      <AnimatePresence>
         <motion.div
           key={current}
           className="absolute inset-0"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: 'easeInOut' }}
+          transition={{ duration: 1, ease: 'easeInOut' }}
         >
           {media.type === 'video' ? (
             <video
