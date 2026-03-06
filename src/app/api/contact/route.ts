@@ -8,9 +8,31 @@ const TO_EMAIL = 'info@northhatleyjazz.ca'
 const submissions = new Map<string, number[]>()
 const RATE_LIMIT = 3
 const RATE_WINDOW_MS = 15 * 60 * 1000
+const CLEANUP_INTERVAL_MS = 5 * 60 * 1000 // Clean up every 5 minutes
+let lastCleanup = Date.now()
+
+function cleanupOldEntries(): void {
+  const now = Date.now()
+  // Only run cleanup periodically to avoid performance overhead
+  if (now - lastCleanup < CLEANUP_INTERVAL_MS) return
+  lastCleanup = now
+  
+  for (const [ip, timestamps] of submissions.entries()) {
+    const validTimestamps = timestamps.filter((t) => now - t < RATE_WINDOW_MS)
+    if (validTimestamps.length === 0) {
+      submissions.delete(ip)
+    } else {
+      submissions.set(ip, validTimestamps)
+    }
+  }
+}
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now()
+  
+  // Periodic cleanup to prevent memory leak
+  cleanupOldEntries()
+  
   const timestamps = submissions.get(ip)?.filter((t) => now - t < RATE_WINDOW_MS) ?? []
   submissions.set(ip, timestamps)
   if (timestamps.length >= RATE_LIMIT) return true
