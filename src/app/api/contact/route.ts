@@ -9,16 +9,34 @@ function getResend() {
 const TO_EMAIL = 'info@northhatleyjazz.ca'
 
 // Simple in-memory rate limiter: max 3 submissions per IP per 15 minutes
+// For low-traffic sites - uses max size cap to prevent unbounded growth
 const submissions = new Map<string, number[]>()
 const RATE_LIMIT = 3
 const RATE_WINDOW_MS = 15 * 60 * 1000
+const MAX_ENTRIES = 100 // Hard cap on stored IPs
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now()
+  
+  // Filter to only valid (non-expired) timestamps for this IP
   const timestamps = submissions.get(ip)?.filter((t) => now - t < RATE_WINDOW_MS) ?? []
-  submissions.set(ip, timestamps)
-  if (timestamps.length >= RATE_LIMIT) return true
+  
+  // If at rate limit, reject
+  if (timestamps.length >= RATE_LIMIT) {
+    submissions.set(ip, timestamps)
+    return true
+  }
+  
+  // Add new timestamp
   timestamps.push(now)
+  
+  // If Map is full, remove oldest entry before adding new one
+  if (!submissions.has(ip) && submissions.size >= MAX_ENTRIES) {
+    const oldestKey = submissions.keys().next().value
+    if (oldestKey) submissions.delete(oldestKey)
+  }
+  
+  submissions.set(ip, timestamps)
   return false
 }
 

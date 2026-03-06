@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
@@ -57,11 +57,25 @@ function HeaderWrapper() {
   const tA11y = useTranslations('a11y')
 
   useEffect(() => {
+    let ticking = false
     function handleScroll() {
-      setScrolled(window.scrollY > 20)
+      if (!ticking) {
+        ticking = true
+        requestAnimationFrame(() => {
+          setScrolled(window.scrollY > 20)
+          ticking = false
+        })
+      }
     }
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  // Clean up aboutTimeoutRef on unmount
+  useEffect(() => {
+    return () => {
+      if (aboutTimeoutRef.current) clearTimeout(aboutTimeoutRef.current)
+    }
   }, [])
 
   // Auto-detect when nav or right zone overlaps the centered logo
@@ -112,43 +126,53 @@ function HeaderWrapper() {
     aboutTimeoutRef.current = setTimeout(() => setAboutOpen(false), 150)
   }
 
-  const navItems = navKeys.map((item) => ({
+  const navItems = useMemo(() => navKeys.map((item) => ({
     key: item.key,
     href: item.href as '/',
     label: tNav(item.key),
     hasDropdown: 'hasDropdown' in item && item.hasDropdown,
-  }))
+  })), [tNav])
 
-  const aboutItems = aboutSubItems.map((item) => ({
+  const aboutItems = useMemo(() => aboutSubItems.map((item) => ({
     key: item.key,
     href: item.href as '/',
     label: tNav(item.key),
-  }))
+  })), [tNav])
 
-  const mobileNavItems = navKeys.flatMap((item) => {
-    if ('hasDropdown' in item && item.hasDropdown) {
-      return [{
-        label: tNav(item.key),
-        href: item.href,
-        children: aboutSubItems.map((sub) => ({
-          label: tNav(sub.key),
-          href: sub.href,
-        })),
-      }]
-    }
-    return [{ label: tNav(item.key), href: item.href }]
-  })
-  mobileNavItems.push({ label: tNav('contact'), href: '/contact' as typeof mobileNavItems[0]['href'] })
+  const mobileNavItems = useMemo(() => {
+    const items = navKeys.flatMap((item) => {
+      if ('hasDropdown' in item && item.hasDropdown) {
+        return [{
+          label: tNav(item.key),
+          href: item.href,
+          children: aboutSubItems.map((sub) => ({
+            label: tNav(sub.key),
+            href: sub.href,
+          })),
+        }]
+      }
+      return [{ label: tNav(item.key), href: item.href }]
+    })
+    items.push({ label: tNav('contact'), href: '/contact' as typeof items[0]['href'] })
+    return items
+  }, [tNav])
 
   // Style helpers based on scroll state
-  const linkClass = cn(
+  const linkClass = useMemo(() => cn(
     'font-body text-[15px] font-bold transition-colors',
     scrolled
       ? isDark
         ? 'text-primary-500 hover:text-accent-300'
         : 'text-primary-800 hover:text-accent-600'
       : 'text-white drop-shadow-md hover:text-accent-300'
-  )
+  ), [scrolled, isDark])
+
+  // Memoize icon classes to avoid recalculation
+  const iconClass = useMemo(() => cn(
+    scrolled
+      ? 'text-primary-600 hover:text-accent-600'
+      : 'text-white drop-shadow-md hover:text-accent-300'
+  ), [scrolled])
 
   return (
     <>
@@ -186,13 +210,7 @@ function HeaderWrapper() {
               </Link>
             </div>
             <div className="flex items-center gap-1">
-              <DarkModeToggle
-                iconClassName={cn(
-                  scrolled
-                    ? 'text-primary-600 hover:text-accent-600'
-                    : 'text-white drop-shadow-md hover:text-accent-300'
-                )}
-              />
+              <DarkModeToggle iconClassName={iconClass} />
               <LanguageSwitcher scrolled={scrolled} />
               <button
                 onClick={() => setMenuOpen(true)}
@@ -224,7 +242,7 @@ function HeaderWrapper() {
             {/* Center: Logo (absolute for true centering) */}
             <div
               ref={logoRef}
-              className="absolute left-1/2 z-10 transition-[top] duration-300"
+              className="absolute left-1/2 z-10 transition-[top] duration-300 will-change-[top]"
               style={{ top: scrolled ? '50%' : '3.5rem', translate: '-50% -50%' }}
             >
               <Link href="/" aria-label="North Hatley Jazz Festival — Home">
@@ -304,20 +322,8 @@ function HeaderWrapper() {
 
             {/* Right zone: Social icons + dark mode + language */}
             <div ref={rightRef} className="flex items-center gap-4">
-              <SocialIcons
-                iconClassName={cn(
-                  scrolled
-                    ? 'text-primary-600 hover:text-accent-600'
-                    : 'text-white drop-shadow-md hover:text-accent-300'
-                )}
-              />
-              <DarkModeToggle
-                iconClassName={cn(
-                  scrolled
-                    ? 'text-primary-600 hover:text-accent-600'
-                    : 'text-white drop-shadow-md hover:text-accent-300'
-                )}
-              />
+              <SocialIcons iconClassName={iconClass} />
+              <DarkModeToggle iconClassName={iconClass} />
               <div className="ml-2">
                 <LanguageSwitcher scrolled={scrolled} />
               </div>
