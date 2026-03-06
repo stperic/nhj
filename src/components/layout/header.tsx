@@ -64,6 +64,13 @@ function HeaderWrapper() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  // Clean up aboutTimeoutRef on unmount
+  useEffect(() => {
+    return () => {
+      if (aboutTimeoutRef.current) clearTimeout(aboutTimeoutRef.current)
+    }
+  }, [])
+
   // Auto-detect when nav or right zone overlaps the centered logo
   // Auto-detect when nav overlaps the centered logo.
   // Desktop row is always in flow (visibility:hidden when compact) so measurements stay stable.
