@@ -176,9 +176,9 @@ export function CountdownBar({ startDate, endDate, testDateTime, events }: Count
         )}
 
         {mounted && state === 'during' && (
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <span
-              className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-green-500 animate-pulse"
+              className="inline-block h-2 w-2 sm:h-2.5 sm:w-2.5 shrink-0 rounded-full bg-green-500 animate-pulse"
               aria-hidden="true"
             />
             {currentSlot && eventTitle ? (
@@ -187,13 +187,13 @@ export function CountdownBar({ startDate, endDate, testDateTime, events }: Count
                 href={eventHref(currentSlot.event) as '/'}
                 className="group flex items-center gap-2 sm:gap-3 animate-fade-in"
               >
-                <span className="text-base font-medium uppercase tracking-wider text-primary-200 sm:text-lg">
+                <span className="text-xs font-medium uppercase tracking-wider text-primary-200 sm:text-base lg:text-lg">
                   {t(currentSlot.label)}
                 </span>
-                <span className="text-2xl font-bold text-white sm:text-3xl group-hover:text-accent-400 transition-colors">
+                <span className="text-base font-bold text-white sm:text-2xl lg:text-3xl group-hover:text-accent-400 transition-colors">
                   {eventTitle}
                 </span>
-                <span className="text-lg font-medium text-accent-400 sm:text-xl">
+                <span className="text-sm font-medium text-accent-400 sm:text-lg lg:text-xl">
                   {formatTime(currentSlot.event.startTime, locale)}
                 </span>
               </Link>
@@ -203,7 +203,7 @@ export function CountdownBar({ startDate, endDate, testDateTime, events }: Count
               </p>
             )}
             <span
-              className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-green-500 animate-pulse"
+              className="inline-block h-2 w-2 sm:h-2.5 sm:w-2.5 shrink-0 rounded-full bg-green-500 animate-pulse"
               aria-hidden="true"
             />
           </div>

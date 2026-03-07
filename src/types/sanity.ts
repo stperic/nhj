@@ -70,6 +70,7 @@ export interface SiteSettings {
   announcementColor?: string
   announcementTextColor?: string
   navbarItems?: { _key: string; key: string }[]
+  mobileMenuBg?: SanityImage
   homepageSections?: { _key: string; key: string }[]
   socialLinks?: {
     facebook?: string

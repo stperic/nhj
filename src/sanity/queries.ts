@@ -48,6 +48,7 @@ const SITE_SETTINGS_PROJECTION = `{
   announcementColor,
   announcementTextColor,
   navbarItems,
+  mobileMenuBg,
   homepageSections,
   subscribeUrl_en,
   subscribeUrl_fr,

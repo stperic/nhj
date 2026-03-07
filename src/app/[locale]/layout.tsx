@@ -131,6 +131,7 @@ export default async function LocaleLayout({
             <div className="bg-surface">
               <Header
                 navbarItems={siteSettings?.navbarItems?.map((item) => item.key) ?? []}
+                mobileMenuBgUrl={siteSettings?.mobileMenuBg?.asset ? urlFor(siteSettings.mobileMenuBg).url() : undefined}
                 presentedBy={
                   siteSettings?.presentedByVisible && (siteSettings.presentedByLogoLight || siteSettings.presentedByLogoDark)
                     ? {

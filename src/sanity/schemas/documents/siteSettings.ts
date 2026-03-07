@@ -95,6 +95,15 @@ export default defineType({
       ],
     }),
 
+    defineField({
+      name: 'mobileMenuBg',
+      title: 'Mobile Menu Background',
+      description: 'Optional SVG or image pattern for the slide-out menu background. Use a subtle, monochrome pattern for best results.',
+      type: 'image',
+      group: 'navbar',
+      options: { accept: 'image/svg+xml,image/png,image/jpeg,image/webp' },
+    }),
+
     // ── Hero group ──────────────────────────────────────
     defineField({
       name: 'heroDefaultHeading_en',

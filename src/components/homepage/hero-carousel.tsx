@@ -290,7 +290,7 @@ function HeroButtons({ buttons, locale }: { buttons?: HeroButton[]; locale: 'en'
   if (!visibleButtons || visibleButtons.length === 0) return null
 
   return (
-    <div className="absolute bottom-24 left-4 z-10 flex flex-col gap-3 sm:left-8 md:bottom-28 md:left-12">
+    <div className="absolute bottom-24 z-10 flex flex-col gap-3 md:bottom-28 left-4 sm:left-6 lg:left-[max(2rem,calc((100%-80rem)/2+2rem))]">
       {visibleButtons.map((btn) => {
         const label = localizedField(btn, 'label', locale)
         const url = localizedField(btn, 'url', locale)

@@ -23,17 +23,18 @@ interface PresentedBy {
 interface HeaderProps {
   navbarItems?: string[]
   presentedBy?: PresentedBy
+  mobileMenuBgUrl?: string
 }
 
 // ── Layout constants ──────────────────────────────────
 
 const HEADER_HEIGHT = 'h-20'                               // 80px — bar height in both states
-const LOGO_HERO_OFFSET = 'mt-6'                            // push logo below bar center in hero mode
+const LOGO_HERO_OFFSET = 'mt-1 sm:mt-6'                     // push logo below bar center in hero mode
 const SCROLL_THRESHOLD = 20                                 // px scrolled before switching to compact mode
 const PILL_LOGO_GAP = 24                                    // min px gap between pill links and center logo
 
 const LOGO_SIZE = {
-  hero: 'w-[100px] sm:w-[120px] lg:w-[160px]',
+  hero: 'w-[90px] sm:w-[120px] lg:w-[160px]',
   scrolled: 'w-[80px]',
 } as const
 
@@ -55,6 +56,7 @@ const slideOutNavItems = [
   { key: 'news', href: '/news' },
   { key: 'program', href: '/program' },
   { key: 'getInvolved', href: '/get-involved' },
+  { key: 'gallery', href: '/gallery' },
   {
     key: 'about',
     href: '/about/festival',
@@ -65,7 +67,6 @@ const slideOutNavItems = [
       { key: 'mediaKit', href: '/about/media-kit' },
     ],
   },
-  { key: 'gallery', href: '/gallery' },
   { key: 'contact', href: '/contact' },
 ] as const
 
@@ -195,7 +196,7 @@ function usePillOverflow(
 
 // ── Header ─────────────────────────────────────────────
 
-function HeaderInner({ navbarItems = [], presentedBy }: HeaderProps) {
+function HeaderInner({ navbarItems = [], presentedBy, mobileMenuBgUrl }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
   const pillRef = useRef<HTMLDivElement>(null)
@@ -325,25 +326,25 @@ function HeaderInner({ navbarItems = [], presentedBy }: HeaderProps) {
               ))}
             </div>
 
-            {/* ── RIGHT: dark mode, social, language ── */}
+            {/* ── RIGHT: dark mode, social (sm+), language ── */}
             <div className="flex items-center gap-3 relative">
-              <DarkModeToggle iconClassName={styles.icon} />
-              <div className={cn('w-px h-5 transition-colors', styles.divider)} />
-              <SocialIcons iconClassName={styles.icon} />
-              <div className={cn('w-px h-5 transition-colors', styles.divider)} />
+              <DarkModeToggle iconClassName={cn('hidden md:block', styles.icon)} className="hidden md:block" />
+              <div className={cn('hidden md:block w-px h-5 transition-colors', styles.divider)} />
+              <SocialIcons className="hidden md:flex" iconClassName={styles.icon} />
+              <div className={cn('hidden md:block w-px h-5 transition-colors', styles.divider)} />
               <LanguageSwitcher className={styles.hamburger} />
 
               {/* Hero presented-by — below right zone, fades out when scrolled */}
               {presentedBy && (
                 <div className={cn(
-                  'absolute top-full right-0 flex items-center justify-end gap-2 mt-3 transition-opacity duration-300 flex-wrap',
+                  'absolute top-full right-0 flex items-center justify-end gap-2 mt-3 transition-opacity duration-300 flex-wrap whitespace-nowrap',
                   heroOnly(scrolled)
                 )}>
-                  <span className="text-sm font-bold text-white/70 drop-shadow-sm text-right">
+                  <span className="text-xs sm:text-sm font-bold text-white/70 drop-shadow-sm">
                     {presentedBy.caption}
                   </span>
                   {presentedBy.logoLightUrl && (
-                    <img src={presentedBy.logoLightUrl} alt="" className="h-7 drop-shadow-sm" />
+                    <img src={presentedBy.logoLightUrl} alt="" className="h-5 sm:h-7 drop-shadow-sm" />
                   )}
                 </div>
               )}
@@ -358,6 +359,7 @@ function HeaderInner({ navbarItems = [], presentedBy }: HeaderProps) {
         onClose={() => setMenuOpen(false)}
         navItems={menuNavItems}
         closeLabel={tA11y('closeMenu')}
+        backgroundUrl={mobileMenuBgUrl}
       />
     </>
   )
