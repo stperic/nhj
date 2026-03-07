@@ -1,7 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { BASE_URL } from '@/lib/metadata'
-import { getAllEditionYears } from '@/data/editions'
-import { getAllNewsArticles, getProgramPageData } from '@/sanity/fetchers'
+import { getAllNewsArticles, getProgramPageData, getArchivedEditions } from '@/sanity/fetchers'
 
 const staticRoutes = [
   '',
@@ -35,15 +34,10 @@ function makeEntry(path: string, lastModified: Date): MetadataRoute.Sitemap[numb
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
 
-  const archiveYearRoutes = getAllEditionYears().map(
-    (year) => `/program/archives/${year}`
-  )
-
-  const allStaticRoutes = [...staticRoutes, ...archiveYearRoutes]
-
-  const [newsArticles, programData] = await Promise.all([
+  const [newsArticles, programData, archivedEditions] = await Promise.all([
     getAllNewsArticles(),
     getProgramPageData(),
+    getArchivedEditions(),
   ])
 
   const newsRoutes = newsArticles
@@ -54,9 +48,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((e) => e.slug?.current)
     .map((e) => `/program/${e.slug.current}`)
 
+  const archiveRoutes = archivedEditions.map(
+    (e) => `/program/archives/${e.year}`
+  )
+
   return [
-    ...allStaticRoutes.map((path) => makeEntry(path, now)),
+    ...staticRoutes.map((path) => makeEntry(path, now)),
     ...newsRoutes.map((path) => makeEntry(path, now)),
     ...eventRoutes.map((path) => makeEntry(path, now)),
+    ...archiveRoutes.map((path) => makeEntry(path, now)),
   ]
 }

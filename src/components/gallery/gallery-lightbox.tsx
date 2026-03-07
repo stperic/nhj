@@ -4,15 +4,17 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { urlFor } from '@/sanity/image'
-import type { SanityImage } from '@/types/sanity'
+import { resolvePhotoMeta } from './photo-meta'
+import type { GalleryPhoto } from '@/types/sanity'
 
 interface GalleryLightboxProps {
-  photos: SanityImage[]
+  photos: GalleryPhoto[]
   initialIndex: number
+  locale: 'en' | 'fr'
   onClose: () => void
 }
 
-export function GalleryLightbox({ photos, initialIndex, onClose }: GalleryLightboxProps) {
+export function GalleryLightbox({ photos, initialIndex, locale, onClose }: GalleryLightboxProps) {
   const t = useTranslations('gallery')
   const [currentIndex, setCurrentIndex] = useState(initialIndex)
   const overlayRef = useRef<HTMLDivElement>(null)
@@ -25,7 +27,6 @@ export function GalleryLightbox({ photos, initialIndex, onClose }: GalleryLightb
     setCurrentIndex((prev) => (prev < photos.length - 1 ? prev + 1 : 0))
   }, [photos.length])
 
-  // Keyboard navigation
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       switch (e.key) {
@@ -44,12 +45,10 @@ export function GalleryLightbox({ photos, initialIndex, onClose }: GalleryLightb
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [onClose, goToPrevious, goToNext])
 
-  // Focus trap: focus the overlay on mount
   useEffect(() => {
     overlayRef.current?.focus()
   }, [])
 
-  // Prevent body scroll while lightbox is open
   useEffect(() => {
     const original = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -58,19 +57,22 @@ export function GalleryLightbox({ photos, initialIndex, onClose }: GalleryLightb
     }
   }, [])
 
-  const currentPhoto = photos[currentIndex]
-  const src = urlFor(currentPhoto)
+  const photo = photos[currentIndex]
+  const src = urlFor(photo.image)
     .width(1920)
     .quality(85)
     .auto('format')
     .url()
+
+  const { credit, context } = resolvePhotoMeta(photo, locale)
+  const counter = t('photoOf', { current: currentIndex + 1, total: photos.length })
 
   return (
     <div
       ref={overlayRef}
       role="dialog"
       aria-modal="true"
-      aria-label={t('photoOf', { current: currentIndex + 1, total: photos.length })}
+      aria-label={counter}
       tabIndex={-1}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 outline-none"
       onClick={(e) => {
@@ -88,37 +90,35 @@ export function GalleryLightbox({ photos, initialIndex, onClose }: GalleryLightb
         </svg>
       </button>
 
-      {/* Previous button */}
+      {/* Previous / Next */}
       {photos.length > 1 && (
-        <button
-          onClick={goToPrevious}
-          aria-label={t('previous')}
-          className="absolute left-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-6 w-6">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-          </svg>
-        </button>
-      )}
-
-      {/* Next button */}
-      {photos.length > 1 && (
-        <button
-          onClick={goToNext}
-          aria-label={t('next')}
-          className="absolute right-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-6 w-6">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-          </svg>
-        </button>
+        <>
+          <button
+            onClick={goToPrevious}
+            aria-label={t('previous')}
+            className="absolute left-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-6 w-6">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+          </button>
+          <button
+            onClick={goToNext}
+            aria-label={t('next')}
+            className="absolute right-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-6 w-6">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+          </button>
+        </>
       )}
 
       {/* Image */}
       <div className="relative h-[80vh] w-[90vw] max-w-5xl">
         <Image
           src={src}
-          alt={t('photoOf', { current: currentIndex + 1, total: photos.length })}
+          alt={credit || counter}
           fill
           className="object-contain"
           sizes="90vw"
@@ -126,9 +126,11 @@ export function GalleryLightbox({ photos, initialIndex, onClose }: GalleryLightb
         />
       </div>
 
-      {/* Counter */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-black/60 px-4 py-2 text-sm text-white">
-        {t('photoOf', { current: currentIndex + 1, total: photos.length })}
+      {/* Bottom bar: credit left, counter center, context right */}
+      <div className="absolute bottom-6 left-4 right-4 flex items-center justify-between text-sm text-white">
+        <span className="text-white/70">{credit || ''}</span>
+        <span className="rounded-full bg-black/60 px-4 py-2 text-xs">{counter}</span>
+        <span className="text-white/70 text-right">{context || ''}</span>
       </div>
     </div>
   )

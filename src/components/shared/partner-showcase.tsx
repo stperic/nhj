@@ -10,9 +10,9 @@ import type { Partner } from '@/types/sanity'
 
 type PartnerTier = Partner['tier']
 
-const TIER_ORDER: PartnerTier[] = ['principal', 'public', 'business', 'community']
+const TIER_ORDER: PartnerTier[] = ['principal', 'public', 'business', 'community', 'individual']
 
-const TIER_LOGO_STYLES: Record<PartnerTier, { height: string; wrapper: string; card: string }> = {
+const TIER_LOGO_STYLES: Record<Exclude<PartnerTier, 'individual'>, { height: string; wrapper: string; card: string }> = {
   principal: {
     height: 'h-20 sm:h-28',
     wrapper: 'min-w-[10rem]',
@@ -33,23 +33,6 @@ const TIER_LOGO_STYLES: Record<PartnerTier, { height: string; wrapper: string; c
     wrapper: 'min-w-[5rem]',
     card: 'px-5 py-3',
   },
-}
-
-const PLACEHOLDER_NAMES: Record<PartnerTier, { fr: string; en: string }> = {
-  principal: { fr: 'Partenaire principal', en: 'Principal Partner' },
-  public: { fr: 'Partenaire public', en: 'Public Partner' },
-  business: { fr: "Partenaire d'affaires", en: 'Business Partner' },
-  community: { fr: 'Partenaire communautaire', en: 'Community Partner' },
-}
-
-function makePlaceholder(tier: PartnerTier): Partner {
-  return {
-    _id: `placeholder-${tier}`,
-    name_fr: PLACEHOLDER_NAMES[tier].fr,
-    name_en: PLACEHOLDER_NAMES[tier].en,
-    tier,
-    logo: undefined as unknown as Partner['logo'],
-  }
 }
 
 function getPartnerName(partner: Partner, locale: 'en' | 'fr'): string {
@@ -78,7 +61,7 @@ function TierDivider({ label, id, isFirst, isPrincipal }: { label: string; id: s
   )
 }
 
-function PartnerCard({ partner, tier, locale }: { partner: Partner; tier: PartnerTier; locale: 'en' | 'fr' }) {
+function PartnerCard({ partner, tier, locale }: { partner: Partner; tier: Exclude<PartnerTier, 'individual'>; locale: 'en' | 'fr' }) {
   const styles = TIER_LOGO_STYLES[tier]
   const name = getPartnerName(partner, locale)
 
@@ -132,7 +115,7 @@ function PartnerCard({ partner, tier, locale }: { partner: Partner; tier: Partne
   return inner
 }
 
-function TierGrid({ partners, tier, locale }: { partners: Partner[]; tier: PartnerTier; locale: 'en' | 'fr' }) {
+function TierGrid({ partners, tier, locale }: { partners: Partner[]; tier: Exclude<PartnerTier, 'individual'>; locale: 'en' | 'fr' }) {
   return (
     <ul className={cn(
       'flex flex-wrap items-center justify-center',
@@ -147,6 +130,19 @@ function TierGrid({ partners, tier, locale }: { partners: Partner[]; tier: Partn
   )
 }
 
+function IndividualList({ partners, locale }: { partners: Partner[]; locale: 'en' | 'fr' }) {
+  return (
+    <p className="text-center text-base sm:text-lg text-primary-600 leading-relaxed">
+      {partners.map((partner, i) => (
+        <span key={partner._id}>
+          {getPartnerName(partner, locale)}
+          {i < partners.length - 1 && <span className="text-primary-300"> &middot; </span>}
+        </span>
+      ))}
+    </p>
+  )
+}
+
 interface PartnerShowcaseProps {
   partners: Partner[]
   tiers?: PartnerTier[]
@@ -158,21 +154,31 @@ export function PartnerShowcase({ partners, tiers }: PartnerShowcaseProps) {
 
   const displayTiers = tiers ?? TIER_ORDER
 
+  // Track which tier is rendered first (for styling)
+  let renderedCount = 0
+
   return (
     <section className="py-10 md:py-14" aria-labelledby="partners-heading">
       <Container>
         <SectionHeading title={t('sectionTitle')} className="mb-12" />
 
         <div className="space-y-10 md:space-y-14">
-          {displayTiers.map((tier, index) => {
+          {displayTiers.map((tier) => {
             const tierPartners = partners.filter((p) => p.tier === tier)
-            const display = tierPartners.length > 0 ? tierPartners : [makePlaceholder(tier)]
+            if (tierPartners.length === 0) return null
+
             const headingId = `partners-${tier}-heading`
+            const isFirst = renderedCount === 0
+            renderedCount++
 
             return (
               <div key={tier} aria-labelledby={headingId}>
-                <TierDivider label={t(tier)} id={headingId} isFirst={index === 0} isPrincipal={tier === 'principal'} />
-                <TierGrid partners={display} tier={tier} locale={locale} />
+                <TierDivider label={t(tier)} id={headingId} isFirst={isFirst} isPrincipal={tier === 'principal'} />
+                {tier === 'individual' ? (
+                  <IndividualList partners={tierPartners} locale={locale} />
+                ) : (
+                  <TierGrid partners={tierPartners} tier={tier} locale={locale} />
+                )}
               </div>
             )
           })}

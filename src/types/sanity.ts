@@ -213,9 +213,9 @@ export interface Partner {
   _id: string
   name_fr: string
   name_en: string
-  logo: SanityImage
+  logo?: SanityImage
   url?: string
-  tier: 'principal' | 'public' | 'business' | 'community'
+  tier: 'principal' | 'public' | 'business' | 'community' | 'individual'
 }
 
 export interface NewsArticle {
@@ -518,10 +518,53 @@ export interface NewsPageData {
   heroSubtitle_fr?: string
 }
 
-export interface GalleryEdition {
+export interface GalleryPhoto {
+  _key: string
+  image: SanityImage
+  credit_en?: string
+  credit_fr?: string
+  year: number
+  edition?: { _id: string; year: number }
+  event?: { _id: string; title_en?: string; title_fr?: string }
+}
+
+export interface GalleryPageData {
+  _id: string
+  heroImage?: SanityImage
+  heroImageAlign?: string
+  heroTitle_en?: string
+  heroTitle_fr?: string
+  heroSubtitle_en?: string
+  heroSubtitle_fr?: string
+  images?: GalleryPhoto[]
+}
+
+// ── Archives ─────────────────────────────────────────
+
+export interface ArchivedEdition {
   _id: string
   year: number
-  galleryImages: SanityImage[]
+  startDate: string
+  endDate: string
+  about_en?: PortableTextBlock[]
+  about_fr?: PortableTextBlock[]
+}
+
+export interface ArchiveEvent {
+  _id: string
+  title_en: string
+  title_fr: string
+  startTime: string
+  endTime?: string
+  isFree?: boolean
+  description_en?: PortableTextBlock[]
+  description_fr?: PortableTextBlock[]
+  ticketStatus?: string
+}
+
+export interface ArchiveEditionData {
+  edition: ArchivedEdition | null
+  events: ArchiveEvent[]
 }
 
 // Aggregated homepage data type

@@ -1,42 +1,36 @@
 import { notFound } from 'next/navigation'
-import { getLocale, getTranslations } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
 import { Container } from '@/components/ui/container'
 import { PageHero } from '@/components/shared/page-hero'
 import { ArchiveDaySchedule } from '@/components/archives/archive-day-schedule'
 import { ArchiveYearNav } from '@/components/archives/archive-year-nav'
-import { getEditionArchive, getAllEditionYears } from '@/data/editions'
+import { getArchiveEditionData } from '@/sanity/fetchers'
 import { createMetadata } from '@/lib/metadata'
 
 interface Props {
-  params: Promise<{ year: string }>
-}
-
-export async function generateStaticParams() {
-  return getAllEditionYears().map((year) => ({ year: String(year) }))
+  params: Promise<{ locale: string; year: string }>
 }
 
 export async function generateMetadata({ params }: Props) {
-  const { year } = await params
-  const locale = (await getLocale()) as 'en' | 'fr'
+  const { locale, year } = await params
+  const isFr = locale === 'fr'
 
   return createMetadata({
-    title:
-      locale === 'fr'
-        ? `Édition ${year} — Programmation`
-        : `${year} Edition — Program`,
-    description:
-      locale === 'fr'
-        ? `Programmation complète de l'édition ${year} du Festival de Jazz de North Hatley.`
-        : `Full program for the ${year} edition of the North Hatley Jazz Festival.`,
+    title: isFr
+      ? `\u00c9dition ${year} \u2014 Programmation`
+      : `${year} Edition \u2014 Program`,
+    description: isFr
+      ? `Programmation compl\u00e8te de l'\u00e9dition ${year} du Festival de Jazz de North Hatley.`
+      : `Full program for the ${year} edition of the North Hatley Jazz Festival.`,
     path: `/program/archives/${year}`,
     locale,
   })
 }
 
 export default async function ArchiveYearPage({ params }: Props) {
-  const { year: yearStr } = await params
+  const { locale, year: yearStr } = await params
   const year = parseInt(yearStr, 10)
-  const edition = await getEditionArchive(year)
+  const { edition, events } = await getArchiveEditionData(year)
 
   if (!edition) notFound()
 
@@ -44,12 +38,10 @@ export default async function ArchiveYearPage({ params }: Props) {
 
   return (
     <>
-      <PageHero
-        title={t('editionTitle', { year })}
-      />
+      <PageHero title={t('editionTitle', { year })} />
       <Container className="py-16">
         <ArchiveYearNav />
-        <ArchiveDaySchedule days={edition.days} />
+        <ArchiveDaySchedule events={events} locale={locale as 'en' | 'fr'} />
         <div className="mt-12">
           <ArchiveYearNav />
         </div>

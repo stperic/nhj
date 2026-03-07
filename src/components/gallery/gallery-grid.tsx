@@ -6,119 +6,155 @@ import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { urlFor } from '@/sanity/image'
 import { GalleryLightbox } from './gallery-lightbox'
-import type { GalleryEdition, SanityImage } from '@/types/sanity'
-
-interface FlatPhoto {
-  image: SanityImage
-  year: number
-  index: number
-}
+import { resolvePhotoMeta } from './photo-meta'
+import type { GalleryPhoto } from '@/types/sanity'
 
 interface GalleryGridProps {
-  editions: GalleryEdition[]
+  photos: GalleryPhoto[]
   locale: 'en' | 'fr'
 }
 
-export function GalleryGrid({ editions, locale }: GalleryGridProps) {
+const TAB_BASE = 'rounded-full px-5 py-2 text-sm font-semibold transition-colors'
+const TAB_ACTIVE = 'bg-accent-500 text-white'
+const TAB_INACTIVE = 'border border-primary-200 text-primary-600 hover:bg-primary-50'
+
+export function GalleryGrid({ photos, locale }: GalleryGridProps) {
   const t = useTranslations('gallery')
   const [selectedYear, setSelectedYear] = useState<number | null>(null)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
-  // Flatten all photos with year metadata
-  const allPhotos = useMemo<FlatPhoto[]>(() => {
-    return editions.flatMap((edition) =>
-      (edition.galleryImages ?? []).map((img, i) => ({
-        image: img,
-        year: edition.year,
-        index: i,
-      }))
-    )
-  }, [editions])
+  const years = useMemo(() => {
+    const set = new Set(photos.map((p) => p.year))
+    return Array.from(set).sort((a, b) => b - a)
+  }, [photos])
 
-  // Filtered photos based on selected year
   const filteredPhotos = useMemo(() => {
-    if (selectedYear === null) return allPhotos
-    return allPhotos.filter((p) => p.year === selectedYear)
-  }, [allPhotos, selectedYear])
+    if (selectedYear === null) return photos
+    return photos.filter((p) => p.year === selectedYear)
+  }, [photos, selectedYear])
 
-  const years = editions.map((e) => e.year)
+  // Group by year (descending) for sectioned display
+  const grouped = useMemo(() => {
+    const map = new Map<number, GalleryPhoto[]>()
+    for (const photo of filteredPhotos) {
+      const list = map.get(photo.year) ?? []
+      list.push(photo)
+      map.set(photo.year, list)
+    }
+    return Array.from(map.entries()).sort(([a], [b]) => b - a)
+  }, [filteredPhotos])
+
+  // Flat ordered list matching the rendered order (for lightbox navigation)
+  const flatPhotos = useMemo(() => grouped.flatMap(([, list]) => list), [grouped])
 
   return (
     <>
-      {/* Edition filter tabs */}
-      <div className="mb-10 flex flex-wrap justify-center gap-3">
-        <button
-          onClick={() => setSelectedYear(null)}
-          className={cn(
-            'rounded-full px-5 py-2 text-sm font-semibold transition-colors',
-            selectedYear === null
-              ? 'bg-accent-500 text-white'
-              : 'border border-primary-200 text-primary-600 hover:bg-primary-50'
-          )}
-        >
-          {t('allEditions')}
-        </button>
-        {years.map((year) => (
+      {years.length > 1 && (
+        <div className="mb-10 flex flex-wrap justify-center gap-3">
           <button
-            key={year}
-            onClick={() => setSelectedYear(year)}
-            className={cn(
-              'rounded-full px-5 py-2 text-sm font-semibold transition-colors',
-              selectedYear === year
-                ? 'bg-accent-500 text-white'
-                : 'border border-primary-200 text-primary-600 hover:bg-primary-50'
-            )}
+            onClick={() => setSelectedYear(null)}
+            className={cn(TAB_BASE, selectedYear === null ? TAB_ACTIVE : TAB_INACTIVE)}
           >
-            {t('edition', { year })}
+            {t('allEditions')}
           </button>
-        ))}
-      </div>
+          {years.map((year) => (
+            <button
+              key={year}
+              onClick={() => setSelectedYear(year)}
+              className={cn(TAB_BASE, selectedYear === year ? TAB_ACTIVE : TAB_INACTIVE)}
+            >
+              {year}
+            </button>
+          ))}
+        </div>
+      )}
 
-      {/* Photo grid */}
-      {filteredPhotos.length === 0 ? (
+      {flatPhotos.length === 0 ? (
         <p className="text-center text-primary-500">{t('noPhotos')}</p>
       ) : (
-        <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
-          {filteredPhotos.map((photo, idx) => {
-            const src = urlFor(photo.image)
-              .width(800)
-              .quality(75)
-              .auto('format')
-              .url()
+        <div className="space-y-16">
+          {grouped.map(([year, yearPhotos]) => {
+            // Calculate the starting flat index for this year group
+            let flatOffset = 0
+            for (const [y, list] of grouped) {
+              if (y === year) break
+              flatOffset += list.length
+            }
 
             return (
-              <button
-                key={`${photo.year}-${photo.index}`}
-                onClick={() => setLightboxIndex(idx)}
-                className="group relative mb-4 block w-full overflow-hidden rounded-lg break-inside-avoid focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2"
-              >
-                <Image
-                  src={src}
-                  alt={`${locale === 'fr' ? 'Festival de Jazz de North Hatley' : 'North Hatley Jazz Festival'} ${photo.year}`}
-                  width={800}
-                  height={600}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="w-full transition-transform duration-300 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/20" />
-                {/* Year badge */}
-                <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  {photo.year}
-                </span>
-              </button>
+              <section key={year}>
+                <h2 className="font-heading mb-6 text-2xl font-bold text-primary-800 md:text-3xl">
+                  {year}
+                </h2>
+                <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+                  {yearPhotos.map((photo, i) => (
+                    <PhotoCard
+                      key={photo._key}
+                      photo={photo}
+                      locale={locale}
+                      onClick={() => setLightboxIndex(flatOffset + i)}
+                    />
+                  ))}
+                </div>
+              </section>
             )
           })}
         </div>
       )}
 
-      {/* Lightbox */}
       {lightboxIndex !== null && (
         <GalleryLightbox
-          photos={filteredPhotos.map((p) => p.image)}
+          photos={flatPhotos}
           initialIndex={lightboxIndex}
+          locale={locale}
           onClose={() => setLightboxIndex(null)}
         />
       )}
     </>
+  )
+}
+
+function PhotoCard({
+  photo,
+  locale,
+  onClick,
+}: {
+  photo: GalleryPhoto
+  locale: 'en' | 'fr'
+  onClick: () => void
+}) {
+  const { credit, context } = resolvePhotoMeta(photo, locale)
+
+  const src = urlFor(photo.image)
+    .width(800)
+    .quality(75)
+    .auto('format')
+    .url()
+
+  return (
+    <div className="mb-4 break-inside-avoid">
+      <button
+        onClick={onClick}
+        className="group relative block w-full overflow-hidden rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2"
+      >
+        <Image
+          src={src}
+          alt={credit || ''}
+          width={800}
+          height={600}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="w-full transition-transform duration-300 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/20" />
+      </button>
+      {(credit || context) && (
+        <div className="mt-1.5 flex items-baseline justify-between gap-2 px-1 text-xs text-primary-500">
+          {credit && <span>{credit}</span>}
+          {context && (
+            <span className="ml-auto text-right text-primary-400">{context}</span>
+          )}
+        </div>
+      )}
+    </div>
   )
 }

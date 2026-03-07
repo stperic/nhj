@@ -62,10 +62,15 @@ export default defineType({
     select: {
       year: 'year',
       live: 'live',
+      archive: 'archive',
     },
-    prepare({ year, live }) {
+    prepare({ year, live, archive }) {
+      const tags: string[] = []
+      if (live) tags.push('Live')
+      if (archive) tags.push('Archive')
+      const suffix = tags.length > 0 ? ` (${tags.join(', ')})` : ''
       return {
-        title: `Edition ${year}${live ? ' (Live)' : ''}`,
+        title: `Edition ${year}${suffix}`,
       }
     },
   },

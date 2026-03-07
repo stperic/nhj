@@ -1,34 +1,36 @@
-import { getLocale, getTranslations } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
 import { Container } from '@/components/ui/container'
 import { PageHero } from '@/components/shared/page-hero'
 import { ArchivesIndex } from '@/components/archives/archives-index'
-import { getAllEditionYears, getEditionArchive } from '@/data/editions'
+import { getArchivedEditions } from '@/sanity/fetchers'
 import { createMetadata } from '@/lib/metadata'
-import type { EditionArchive } from '@/types/edition-archive'
 
-export async function generateMetadata() {
-  const locale = (await getLocale()) as 'en' | 'fr'
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale } = await params
+  const isFr = locale === 'fr'
 
   return createMetadata({
-    title: locale === 'fr' ? 'Éditions précédentes' : 'Previous Editions',
-    description:
-      locale === 'fr'
-        ? 'Revivez les moments forts des éditions précédentes du Festival de Jazz de North Hatley.'
-        : 'Relive the highlights of past editions of the North Hatley Jazz Festival.',
+    title: isFr ? '\u00c9ditions pr\u00e9c\u00e9dentes' : 'Previous Editions',
+    description: isFr
+      ? 'Revivez les moments forts des \u00e9ditions pr\u00e9c\u00e9dentes du Festival de Jazz de North Hatley.'
+      : 'Relive the highlights of past editions of the North Hatley Jazz Festival.',
     path: '/program/archives',
     locale,
   })
 }
 
-export default async function ArchivesPage() {
+export default async function ArchivesPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale } = await params
   const t = await getTranslations('archives')
-
-  const years = getAllEditionYears()
-  const editions: EditionArchive[] = []
-  for (const year of years) {
-    const edition = await getEditionArchive(year)
-    if (edition) editions.push(edition)
-  }
+  const editions = await getArchivedEditions()
 
   return (
     <>
@@ -37,7 +39,11 @@ export default async function ArchivesPage() {
         subtitle={t('heroSubtitle')}
       />
       <Container className="py-16">
-        <ArchivesIndex editions={editions} />
+        {editions.length > 0 ? (
+          <ArchivesIndex editions={editions} locale={locale as 'en' | 'fr'} />
+        ) : (
+          <p className="text-center text-primary-500">{t('noArchives')}</p>
+        )}
       </Container>
     </>
   )

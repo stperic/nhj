@@ -547,14 +547,55 @@ export const FAQS_BY_PAGE_QUERY = groq`*[_type == "faqItem" && $page in pages] |
   answer_fr
 }`
 
-export const GALLERY_QUERY = groq`*[_type == "edition" && archive == true && defined(galleryImages) && length(galleryImages) > 0] | order(year desc) {
+export const GALLERY_PAGE_QUERY = groq`*[_type == "galleryPage"][0] {
+  _id,
+  heroImage,
+  heroImageAlign,
+  heroTitle_en,
+  heroTitle_fr,
+  heroSubtitle_en,
+  heroSubtitle_fr,
+  images[] {
+    _key,
+    image,
+    credit_en,
+    credit_fr,
+    year,
+    edition->{_id, year},
+    event->{_id, title_en, title_fr}
+  }
+}`
+
+// ── Archives ─────────────────────────────────────────
+
+export const ARCHIVED_EDITIONS_QUERY = groq`*[_type == "edition" && archive == true] | order(year desc) {
   _id,
   year,
-  galleryImages[] {
-    _key,
-    asset,
-    hotspot,
-    crop
+  startDate,
+  endDate,
+  about_en,
+  about_fr
+}`
+
+export const ARCHIVE_EDITION_EVENTS_QUERY = groq`{
+  "edition": *[_type == "edition" && year == $year && archive == true][0] {
+    _id,
+    year,
+    startDate,
+    endDate,
+    about_en,
+    about_fr
+  },
+  "events": *[_type == "event" && edition->year == $year && edition->archive == true] | order(startTime asc) {
+    _id,
+    title_en,
+    title_fr,
+    startTime,
+    endTime,
+    isFree,
+    description_en,
+    description_fr,
+    ticketStatus
   }
 }`
 

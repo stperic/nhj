@@ -121,7 +121,8 @@
     "principal": "Principal Partner",
     "public": "Public Partners",
     "business": "Business Partners",
-    "community": "Community Partners"
+    "community": "Community Partners",
+    "individual": "Individual Partners"
   },
   "news": {
     "heroTitle": "News",
@@ -199,6 +200,9 @@
     "backToArchives": "Back to archives",
     "backToProgram": "Back to program",
     "free": "Free",
+    "soldOut": "Sold Out",
+    "noArchives": "No archived editions available yet.",
+    "noEvents": "No events for this edition.",
     "events": "{count} events",
     "days": "{count} days"
   }

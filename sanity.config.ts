@@ -21,6 +21,7 @@ const SINGLETON_TYPES = new Set([
   'contactPage',
   'privacyPage',
   'accessibilityPage',
+  'galleryPage',
 ])
 
 const resolveDocumentActions: DocumentActionsResolver = (prev, context) => {
@@ -47,8 +48,9 @@ export default defineConfig({
   basePath: '/studio',
   plugins: [
     structureTool({
-      structure: (S) =>
-        S.list()
+      structure: (S, { getClient }) => {
+        const client = getClient({ apiVersion: '2024-12-01' })
+        return S.list()
           .title('Content')
           .items([
             // ── Pages ──────────────────────────
@@ -134,6 +136,14 @@ export default defineConfig({
                   ])
               ),
             S.listItem()
+              .title('Gallery')
+              .child(
+                S.document()
+                  .schemaType('galleryPage')
+                  .documentId('galleryPage')
+                  .title('Gallery')
+              ),
+            S.listItem()
               .title('Contact')
               .child(
                 S.document()
@@ -171,10 +181,54 @@ export default defineConfig({
             S.listItem()
               .title('Events')
               .schemaType('event')
-              .child(
-                S.documentTypeList('event')
-                  .title('Events')
-                  .defaultOrdering([{ field: 'startTime', direction: 'asc' }])
+              .child(() =>
+                client.fetch<{ _id: string; year: number; archive: boolean }[]>(
+                  '*[_type == "edition"] | order(year desc) { _id, year, archive }'
+                ).then((editions) => {
+                  const active = editions.filter((e) => !e.archive)
+                  const archived = editions.filter((e) => e.archive)
+
+                  const editionItem = (edition: { _id: string; year: number; archive: boolean }) =>
+                    S.listItem()
+                      .title(`${edition.year} Edition${edition.archive ? ' (Archive)' : ''}`)
+                      .schemaType('event')
+                      .child(
+                        S.documentList()
+                          .title(`${edition.year} Events`)
+                          .schemaType('event')
+                          .filter('_type == "event" && edition._ref == $editionId')
+                          .params({ editionId: edition._id })
+                          .defaultOrdering([{ field: 'startTime', direction: 'asc' }])
+                      )
+
+                  return S.list()
+                    .title('Events')
+                    .items([
+                      ...active.map(editionItem),
+                      S.listItem()
+                        .title('Standalone Events')
+                        .schemaType('event')
+                        .child(
+                          S.documentList()
+                            .title('Standalone Events')
+                            .schemaType('event')
+                            .filter('_type == "event" && !defined(edition)')
+                            .defaultOrdering([{ field: 'startTime', direction: 'asc' }])
+                        ),
+                      S.divider(),
+                      ...archived.map(editionItem),
+                      S.divider(),
+                      S.listItem()
+                        .title('All Events')
+                        .schemaType('event')
+                        .child(
+                          S.documentTypeList('event')
+                            .title('All Events')
+                            .defaultOrdering([{ field: 'startTime', direction: 'asc' }])
+                        ),
+                    ])
+                }
+                )
               ),
             S.documentTypeListItem('artist').title('Artists'),
             S.documentTypeListItem('venue').title('Venues'),
@@ -186,7 +240,8 @@ export default defineConfig({
             S.documentTypeListItem('dining').title('Dining'),
             S.documentTypeListItem('shopping').title('Shopping'),
             S.documentTypeListItem('activity').title('Activities'),
-          ]),
+          ])
+      },
     }),
     presentationTool({
       previewUrl: {

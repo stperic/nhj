@@ -19,7 +19,9 @@ import {
   NEWS_ARTICLE_BY_SLUG_QUERY,
   EVENT_DETAIL_QUERY,
   ARTIST_DETAIL_QUERY,
-  GALLERY_QUERY,
+  GALLERY_PAGE_QUERY,
+  ARCHIVED_EDITIONS_QUERY,
+  ARCHIVE_EDITION_EVENTS_QUERY,
 } from './queries'
 import type {
   FestivalPageData,
@@ -39,7 +41,9 @@ import type {
   FaqItem,
   ContactPageData,
   LegalPageData,
-  GalleryEdition,
+  GalleryPageData,
+  ArchivedEdition,
+  ArchiveEditionData,
 } from '@/types/sanity'
 
 const EMPTY_HOMEPAGE: HomepageData = {
@@ -295,15 +299,41 @@ export async function getAccessibilityPageData(): Promise<LegalPageData | null> 
   }
 }
 
-export async function getGalleryData(): Promise<GalleryEdition[]> {
+export async function getGalleryPageData(): Promise<GalleryPageData | null> {
   try {
     const { data } = await sanityFetch({
-      query: GALLERY_QUERY,
+      query: GALLERY_PAGE_QUERY,
     })
-    return (data as GalleryEdition[]) ?? []
+    return (data as GalleryPageData) ?? null
   } catch (error) {
-    console.error('Failed to fetch gallery data:', error)
+    console.error('Failed to fetch gallery page data:', error)
+    return null
+  }
+}
+
+export async function getArchivedEditions(): Promise<ArchivedEdition[]> {
+  try {
+    const { data } = await sanityFetch({
+      query: ARCHIVED_EDITIONS_QUERY,
+    })
+    return (data as ArchivedEdition[]) ?? []
+  } catch (error) {
+    console.error('Failed to fetch archived editions:', error)
     return []
+  }
+}
+
+export async function getArchiveEditionData(year: number): Promise<ArchiveEditionData> {
+  try {
+    const { data } = await sanityFetch({
+      query: ARCHIVE_EDITION_EVENTS_QUERY,
+      params: { year },
+    })
+    const result = data as ArchiveEditionData
+    return { edition: result?.edition ?? null, events: result?.events ?? [] }
+  } catch (error) {
+    console.error('Failed to fetch archive edition data:', error)
+    return { edition: null, events: [] }
   }
 }
 
