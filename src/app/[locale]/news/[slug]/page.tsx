@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import { getLocale, getTranslations } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
 import { Container } from '@/components/ui/container'
 import { SanityImage } from '@/components/shared/sanity-image'
 import { PortableText } from '@/components/shared/portable-text'
@@ -12,7 +12,7 @@ import { createMetadata } from '@/lib/metadata'
 
 
 interface Props {
-  params: Promise<{ slug: string }>
+  params: Promise<{ locale: 'en' | 'fr'; slug: string }>
 }
 
 export async function generateStaticParams() {
@@ -23,8 +23,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props) {
-  const { slug } = await params
-  const locale = (await getLocale()) as 'en' | 'fr'
+  const { locale, slug } = await params
   const article = await getNewsArticleBySlug(slug)
 
   if (!article) return {}
@@ -41,8 +40,7 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function NewsArticlePage({ params }: Props) {
-  const { slug } = await params
-  const locale = (await getLocale()) as 'en' | 'fr'
+  const { locale, slug } = await params
   const t = await getTranslations('buttons')
   const article = await getNewsArticleBySlug(slug)
 

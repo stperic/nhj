@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
-import { getLocale, getTranslations } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
 import { Container } from '@/components/ui/container'
 import { RichText } from '@/components/shared/rich-text'
 import { BackLink } from '@/components/shared/back-link'
@@ -16,7 +16,7 @@ import type { PortableTextBlock } from '@portabletext/types'
 import type { Artist, Venue } from '@/types/sanity'
 
 interface PageProps {
-  params: Promise<{ slug: string }>
+  params: Promise<{ locale: 'en' | 'fr'; slug: string }>
 }
 
 export async function generateStaticParams() {
@@ -25,8 +25,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps) {
-  const { slug } = await params
-  const locale = (await getLocale()) as 'en' | 'fr'
+  const { locale, slug } = await params
   const event = await getEventDetail(slug)
 
   if (!event) return createMetadata({ title: 'Event', description: '', path: `/program/${slug}`, locale })
@@ -37,8 +36,7 @@ export async function generateMetadata({ params }: PageProps) {
 }
 
 export default async function EventDetailPage({ params }: PageProps) {
-  const { slug } = await params
-  const locale = (await getLocale()) as 'en' | 'fr'
+  const { locale, slug } = await params
   const t = await getTranslations('program')
   const event = await getEventDetail(slug)
 
