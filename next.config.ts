@@ -14,6 +14,10 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  env: {
+    NEXT_PUBLIC_BUILD_TIME: new Date().toISOString(),
+    NEXT_PUBLIC_BUILD_HASH: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) || '',
+  },
   poweredByHeader: false,
   images: {
     formats: ['image/avif', 'image/webp'],

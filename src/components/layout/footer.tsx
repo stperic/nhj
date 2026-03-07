@@ -193,6 +193,12 @@ export async function Footer() {
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-2 px-4 py-5 sm:flex-row sm:justify-between sm:px-6 lg:px-8">
           <p className="font-body text-xs text-primary-400">
             {tFooter('copyright', { year: new Date().getFullYear() })}
+            {process.env.NEXT_PUBLIC_BUILD_HASH && (
+              <span className="ml-2 text-primary-300">
+                {process.env.NEXT_PUBLIC_BUILD_HASH}
+                {process.env.NEXT_PUBLIC_BUILD_TIME && ` · ${new Date(process.env.NEXT_PUBLIC_BUILD_TIME).toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric' })}`}
+              </span>
+            )}
           </p>
           <div className="flex gap-4">
             <Link

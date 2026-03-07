@@ -97,7 +97,7 @@ function PartnerCard({ partner, tier, locale }: { partner: Partner; tier: Partne
             alt={name}
             fill
             sizes={tier === 'principal' ? '280px' : tier === 'public' ? '180px' : '140px'}
-            className="object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0"
+            className="object-contain transition-[filter] duration-300"
           />
         </div>
       ) : (
