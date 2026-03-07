@@ -9,6 +9,7 @@ export default defineType({
   icon: CogIcon,
   groups: [
     { name: 'theme', title: 'Theme' },
+    { name: 'navbar', title: 'Navbar' },
     { name: 'hero', title: 'Hero', default: true },
     { name: 'announcement', title: 'Announcement' },
     { name: 'homepage', title: 'Homepage' },
@@ -39,6 +40,59 @@ export default defineType({
         ],
         layout: 'dropdown',
       },
+    }),
+
+    // ── Navbar group ─────────────────────────────────────
+    defineField({
+      name: 'navbarItems',
+      title: 'Navbar Quick Links',
+      type: 'array',
+      description: 'Choose which links appear in the floating navbar pill. Drag to reorder. If empty, only the hamburger menu is shown.',
+      group: 'navbar',
+      of: [
+        {
+          type: 'object',
+          name: 'navbarItem',
+          fields: [
+            defineField({
+              name: 'key',
+              title: 'Page',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Program', value: 'program' },
+                  { title: 'News', value: 'news' },
+                  { title: 'Get Involved', value: 'getInvolved' },
+                  { title: 'The Festival', value: 'festival' },
+                  { title: 'Our Team', value: 'team' },
+                  { title: 'Plan Your Visit', value: 'visit' },
+                  { title: 'Media Kit', value: 'mediaKit' },
+                  { title: 'Gallery', value: 'gallery' },
+                  { title: 'Contact', value: 'contact' },
+                ],
+              },
+              validation: (Rule) => Rule.required(),
+            }),
+          ],
+          preview: {
+            select: { key: 'key' },
+            prepare(selection) {
+              const labels: Record<string, string> = {
+                program: 'Program',
+                news: 'News',
+                getInvolved: 'Get Involved',
+                festival: 'The Festival',
+                team: 'Our Team',
+                visit: 'Plan Your Visit',
+                mediaKit: 'Media Kit',
+                gallery: 'Gallery',
+                contact: 'Contact',
+              }
+              return { title: labels[selection.key as string] || (selection.key as string) }
+            },
+          },
+        },
+      ],
     }),
 
     // ── Hero group ──────────────────────────────────────
@@ -156,6 +210,48 @@ export default defineType({
       initialValue: 5,
       validation: (Rule) => Rule.min(2).max(30),
       group: 'hero',
+    }),
+
+    // ── Presented By group ─────────────────────────────
+    defineField({
+      name: 'presentedByVisible',
+      title: 'Presented By',
+      description: 'Show a "Presented by" sponsor caption and logo in the header',
+      type: 'boolean',
+      initialValue: false,
+      group: 'hero',
+    }),
+    defineField({
+      name: 'presentedByCaption_fr',
+      title: 'Presented By Caption (French)',
+      type: 'string',
+      description: 'e.g. "Site web présenté par"',
+      group: 'hero',
+      hidden: ({ document }) => !document?.presentedByVisible,
+    }),
+    defineField({
+      name: 'presentedByCaption_en',
+      title: 'Presented By Caption (English)',
+      type: 'string',
+      description: 'e.g. "Website presented by"',
+      group: 'hero',
+      hidden: ({ document }) => !document?.presentedByVisible,
+    }),
+    defineField({
+      name: 'presentedByLogoLight',
+      title: 'Presented By Logo (Light)',
+      description: 'White/light version for dark backgrounds (hero, dark mode)',
+      type: 'image',
+      group: 'hero',
+      hidden: ({ document }) => !document?.presentedByVisible,
+    }),
+    defineField({
+      name: 'presentedByLogoDark',
+      title: 'Presented By Logo (Dark)',
+      description: 'Dark version for light backgrounds (scrolled header)',
+      type: 'image',
+      group: 'hero',
+      hidden: ({ document }) => !document?.presentedByVisible,
     }),
 
     // ── Announcement group ──────────────────────────────

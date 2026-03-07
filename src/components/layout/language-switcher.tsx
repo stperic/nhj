@@ -5,10 +5,10 @@ import { useRouter, usePathname } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 
 interface LanguageSwitcherProps {
-  scrolled?: boolean
+  className?: string
 }
 
-export function LanguageSwitcher({ scrolled }: LanguageSwitcherProps) {
+export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
   const locale = useLocale()
   const router = useRouter()
   const pathname = usePathname()
@@ -19,10 +19,8 @@ export function LanguageSwitcher({ scrolled }: LanguageSwitcherProps) {
     <button
       onClick={() => router.replace(pathname, { locale: otherLocale })}
       className={cn(
-        'rounded-full border px-3 py-1.5 text-sm font-bold transition-colors',
-        scrolled
-          ? 'border-primary-300 text-primary-800 hover:bg-primary-50'
-          : 'border-white/40 text-white drop-shadow-md hover:bg-white/10'
+        'flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold transition-colors',
+        className
       )}
       aria-label={t('switchLanguage')}
     >

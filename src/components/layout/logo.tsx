@@ -8,7 +8,7 @@ interface LogoProps {
   size?: 'default' | 'footer'
 }
 
-const SIZE_CLASSES = {
+const DEFAULT_SIZE = {
   main: {
     default: 'w-[120px] lg:w-[160px]',
     footer: 'w-[140px] lg:w-[180px]',
@@ -42,7 +42,7 @@ export function Logo({ variant = 'color', shape = 'main', className, size = 'def
       alt="North Hatley Jazz Festival"
       width={isCircle ? 100 : 130}
       height={isCircle ? 100 : 78}
-      className={cn(SIZE_CLASSES[shape][size], 'h-auto', className)}
+      className={cn('h-auto', className ?? DEFAULT_SIZE[shape][size])}
       priority
       unoptimized
     />

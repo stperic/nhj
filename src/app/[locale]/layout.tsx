@@ -15,6 +15,7 @@ import { ThemeProvider } from '@/components/layout/theme-provider'
 import Header from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
 import { getSiteSettings, getPromotedNews } from '@/sanity/fetchers'
+import { urlFor } from '@/sanity/image'
 import { localizedField } from '@/lib/localize'
 import { DARK_MODE_COOKIE, DARK_CSS } from '@/lib/dark-mode-css'
 
@@ -128,7 +129,18 @@ export default async function LocaleLayout({
               />
             )}
             <div className="bg-surface">
-              <Header />
+              <Header
+                navbarItems={siteSettings?.navbarItems?.map((item) => item.key) ?? []}
+                presentedBy={
+                  siteSettings?.presentedByVisible && (siteSettings.presentedByLogoLight || siteSettings.presentedByLogoDark)
+                    ? {
+                        caption: localizedField(siteSettings, 'presentedByCaption', loc) || '',
+                        logoLightUrl: siteSettings.presentedByLogoLight ? urlFor(siteSettings.presentedByLogoLight).height(200).url() : undefined,
+                        logoDarkUrl: siteSettings.presentedByLogoDark ? urlFor(siteSettings.presentedByLogoDark).height(200).url() : undefined,
+                      }
+                    : undefined
+                }
+              />
               <main>{children}</main>
               <Footer />
             </div>

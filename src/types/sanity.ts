@@ -57,6 +57,11 @@ export interface SiteSettings {
   heroDefaultHeading_fr?: string
   heroDefaultSubheading_en?: string
   heroDefaultSubheading_fr?: string
+  presentedByVisible?: boolean
+  presentedByCaption_fr?: string
+  presentedByCaption_en?: string
+  presentedByLogoLight?: SanityImage
+  presentedByLogoDark?: SanityImage
   announcementEnabled?: boolean
   announcement_en?: string
   announcement_fr?: string
@@ -64,6 +69,7 @@ export interface SiteSettings {
   announcementLink_en?: string
   announcementColor?: string
   announcementTextColor?: string
+  navbarItems?: { _key: string; key: string }[]
   homepageSections?: { _key: string; key: string }[]
   socialLinks?: {
     facebook?: string

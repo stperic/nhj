@@ -85,14 +85,14 @@ export function MobileMenu({ isOpen, onClose, navItems, closeLabel = 'Close menu
             ref={menuRef}
             role="dialog"
             aria-modal="true"
-            initial={{ x: '100%' }}
+            initial={{ x: '-100%' }}
             animate={{ x: 0 }}
-            exit={{ x: '100%' }}
+            exit={{ x: '-100%' }}
             transition={{ type: 'spring', damping: 28, stiffness: 260 }}
-            className="fixed inset-y-0 right-0 z-50 flex w-[80vw] max-w-sm flex-col bg-primary-900 shadow-2xl"
+            className="fixed inset-y-0 left-0 z-50 flex w-[80vw] max-w-sm flex-col bg-primary-900 shadow-2xl"
           >
             {/* Close button */}
-            <div className="flex items-center justify-end px-6 py-5">
+            <div className="flex items-center justify-start px-6 py-5">
               <button
                 onClick={onClose}
                 aria-label={closeLabel}
@@ -165,7 +165,7 @@ export function MobileMenu({ isOpen, onClose, navItems, closeLabel = 'Close menu
 
             {/* Bottom: Language switcher */}
             <div className="border-t border-primary-700 px-6 py-6">
-              <LanguageSwitcher />
+              <LanguageSwitcher className="bg-primary-800 text-accent-300 hover:bg-primary-700" />
             </div>
           </motion.div>
         </>
