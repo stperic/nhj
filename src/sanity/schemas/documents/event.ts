@@ -55,7 +55,7 @@ export default defineType({
       title: 'Slug',
       type: 'slug',
       options: {
-        source: 'title_en',
+        source: 'title_fr',
       },
     }),
     defineField({
