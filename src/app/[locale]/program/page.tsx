@@ -109,7 +109,7 @@ export default async function ProgramPage() {
                     {t('previousEditions')}
                   </h2>
                   <div className="mx-auto max-w-2xl">
-                    <ArchivesIndex editions={archivedEditions} locale={locale} />
+                    <ArchivesIndex editions={archivedEditions} locale={locale} fromProgram />
                   </div>
                 </>
               ) : (

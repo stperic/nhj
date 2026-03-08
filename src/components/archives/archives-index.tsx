@@ -9,32 +9,35 @@ import type { ArchivedEdition } from '@/types/sanity'
 interface ArchivesIndexProps {
   editions: ArchivedEdition[]
   locale: 'en' | 'fr'
+  fromProgram?: boolean
 }
 
-export function ArchivesIndex({ editions, locale }: ArchivesIndexProps) {
+export function ArchivesIndex({ editions, locale, fromProgram }: ArchivesIndexProps) {
   const t = useTranslations('archives')
 
   return (
     <div>
       <div className="space-y-4">
         {editions.map((edition) => (
-          <EditionCard key={edition._id} edition={edition} locale={locale} />
+          <EditionCard key={edition._id} edition={edition} locale={locale} fromProgram={fromProgram} />
         ))}
       </div>
 
-      <div className="mt-12 text-center">
-        <Link
-          href={'/program' as '/'}
-          className="text-sm font-medium text-accent-600 hover:text-accent-700"
-        >
-          &larr; {t('backToProgram')}
-        </Link>
-      </div>
+      {!fromProgram && (
+        <div className="mt-12 text-center">
+          <Link
+            href={'/program' as '/'}
+            className="text-sm font-medium text-accent-600 hover:text-accent-700"
+          >
+            &larr; {t('backToProgram')}
+          </Link>
+        </div>
+      )}
     </div>
   )
 }
 
-function EditionCard({ edition, locale }: { edition: ArchivedEdition; locale: 'en' | 'fr' }) {
+function EditionCard({ edition, locale, fromProgram }: { edition: ArchivedEdition; locale: 'en' | 'fr'; fromProgram?: boolean }) {
   const t = useTranslations('archives')
 
   const formatDateRange = () => {
@@ -51,7 +54,7 @@ function EditionCard({ edition, locale }: { edition: ArchivedEdition; locale: 'e
 
   return (
     <Link
-      href={`/program/archives/${edition.year}` as '/'}
+      href={`/program/archives/${edition.year}${fromProgram ? '?from=program' : ''}` as '/'}
       className="group block rounded-2xl bg-white p-6 shadow-sm transition-all hover:shadow-lg"
     >
       <div className="flex items-start justify-between gap-4">
