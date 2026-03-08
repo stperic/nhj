@@ -17,6 +17,7 @@ import { Footer } from '@/components/layout/footer'
 import { getSiteSettings, getPromotedNews } from '@/sanity/fetchers'
 import { urlFor } from '@/sanity/image'
 import { localizedField } from '@/lib/localize'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import { DARK_MODE_COOKIE, DARK_CSS } from '@/lib/dark-mode-css'
 
 export function generateStaticParams() {
@@ -147,6 +148,7 @@ export default async function LocaleLayout({
             </div>
           </AnnouncementBannerProvider>
         </NextIntlClientProvider>
+        <SpeedInsights />
         <SanityLive />
         {isDraftMode && (
           <>
