@@ -44,12 +44,10 @@ export default async function EventDetailPage({ params }: PageProps) {
 
   const title = localizedField(event, 'title', locale)
   const description = localizedContent<PortableTextBlock[]>(event, 'description', locale)
-  const heroPhoto = event.useArtistPhoto !== false
-    ? event.artists?.[0]?.photo
-    : event.coverImage
-  const heroAlign = event.useArtistPhoto !== false
-    ? event.artists?.[0]?.photoAlign
-    : event.coverImageAlign
+  const artistPhoto = event.artists?.[0]?.photo
+  const useArtist = event.useArtistPhoto !== false && !!artistPhoto
+  const heroPhoto = useArtist ? artistPhoto : event.coverImage ?? artistPhoto
+  const heroAlign = useArtist ? event.artists?.[0]?.photoAlign : event.coverImageAlign
   const ticketUrl = localizedField(event, 'ticketUrl', locale)
   const ticketLabel = localizedField(event, 'ticketLabel', locale) || t('buyTickets')
   const isSoldOut = event.ticketStatus === 'soldOut'
@@ -196,8 +194,8 @@ export default async function EventDetailPage({ params }: PageProps) {
                 ticketUrl,
                 slug: event.slug?.current || event._id,
                 locale,
-                imageUrl: event.artists?.[0]?.photo
-                  ? urlFor(event.artists[0].photo).width(1200).height(630).url()
+                imageUrl: heroPhoto
+                  ? urlFor(heroPhoto).width(1200).height(630).url()
                   : undefined,
               })
             ),
