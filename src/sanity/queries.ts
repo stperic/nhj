@@ -382,7 +382,8 @@ export const PROGRAM_PAGE_QUERY = groq`{
       about_fr
     },
     maxColumns,
-    testDateTime
+    testDateTime,
+    previousEditionsDisplay
   },
   "events": *[_type == "event" && confirmed == true && edition._ref == *[_type == "programPage"][0].edition._ref] | order(startTime asc) ${EVENT_PROJECTION},
   "venues": *[_type == "venue"] | order(name_en asc) {
@@ -404,6 +405,12 @@ export const PROGRAM_PAGE_QUERY = groq`{
     question_fr,
     answer_en,
     answer_fr
+  },
+  "archivedEditions": *[_type == "edition" && archive == true] | order(year desc) {
+    _id,
+    year,
+    startDate,
+    endDate
   }
 }`
 

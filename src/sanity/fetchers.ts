@@ -73,6 +73,7 @@ export async function getProgramPageData(): Promise<{
   programPage: ProgramPageData | null
   venues: Venue[]
   faqs: FaqItem[]
+  archivedEditions: ArchivedEdition[]
 }> {
   try {
     const { data } = await sanityFetch({
@@ -83,16 +84,18 @@ export async function getProgramPageData(): Promise<{
       programPage: ProgramPageData | null
       venues: Venue[]
       faqs: FaqItem[]
+      archivedEditions: ArchivedEdition[]
     } | null
     return {
       events: result?.events ?? [],
       programPage: result?.programPage ?? null,
       venues: result?.venues ?? [],
       faqs: result?.faqs ?? [],
+      archivedEditions: result?.archivedEditions ?? [],
     }
   } catch (error) {
     console.error('Failed to fetch program page data:', error)
-    return { events: [], programPage: null, venues: [], faqs: [] }
+    return { events: [], programPage: null, venues: [], faqs: [], archivedEditions: [] }
   }
 }
 

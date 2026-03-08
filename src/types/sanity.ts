@@ -502,6 +502,7 @@ export interface ProgramPageData {
   edition?: Edition
   maxColumns?: number
   testDateTime?: string
+  previousEditionsDisplay?: 'button' | 'list' | 'hidden'
 }
 
 export interface ProgramColumn {
