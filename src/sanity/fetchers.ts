@@ -22,6 +22,7 @@ import {
   GALLERY_PAGE_QUERY,
   ARCHIVED_EDITIONS_QUERY,
   ARCHIVE_EDITION_EVENTS_QUERY,
+  ALL_EVENT_SLUGS_QUERY,
 } from './queries'
 import type {
   FestivalPageData,
@@ -334,6 +335,18 @@ export async function getArchiveEditionData(year: number): Promise<ArchiveEditio
   } catch (error) {
     console.error('Failed to fetch archive edition data:', error)
     return { edition: null, events: [] }
+  }
+}
+
+export async function getAllEventSlugs(): Promise<string[]> {
+  try {
+    const { data } = await sanityFetch({
+      query: ALL_EVENT_SLUGS_QUERY,
+    })
+    return ((data as { slug: string }[]) ?? []).map((e) => e.slug)
+  } catch (error) {
+    console.error('Failed to fetch event slugs:', error)
+    return []
   }
 }
 

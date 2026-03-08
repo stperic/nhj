@@ -7,7 +7,7 @@ import { BackLink } from '@/components/shared/back-link'
 import { ArtistSocialLinks } from '@/components/shared/artist-social-links'
 import { ExternalLinkIcon, CalendarIcon, ClockIcon, MapPinIcon } from '@/components/icons'
 import { formatDayLabel, formatTime } from '@/lib/format-date'
-import { getEventDetail, getProgramPageData } from '@/sanity/fetchers'
+import { getEventDetail, getAllEventSlugs } from '@/sanity/fetchers'
 import { urlFor } from '@/sanity/image'
 import { createMetadata } from '@/lib/metadata'
 import { getMusicEventJsonLd } from '@/lib/structured-data'
@@ -20,8 +20,8 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  const { events } = await getProgramPageData()
-  return events.filter((e) => e.slug?.current).map((e) => ({ slug: e.slug.current }))
+  const slugs = await getAllEventSlugs()
+  return slugs.map((slug) => ({ slug }))
 }
 
 export async function generateMetadata({ params }: PageProps) {
