@@ -589,6 +589,4 @@ export const ARCHIVE_EDITION_EVENTS_QUERY = groq`{
   "events": *[_type == "event" && edition->year == $year && edition->archive == true] | order(startTime asc) ${EVENT_PROJECTION}
 }`
 
-export const ALL_EVENT_SLUGS_QUERY = groq`*[_type == "event" && defined(slug.current)] { "slug": slug.current }`
-
 export const SITE_SETTINGS_QUERY = groq`*[_type == "siteSettings"][0] ${SITE_SETTINGS_PROJECTION}`

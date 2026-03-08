@@ -5,21 +5,15 @@ import { SanityImage } from '@/components/shared/sanity-image'
 import { PortableText } from '@/components/shared/portable-text'
 import { ExternalLinkIcon } from '@/components/icons'
 import { formatLongDate } from '@/lib/format-date'
-import { getAllNewsArticles, getNewsArticleBySlug } from '@/sanity/fetchers'
+import { getNewsArticleBySlug } from '@/sanity/fetchers'
 import { localizedField, localizedContent } from '@/lib/localize'
 import type { PortableTextBlock } from '@portabletext/types'
 import { createMetadata } from '@/lib/metadata'
 
+export const dynamic = 'force-dynamic'
 
 interface Props {
   params: Promise<{ locale: 'en' | 'fr'; slug: string }>
-}
-
-export async function generateStaticParams() {
-  const articles = await getAllNewsArticles()
-  return articles
-    .filter((a) => a.slug?.current)
-    .map((a) => ({ slug: a.slug.current }))
 }
 
 export async function generateMetadata({ params }: Props) {
