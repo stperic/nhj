@@ -7,7 +7,7 @@ import { BackLink } from '@/components/shared/back-link'
 import { ArtistSocialLinks } from '@/components/shared/artist-social-links'
 import { ExternalLinkIcon, CalendarIcon, ClockIcon, MapPinIcon } from '@/components/icons'
 import { formatDayLabel, formatTime } from '@/lib/format-date'
-import { getEventDetail, getAllEventSlugs } from '@/sanity/fetchers'
+import { getEventDetail } from '@/sanity/fetchers'
 import { urlFor } from '@/sanity/image'
 import { createMetadata } from '@/lib/metadata'
 import { getMusicEventJsonLd } from '@/lib/structured-data'
@@ -15,13 +15,10 @@ import { localizedField, localizedContent } from '@/lib/localize'
 import type { PortableTextBlock } from '@portabletext/types'
 import type { Artist, Venue } from '@/types/sanity'
 
+export const dynamic = 'force-dynamic'
+
 interface PageProps {
   params: Promise<{ locale: 'en' | 'fr'; slug: string }>
-}
-
-export async function generateStaticParams() {
-  const slugs = await getAllEventSlugs()
-  return slugs.map((slug) => ({ slug }))
 }
 
 export async function generateMetadata({ params }: PageProps) {
