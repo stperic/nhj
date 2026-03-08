@@ -6,6 +6,7 @@ import { ArtistSlider } from '@/components/program/artist-slider'
 import { ProgramGrid } from '@/components/program/program-grid'
 import { VenuesSection } from '@/components/program/venues-section'
 import { FaqsSection } from '@/components/program/faqs-section'
+import { ArchivesIndex } from '@/components/archives/archives-index'
 import { RichText } from '@/components/shared/rich-text'
 import { getProgramPageData } from '@/sanity/fetchers'
 import { groupEventsByDay, groupDaysIntoColumns, extractUniqueArtists } from '@/lib/group-events'
@@ -66,7 +67,7 @@ function renderSection(
 export default async function ProgramPage() {
   const locale = (await getLocale()) as 'en' | 'fr'
   const t = await getTranslations('program')
-  const { events, programPage, venues, faqs } = await getProgramPageData()
+  const { events, programPage, venues, faqs, archivedEditions } = await getProgramPageData()
 
   const edition = programPage?.edition
   const isLive = edition?.live === true
@@ -75,6 +76,8 @@ export default async function ProgramPage() {
   const maxColumns = programPage?.maxColumns ?? 4
   const columns = groupDaysIntoColumns(days, maxColumns)
   const artists = extractUniqueArtists(events)
+
+  const previousEditionsDisplay = programPage?.previousEditionsDisplay ?? 'button'
 
   const sectionKeys = programPage?.sections?.length
     ? programPage.sections.map((s) => s.key)
@@ -98,17 +101,32 @@ export default async function ProgramPage() {
             sectionKeys.map((key) =>
               renderSection(key, { artists, columns, maxColumns, testDateTime: programPage?.testDateTime, venues, faqs })
             )}
-          <div className="border-t border-primary-200 py-12 text-center">
-            <Link
-              href={`/${locale}/program/archives`}
-              className="inline-flex items-center gap-2 rounded-full border-2 border-accent-400 px-6 py-3 font-medium text-accent-700 transition-colors hover:bg-accent-50"
-            >
-              {t('previousEditions')}
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-              </svg>
-            </Link>
-          </div>
+          {previousEditionsDisplay !== 'hidden' && archivedEditions.length > 0 && (
+            <div className="border-t border-primary-200 py-12">
+              {previousEditionsDisplay === 'list' ? (
+                <>
+                  <h2 className="mb-8 text-center font-heading text-2xl text-primary-800 md:text-3xl">
+                    {t('previousEditions')}
+                  </h2>
+                  <div className="mx-auto max-w-2xl">
+                    <ArchivesIndex editions={archivedEditions} locale={locale} />
+                  </div>
+                </>
+              ) : (
+                <div className="text-center">
+                  <Link
+                    href={`/${locale}/program/archives`}
+                    className="inline-flex items-center gap-2 rounded-full border-2 border-accent-400 px-6 py-3 font-medium text-accent-700 transition-colors hover:bg-accent-50"
+                  >
+                    {t('previousEditions')}
+                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                    </svg>
+                  </Link>
+                </div>
+              )}
+            </div>
+          )}
       </Container>
     </>
   )
