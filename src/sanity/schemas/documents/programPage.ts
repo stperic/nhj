@@ -66,6 +66,21 @@ export default defineType({
       ],
     }),
     defineField({
+      name: 'previousEditionsDisplay',
+      title: 'Previous Editions Display',
+      description: 'How to show previous editions on the program page',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Button (link to archives page)', value: 'button' },
+          { title: 'List (show all archived editions inline)', value: 'list' },
+          { title: 'Hidden', value: 'hidden' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'button',
+    }),
+    defineField({
       name: 'testDateTime',
       title: 'Test Date/Time',
       description: 'Override the current time for testing event status (past/live/upcoming). Leave empty to use real time.',
