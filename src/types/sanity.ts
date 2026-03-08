@@ -174,6 +174,7 @@ export interface ProgramEvent {
   ticketUrl_fr?: string
   cancelled?: boolean
   ticketStatus?: 'available' | 'soldOutSoon' | 'soldOut'
+  coverImage?: SanityImage
   venue?: { name_en: string; name_fr: string }
   artists?: Pick<Artist, '_id' | 'name' | 'slug' | 'photo' | 'genre_en' | 'genre_fr' | 'featured'>[]
 }

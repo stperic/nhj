@@ -89,6 +89,7 @@ const EVENT_PROJECTION = `{
   ticketUrl_fr,
   cancelled,
   ticketStatus,
+  coverImage,
   venue->{name_en, name_fr},
   artists[]->{_id, name, slug, photo, genre_en, genre_fr, featured}
 }`
