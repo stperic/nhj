@@ -381,7 +381,6 @@ export const PROGRAM_PAGE_QUERY = groq`{
       about_fr
     },
     maxColumns,
-    mergeThreshold,
     testDateTime
   },
   "events": *[_type == "event" && confirmed == true && edition._ref == *[_type == "programPage"][0].edition._ref] | order(startTime asc) ${EVENT_PROJECTION},
@@ -586,17 +585,7 @@ export const ARCHIVE_EDITION_EVENTS_QUERY = groq`{
     about_en,
     about_fr
   },
-  "events": *[_type == "event" && edition->year == $year && edition->archive == true] | order(startTime asc) {
-    _id,
-    title_en,
-    title_fr,
-    startTime,
-    endTime,
-    isFree,
-    description_en,
-    description_fr,
-    ticketStatus
-  }
+  "events": *[_type == "event" && edition->year == $year && edition->archive == true] | order(startTime asc) ${EVENT_PROJECTION}
 }`
 
 export const SITE_SETTINGS_QUERY = groq`*[_type == "siteSettings"][0] ${SITE_SETTINGS_PROJECTION}`

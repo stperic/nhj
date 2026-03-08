@@ -9,12 +9,13 @@ import { urlFor } from '@/sanity/image'
 import { formatDayLabel, formatShortDayLabel, formatTime } from '@/lib/format-date'
 import { localizedField } from '@/lib/localize'
 import { eventHref } from '@/lib/routes'
-import type { ProgramColumn, ProgramDay, ProgramEvent } from '@/types/sanity'
+import type { ProgramColumn, ProgramEvent, SanityImage } from '@/types/sanity'
 
 interface ProgramGridProps {
   columns: ProgramColumn[]
   maxColumns?: number
   testDateTime?: string
+  isArchive?: boolean
 }
 
 type EventStatus = 'past' | 'live' | 'upcoming'
@@ -39,13 +40,78 @@ const colClasses: Record<number, string> = {
   6: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6',
 }
 
-export function ProgramGrid({ columns, maxColumns = 4, testDateTime }: ProgramGridProps) {
+// ── Shared helpers for EventCard & ExpandedEventCard ──────────────
+
+type ProgramT = ReturnType<typeof useTranslations<'program'>>
+
+interface EventData {
+  title: string
+  venueName: string | undefined
+  artistNames: string | undefined
+  photo: SanityImage | undefined
+  ticketUrl: string
+  ticketLabel: string
+  isSoldOut: boolean
+  time: string
+  isPast: boolean
+  isLive: boolean
+  isCancelled: boolean
+}
+
+function resolveEventData(event: ProgramEvent, locale: 'en' | 'fr', t: ProgramT, status: EventStatus): EventData {
+  return {
+    title: localizedField(event, 'title', locale),
+    venueName: event.venue ? localizedField(event.venue, 'name', locale) : undefined,
+    artistNames: event.artists?.map((a) => a.name).join(', '),
+    photo: event.artists?.[0]?.photo,
+    ticketUrl: localizedField(event, 'ticketUrl', locale),
+    ticketLabel: localizedField(event, 'ticketLabel', locale) || t('buyTickets'),
+    isSoldOut: event.ticketStatus === 'soldOut',
+    time: event.endTime
+      ? `${formatTime(event.startTime, locale)} – ${formatTime(event.endTime, locale)}`
+      : formatTime(event.startTime, locale),
+    isPast: status === 'past',
+    isLive: status === 'live',
+    isCancelled: event.cancelled === true,
+  }
+}
+
+function statusCardClass(d: Pick<EventData, 'isCancelled' | 'isPast' | 'isLive'>) {
+  if (d.isCancelled) return 'bg-white/60 opacity-60 grayscale-[50%]'
+  if (d.isPast) return 'bg-white/60 opacity-60 grayscale-[30%]'
+  if (d.isLive) return 'bg-white ring-2 ring-accent-400 shadow-md'
+  return 'bg-white hover:shadow-md'
+}
+
+function LiveIndicator({ t, size = 'sm' }: { t: ProgramT; size?: 'sm' | 'md' }) {
+  return (
+    <span className="inline-flex items-center gap-1" aria-hidden="true">
+      <span className="relative flex h-2 w-2">
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+      </span>
+      <span className={cn(
+        'font-semibold uppercase text-green-600',
+        size === 'sm' ? 'text-[10px]' : 'text-xs'
+      )}>
+        {t('live')}
+      </span>
+    </span>
+  )
+}
+
+// ── ProgramGrid ──────────────────────────────────────
+
+export function ProgramGrid({ columns, maxColumns = 4, testDateTime, isArchive = false }: ProgramGridProps) {
   const t = useTranslations('program')
   const locale = useLocale() as 'en' | 'fr'
   const [showPast, setShowPast] = useState(false)
   const [selectedDay, setSelectedDay] = useState<string | null>(null)
 
   const now = testDateTime ? new Date(testDateTime).getTime() : Date.now()
+
+  const resolveStatus = (event: ProgramEvent): EventStatus =>
+    isArchive ? 'upcoming' : getEventStatus(event.startTime, event.endTime, now)
 
   // Extract all unique dates across all columns
   const allDates = useMemo(() => {
@@ -56,12 +122,13 @@ export function ProgramGrid({ columns, maxColumns = 4, testDateTime }: ProgramGr
 
   // Check if any past events exist across all columns
   const hasPastEvents = useMemo(() => {
+    if (isArchive) return false
     return columns.some((col) =>
       col.days.some((day) =>
         day.events.some((e) => getEventStatus(e.startTime, e.endTime, now) === 'past')
       )
     )
-  }, [columns, now])
+  }, [columns, now, isArchive])
 
   // Filter columns: remove past events (and empty days) when toggle is off, plus day filter
   const visibleColumns = useMemo(() => {
@@ -76,8 +143,8 @@ export function ProgramGrid({ columns, maxColumns = 4, testDateTime }: ProgramGr
         .filter((col) => col.days.length > 0)
     }
 
-    // Filter out past events
-    if (!showPast) {
+    // Filter out past events (skip for archives — show everything)
+    if (!showPast && !isArchive) {
       filtered = filtered
         .map((col) => ({
           days: col.days
@@ -93,7 +160,7 @@ export function ProgramGrid({ columns, maxColumns = 4, testDateTime }: ProgramGr
     }
 
     return filtered
-  }, [columns, showPast, selectedDay, now])
+  }, [columns, showPast, selectedDay, now, isArchive])
 
   if (columns.length === 0) return null
 
@@ -165,14 +232,11 @@ export function ProgramGrid({ columns, maxColumns = 4, testDateTime }: ProgramGr
         <div className="mx-auto max-w-2xl">
           {visibleColumns.flatMap((col) => col.days).map((day) => (
             <div key={day.date} className="flex flex-col gap-4">
-              {day.events.map((event) => {
-                const status = getEventStatus(event.startTime, event.endTime, now)
-                return (
-                  <Link key={event._id} href={eventHref(event, locale) as '/'} className="block">
-                    <ExpandedEventCard event={event} locale={locale} t={t} status={status} />
-                  </Link>
-                )
-              })}
+              {day.events.map((event) => (
+                <Link key={event._id} href={eventHref(event, locale) as '/'} className="block">
+                  <ExpandedEventCard event={event} locale={locale} t={t} status={resolveStatus(event)} />
+                </Link>
+              ))}
             </div>
           ))}
         </div>
@@ -189,15 +253,12 @@ export function ProgramGrid({ columns, maxColumns = 4, testDateTime }: ProgramGr
                   {/* Horizontal rule under date */}
                   <div className="mt-2 h-px rounded-full bg-accent-300" />
                   <div className="flex flex-col items-center">
-                    {day.events.map((event) => {
-                      const status = getEventStatus(event.startTime, event.endTime, now)
-                      return (
-                        <Link key={event._id} href={eventHref(event, locale) as '/'} className="block w-full">
-                          <div className="mx-auto h-3 w-px rounded-full bg-accent-300" />
-                          <EventCard event={event} locale={locale} t={t} status={status} />
-                        </Link>
-                      )
-                    })}
+                    {day.events.map((event) => (
+                      <Link key={event._id} href={eventHref(event, locale) as '/'} className="block w-full">
+                        <div className="mx-auto h-3 w-px rounded-full bg-accent-300" />
+                        <CompactEventCard event={event} locale={locale} t={t} status={resolveStatus(event)} />
+                      </Link>
+                    ))}
                   </div>
                 </div>
               ))}
@@ -209,50 +270,26 @@ export function ProgramGrid({ columns, maxColumns = 4, testDateTime }: ProgramGr
   )
 }
 
+// ── Event cards ──────────────────────────────────────
 
-function EventCard({
-  event,
-  locale,
-  t,
-  status,
-}: {
+interface EventCardProps {
   event: ProgramEvent
   locale: 'en' | 'fr'
-  t: ReturnType<typeof useTranslations<'program'>>
+  t: ProgramT
   status: EventStatus
-}) {
-  const title = localizedField(event, 'title', locale)
-  const venueName = event.venue
-    ? localizedField(event.venue, 'name', locale)
-    : undefined
-  const artistNames = event.artists?.map((a) => a.name).join(', ')
-  const photo = event.artists?.[0]?.photo
-  const ticketUrl = localizedField(event, 'ticketUrl', locale)
-  const ticketLabel = localizedField(event, 'ticketLabel', locale) || t('buyTickets')
-  const isSoldOut = event.ticketStatus === 'soldOut'
-  const time = event.endTime
-    ? `${formatTime(event.startTime, locale)} – ${formatTime(event.endTime, locale)}`
-    : formatTime(event.startTime, locale)
-  const isPast = status === 'past'
-  const isLive = status === 'live'
-  const isCancelled = event.cancelled === true
+}
+
+function CompactEventCard({ event, locale, t, status }: EventCardProps) {
+  const d = resolveEventData(event, locale, t, status)
 
   return (
-    <div className={`flex gap-3 rounded-xl p-3 shadow-sm transition-shadow ${
-      isCancelled
-        ? 'bg-white/60 opacity-60 grayscale-[50%]'
-        : isPast
-          ? 'bg-white/60 opacity-60 grayscale-[30%]'
-          : isLive
-            ? 'bg-white ring-2 ring-accent-400 shadow-md'
-            : 'bg-white hover:shadow-md'
-    }`}>
+    <div className={cn('flex gap-3 rounded-xl p-3 shadow-sm transition-shadow', statusCardClass(d))}>
       {/* Square photo */}
       <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-primary-100">
-        {photo ? (
+        {d.photo ? (
           <Image
-            src={urlFor(photo).width(160).height(160).url()}
-            alt={event.artists?.[0]?.name || title}
+            src={urlFor(d.photo).width(160).height(160).url()}
+            alt={event.artists?.[0]?.name || d.title}
             fill
             className="object-cover"
             sizes="80px"
@@ -266,113 +303,44 @@ function EventCard({
 
       {/* Details */}
       <div className="min-w-0 flex-1">
-        <h4 className="text-sm font-semibold leading-tight text-primary-800">{title}</h4>
+        <h4 className="text-sm font-semibold leading-tight text-primary-800">{d.title}</h4>
 
         {/* Time row + primary tag on the right */}
         <div className="mt-0.5 flex items-center justify-between gap-1">
           <div className="flex items-center gap-1.5">
-            <p className="text-xs font-medium text-accent-600">{time}</p>
-            {isLive && !isCancelled && (
-              <span className="inline-flex items-center gap-1" aria-hidden="true">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
-                </span>
-                <span className="text-[10px] font-semibold uppercase text-green-600">
-                  {t('live')}
-                </span>
-              </span>
-            )}
+            <p className="text-xs font-medium text-accent-600">{d.time}</p>
+            {d.isLive && !d.isCancelled && <LiveIndicator t={t} size="sm" />}
           </div>
           <div className="flex shrink-0 items-center gap-1">
-            {isCancelled ? (
-              <span className="rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-medium text-white">
-                {t('cancelled')}
-              </span>
-            ) : ticketUrl && !isSoldOut ? (
-              <span className="rounded-full bg-accent-500 px-2.5 py-0.5 text-[10px] font-medium text-white">
-                {ticketLabel}
-              </span>
-            ) : event.isFree ? (
-              <span className="rounded-full bg-accent-100 px-2 py-0.5 text-[10px] font-medium text-accent-800">
-                {t('free')}
-              </span>
-            ) : null}
+            <PrimaryTag d={d} event={event} t={t} size="sm" />
           </div>
         </div>
 
-        {artistNames && (
-          <p className="mt-0.5 text-xs text-primary-600">{artistNames}</p>
+        {d.artistNames && (
+          <p className="mt-0.5 text-xs text-primary-600">{d.artistNames}</p>
         )}
 
-        {venueName && (
-          <p className="text-xs text-primary-400">{venueName}</p>
+        {d.venueName && (
+          <p className="text-xs text-primary-400">{d.venueName}</p>
         )}
 
-        {/* Secondary tags (only if needed beyond the primary) */}
-        {!isCancelled && (event.ticketStatus === 'soldOutSoon' || isSoldOut) && (
-          <div className="mt-1 flex flex-wrap gap-1">
-            {event.ticketStatus === 'soldOutSoon' && (
-              <span className="rounded-full bg-yellow-100 px-2 py-0.5 text-[10px] font-medium text-yellow-800">
-                {t('soldOutSoon')}
-              </span>
-            )}
-            {isSoldOut && (
-              <span className="rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-medium text-red-800">
-                {t('soldOut')}
-              </span>
-            )}
-          </div>
-        )}
+        <SecondaryTags d={d} event={event} t={t} size="sm" />
       </div>
     </div>
   )
 }
 
-function ExpandedEventCard({
-  event,
-  locale,
-  t,
-  status,
-}: {
-  event: ProgramEvent
-  locale: 'en' | 'fr'
-  t: ReturnType<typeof useTranslations<'program'>>
-  status: EventStatus
-}) {
-  const title = localizedField(event, 'title', locale)
-  const venueName = event.venue
-    ? localizedField(event.venue, 'name', locale)
-    : undefined
-  const artistNames = event.artists?.map((a) => a.name).join(', ')
-  const photo = event.artists?.[0]?.photo
-  const ticketUrl = localizedField(event, 'ticketUrl', locale)
-  const ticketLabel = localizedField(event, 'ticketLabel', locale) || t('buyTickets')
-  const isSoldOut = event.ticketStatus === 'soldOut'
-  const time = event.endTime
-    ? `${formatTime(event.startTime, locale)} – ${formatTime(event.endTime, locale)}`
-    : formatTime(event.startTime, locale)
-  const isPast = status === 'past'
-  const isLive = status === 'live'
-  const isCancelled = event.cancelled === true
+function ExpandedEventCard({ event, locale, t, status }: EventCardProps) {
+  const d = resolveEventData(event, locale, t, status)
 
   return (
-    <div className={cn(
-      'flex gap-5 rounded-xl p-4 shadow-sm transition-shadow',
-      isCancelled
-        ? 'bg-white/60 opacity-60 grayscale-[50%]'
-        : isPast
-          ? 'bg-white/60 opacity-60 grayscale-[30%]'
-          : isLive
-            ? 'bg-white ring-2 ring-accent-400 shadow-md'
-            : 'bg-white hover:shadow-md'
-    )}>
+    <div className={cn('flex gap-5 rounded-xl p-4 shadow-sm transition-shadow', statusCardClass(d))}>
       {/* Photo */}
       <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-lg bg-primary-100 sm:h-36 sm:w-36">
-        {photo ? (
+        {d.photo ? (
           <Image
-            src={urlFor(photo).width(288).height(288).url()}
-            alt={event.artists?.[0]?.name || title}
+            src={urlFor(d.photo).width(288).height(288).url()}
+            alt={event.artists?.[0]?.name || d.title}
             fill
             className="object-cover"
             sizes="(max-width: 640px) 112px, 144px"
@@ -386,56 +354,71 @@ function ExpandedEventCard({
 
       {/* Details */}
       <div className="min-w-0 flex-1">
-        <h4 className="font-heading text-lg font-bold leading-tight text-primary-800">{title}</h4>
+        <h4 className="font-heading text-lg font-bold leading-tight text-primary-800">{d.title}</h4>
 
         <div className="mt-1.5 flex flex-wrap items-center gap-2">
-          <p className="text-sm font-medium text-accent-600">{time}</p>
-          {isLive && !isCancelled && (
-            <span className="inline-flex items-center gap-1">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
-              </span>
-              <span className="text-xs font-semibold uppercase text-green-600">{t('live')}</span>
-            </span>
-          )}
+          <p className="text-sm font-medium text-accent-600">{d.time}</p>
+          {d.isLive && !d.isCancelled && <LiveIndicator t={t} size="md" />}
         </div>
 
-        {artistNames && (
-          <p className="mt-1 text-sm text-primary-600">{artistNames}</p>
+        {d.artistNames && (
+          <p className="mt-1 text-sm text-primary-600">{d.artistNames}</p>
         )}
 
-        {venueName && (
-          <p className="mt-0.5 text-sm text-primary-400">{venueName}</p>
+        {d.venueName && (
+          <p className="mt-0.5 text-sm text-primary-400">{d.venueName}</p>
         )}
 
         {/* Tags */}
         <div className="mt-2 flex flex-wrap gap-1.5">
-          {isCancelled ? (
-            <span className="rounded-full bg-red-600 px-3 py-1 text-xs font-medium text-white">
-              {t('cancelled')}
-            </span>
-          ) : ticketUrl && !isSoldOut ? (
-            <span className="rounded-full bg-accent-500 px-3 py-1 text-xs font-medium text-white">
-              {ticketLabel}
-            </span>
-          ) : event.isFree ? (
-            <span className="rounded-full bg-accent-100 px-3 py-1 text-xs font-medium text-accent-800">
-              {t('free')}
-            </span>
-          ) : null}
-          {event.ticketStatus === 'soldOutSoon' && !isCancelled && (
-            <span className="rounded-full bg-yellow-100 px-3 py-1 text-xs font-medium text-yellow-800">
-              {t('soldOutSoon')}
-            </span>
-          )}
-          {isSoldOut && !isCancelled && (
-            <span className="rounded-full bg-red-100 px-3 py-1 text-xs font-medium text-red-800">
-              {t('soldOut')}
-            </span>
-          )}
+          <PrimaryTag d={d} event={event} t={t} size="md" />
+          <SecondaryTags d={d} event={event} t={t} size="md" />
         </div>
       </div>
+    </div>
+  )
+}
+
+// ── Shared tag components ────────────────────────────
+
+function PrimaryTag({ d, event, t, size }: { d: EventData; event: ProgramEvent; t: ProgramT; size: 'sm' | 'md' }) {
+  const px = size === 'sm' ? 'px-2' : 'px-3'
+  const py = size === 'sm' ? 'py-0.5' : 'py-1'
+  const text = size === 'sm' ? 'text-[10px]' : 'text-xs'
+
+  if (d.isCancelled) {
+    return <span className={cn('rounded-full bg-red-600 font-medium text-white', px, py, text)}>{t('cancelled')}</span>
+  }
+  if (d.ticketUrl && !d.isSoldOut) {
+    return <span className={cn('rounded-full bg-accent-500 font-medium text-white', size === 'sm' ? 'px-2.5' : px, py, text)}>{d.ticketLabel}</span>
+  }
+  if (event.isFree) {
+    return <span className={cn('rounded-full bg-accent-100 font-medium text-accent-800', px, py, text)}>{t('free')}</span>
+  }
+  return null
+}
+
+function SecondaryTags({ d, event, t, size }: { d: EventData; event: ProgramEvent; t: ProgramT; size: 'sm' | 'md' }) {
+  if (d.isCancelled) return null
+  if (event.ticketStatus !== 'soldOutSoon' && !d.isSoldOut) return null
+
+  const px = size === 'sm' ? 'px-2' : 'px-3'
+  const py = size === 'sm' ? 'py-0.5' : 'py-1'
+  const text = size === 'sm' ? 'text-[10px]' : 'text-xs'
+  const gap = size === 'sm' ? 'gap-1' : 'gap-1.5'
+
+  return (
+    <div className={cn('mt-1 flex flex-wrap', gap)}>
+      {event.ticketStatus === 'soldOutSoon' && (
+        <span className={cn('rounded-full bg-yellow-100 font-medium text-yellow-800', px, py, text)}>
+          {t('soldOutSoon')}
+        </span>
+      )}
+      {d.isSoldOut && (
+        <span className={cn('rounded-full bg-red-100 font-medium text-red-800', px, py, text)}>
+          {t('soldOut')}
+        </span>
+      )}
     </div>
   )
 }

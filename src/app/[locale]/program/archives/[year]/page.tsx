@@ -2,9 +2,10 @@ import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { Container } from '@/components/ui/container'
 import { PageHero } from '@/components/shared/page-hero'
-import { ArchiveDaySchedule } from '@/components/archives/archive-day-schedule'
+import { ProgramGrid } from '@/components/program/program-grid'
 import { ArchiveYearNav } from '@/components/archives/archive-year-nav'
 import { getArchiveEditionData } from '@/sanity/fetchers'
+import { groupEventsByDay, groupDaysIntoColumns } from '@/lib/group-events'
 import { createMetadata } from '@/lib/metadata'
 
 interface Props {
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function ArchiveYearPage({ params }: Props) {
-  const { locale, year: yearStr } = await params
+  const { year: yearStr } = await params
   const year = parseInt(yearStr, 10)
   const { edition, events } = await getArchiveEditionData(year)
 
@@ -36,12 +37,19 @@ export default async function ArchiveYearPage({ params }: Props) {
 
   const t = await getTranslations('archives')
 
+  const days = groupEventsByDay(events)
+  const columns = groupDaysIntoColumns(days, 4)
+
   return (
     <>
       <PageHero title={t('editionTitle', { year })} />
       <Container className="py-16">
         <ArchiveYearNav />
-        <ArchiveDaySchedule events={events} locale={locale as 'en' | 'fr'} />
+        {events.length > 0 ? (
+          <ProgramGrid columns={columns} maxColumns={4} isArchive />
+        ) : (
+          <p className="text-center text-primary-500">{t('noEvents')}</p>
+        )}
         <div className="mt-12">
           <ArchiveYearNav />
         </div>

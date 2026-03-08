@@ -20,40 +20,44 @@ export function groupEventsByDay(events: ProgramEvent[]): ProgramDay[] {
 }
 
 /**
- * Merge days into columns. Days with <= mergeThreshold events
- * get combined with the next day's column.
+ * Distribute days into balanced columns (up to maxColumns).
+ * Each day starts as its own column. When there are more days than
+ * maxColumns, the two adjacent columns with the fewest combined events
+ * are merged — preferring earlier pairs so the last day stays standalone.
  */
 export function groupDaysIntoColumns(
   days: ProgramDay[],
-  mergeThreshold: number = 3
+  maxColumns: number = 4
 ): ProgramColumn[] {
   if (days.length === 0) return []
 
-  const columns: ProgramColumn[] = []
-  let pendingDays: ProgramDay[] = []
+  // Start with each day in its own column
+  const columns: ProgramColumn[] = days.map((day) => ({ days: [day] }))
 
-  for (const day of days) {
-    pendingDays.push(day)
-    const totalEvents = pendingDays.reduce((sum, d) => sum + d.events.length, 0)
+  // Merge adjacent columns until we fit within maxColumns
+  while (columns.length > maxColumns) {
+    let minScore = Infinity
+    let minIdx = 0
 
-    // If this day alone has enough events, or it's the last pending batch
-    // that has accumulated enough, flush to a column
-    if (day.events.length > mergeThreshold || totalEvents > mergeThreshold) {
-      columns.push({ days: pendingDays })
-      pendingDays = []
+    for (let i = 0; i < columns.length - 1; i++) {
+      const score = colEventCount(columns[i]) + colEventCount(columns[i + 1])
+      // Prefer merging earlier pairs (< not <=) to protect the last day
+      if (score < minScore) {
+        minScore = score
+        minIdx = i
+      }
     }
-  }
 
-  // Remaining days: merge into the last column if one exists, otherwise create new
-  if (pendingDays.length > 0) {
-    if (columns.length > 0) {
-      columns[columns.length - 1].days.push(...pendingDays)
-    } else {
-      columns.push({ days: pendingDays })
-    }
+    // Merge columns[minIdx] and columns[minIdx + 1]
+    columns[minIdx] = { days: [...columns[minIdx].days, ...columns[minIdx + 1].days] }
+    columns.splice(minIdx + 1, 1)
   }
 
   return columns
+}
+
+function colEventCount(col: ProgramColumn): number {
+  return col.days.reduce((sum, d) => sum + d.events.length, 0)
 }
 
 export type SliderArtist = Pick<Artist, '_id' | 'name' | 'slug' | 'photo' | 'genre_en' | 'genre_fr' | 'featured'>

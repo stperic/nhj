@@ -500,7 +500,6 @@ export interface ProgramPageData {
   sections?: ProgramSection[]
   edition?: Edition
   maxColumns?: number
-  mergeThreshold?: number
   testDateTime?: string
 }
 
@@ -550,21 +549,9 @@ export interface ArchivedEdition {
   about_fr?: PortableTextBlock[]
 }
 
-export interface ArchiveEvent {
-  _id: string
-  title_en: string
-  title_fr: string
-  startTime: string
-  endTime?: string
-  isFree?: boolean
-  description_en?: PortableTextBlock[]
-  description_fr?: PortableTextBlock[]
-  ticketStatus?: string
-}
-
 export interface ArchiveEditionData {
   edition: ArchivedEdition | null
-  events: ArchiveEvent[]
+  events: ProgramEvent[]
 }
 
 // Aggregated homepage data type

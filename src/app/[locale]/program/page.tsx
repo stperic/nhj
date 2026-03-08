@@ -11,7 +11,7 @@ import { getProgramPageData } from '@/sanity/fetchers'
 import { groupEventsByDay, groupDaysIntoColumns, extractUniqueArtists } from '@/lib/group-events'
 import { createMetadata } from '@/lib/metadata'
 import { localizedField } from '@/lib/localize'
-import type { ProgramEvent, Venue, FaqItem, ProgramColumn } from '@/types/sanity'
+import type { Venue, FaqItem, ProgramColumn } from '@/types/sanity'
 
 export async function generateMetadata() {
   const locale = (await getLocale()) as 'en' | 'fr'
@@ -73,8 +73,7 @@ export default async function ProgramPage() {
   const aboutContent = locale === 'fr' ? edition?.about_fr : edition?.about_en
   const days = groupEventsByDay(events)
   const maxColumns = programPage?.maxColumns ?? 4
-  const mergeThreshold = programPage?.mergeThreshold ?? 3
-  const columns = groupDaysIntoColumns(days, mergeThreshold)
+  const columns = groupDaysIntoColumns(days, maxColumns)
   const artists = extractUniqueArtists(events)
 
   const sectionKeys = programPage?.sections?.length
