@@ -46,11 +46,11 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  // Default context nudges DeepL toward Quebec French and festival tone
+  // Default context nudges DeepL toward Quebec French with formal tone
   const defaultContext =
     'This text is for a jazz music festival website in North Hatley, Quebec, Canada. ' +
     'Use Canadian French (québécois) when translating to French. ' +
-    'Keep a warm, welcoming, and culturally appropriate tone.'
+    'Use a polished, professional, and respectful tone appropriate for a cultural event.'
 
   const params = new URLSearchParams()
   for (const text of texts) {
@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
   params.append('source_lang', sourceLang)
   params.append('target_lang', targetLang)
   params.append('context', context || defaultContext)
-  params.append('formality', 'prefer_less')
+  params.append('formality', 'prefer_more')
   params.append('model_type', 'quality_optimized')
   params.append('preserve_formatting', '1')
 
