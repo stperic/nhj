@@ -221,7 +221,7 @@ export async function Footer() {
                 rel="noopener noreferrer"
                 className="transition-colors hover:text-accent-600"
               >
-                genwork
+                gen|work
               </a>
             </span>
           </div>
