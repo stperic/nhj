@@ -213,6 +213,17 @@ export async function Footer() {
             >
               {tFooter('accessibilityStatement')}
             </Link>
+            <span className="font-body text-xs text-primary-400">
+              {locale === 'fr' ? 'Créé par' : 'Created by'}{' '}
+              <a
+                href="https://genwork.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-accent-600"
+              >
+                genwork
+              </a>
+            </span>
           </div>
         </div>
       </div>
