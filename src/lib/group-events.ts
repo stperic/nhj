@@ -16,7 +16,10 @@ export function groupEventsByDay(events: ProgramEvent[]): ProgramDay[] {
 
   return Array.from(map.entries())
     .sort(([a], [b]) => a.localeCompare(b))
-    .map(([date, dayEvents]) => ({ date, events: dayEvents }))
+    .map(([date, dayEvents]) => ({
+      date,
+      events: dayEvents.sort((a, b) => a.startTime.localeCompare(b.startTime)),
+    }))
 }
 
 /**
