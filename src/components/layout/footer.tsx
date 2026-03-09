@@ -200,17 +200,14 @@ export async function Footer() {
               </span>
             )}
           </p>
-          <span className="font-body text-xs text-primary-400 md:text-center">
-            {locale === 'fr' ? 'Créé par' : 'Created by'}{' '}
-            <a
-              href="https://genwork.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-accent-600"
-            >
-              gen|work
-            </a>
-          </span>
+          <a
+            href="https://genwork.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-body text-xs text-primary-400 transition-colors hover:text-accent-600 md:text-center"
+          >
+            {locale === 'fr' ? 'Créé par' : 'Created by'} gen|work
+          </a>
           <div className="flex gap-4 md:justify-end">
             <Link
               href={'/privacy' as '/'}
