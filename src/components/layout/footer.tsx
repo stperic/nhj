@@ -190,7 +190,7 @@ export async function Footer() {
 
       {/* Bottom bar */}
       <div className="border-t border-primary-100">
-        <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-2 px-4 py-5 sm:flex-row sm:justify-between sm:px-6 lg:px-8">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-3 px-4 py-5 text-center sm:px-6 md:grid md:grid-cols-3 md:gap-4 md:text-left lg:px-8">
           <p className="font-body text-xs text-primary-400">
             {tFooter('copyright', { year: new Date().getFullYear() })}
             {process.env.NEXT_PUBLIC_BUILD_HASH && (
@@ -200,7 +200,18 @@ export async function Footer() {
               </span>
             )}
           </p>
-          <div className="flex gap-4">
+          <span className="font-body text-xs text-primary-400 md:text-center">
+            {locale === 'fr' ? 'Créé par' : 'Created by'}{' '}
+            <a
+              href="https://genwork.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-accent-600"
+            >
+              gen|work
+            </a>
+          </span>
+          <div className="flex gap-4 md:justify-end">
             <Link
               href={'/privacy' as '/'}
               className="font-body text-xs text-primary-400 transition-colors hover:text-accent-600"
@@ -213,17 +224,6 @@ export async function Footer() {
             >
               {tFooter('accessibilityStatement')}
             </Link>
-            <span className="font-body text-xs text-primary-400">
-              {locale === 'fr' ? 'Créé par' : 'Created by'}{' '}
-              <a
-                href="https://genwork.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-accent-600"
-              >
-                gen|work
-              </a>
-            </span>
           </div>
         </div>
       </div>
