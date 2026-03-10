@@ -143,7 +143,8 @@ export default async function VisitPage() {
           const rawUrl = section.buttonUrl
           // Prepend locale for relative paths (e.g. "/contact" → "/fr/contact")
           const buttonUrl = rawUrl?.startsWith('/') ? `/${locale}${rawUrl}` : rawUrl
-          visibleIndex++
+          // Announcement is always light — force next section to be dark
+          if (visibleIndex % 2 === 0) visibleIndex++
           return (
             <section
               key={section._key}

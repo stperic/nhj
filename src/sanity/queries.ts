@@ -50,7 +50,7 @@ const SITE_SETTINGS_PROJECTION = `{
   announcementTextColor,
   navbarItems,
   mobileMenuBg,
-  homepageSections[] { _key, key, title_en, title_fr, subtitle_en, subtitle_fr },
+  homepageSections[] { _key, key, title_en, title_fr, subtitle_en, subtitle_fr, friendCardSize, partnerCardSize, auctionCardSize, volunteerCardSize },
   subscribeUrl_en,
   subscribeUrl_fr,
   socialLinks,

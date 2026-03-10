@@ -29,7 +29,7 @@ export async function TeamBoard({ members }: TeamBoardProps) {
                     src={urlFor(member.photo).width(320).height(320).url()}
                     alt={member.name}
                     fill
-                    className="object-cover"
+                    className="object-cover grayscale transition-all duration-500 hover:grayscale-0"
                     sizes="160px"
                   />
                 ) : (

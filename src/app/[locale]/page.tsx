@@ -118,7 +118,7 @@ function renderSection(
       return <PartnerShowcase key={key} partners={data.partners} titleOverride={titleOverride} />
     case 'getInvolved':
       return (
-        <InvolvementCards key={key} data={getInvolvedData} locale={locale} titleOverride={titleOverride} />
+        <InvolvementCards key={key} data={getInvolvedData} locale={locale} titleOverride={titleOverride} cardSizes={sectionConfig} />
       )
     case 'mediaHighlight':
       return data.edition?.galleryImages?.[0] ? (

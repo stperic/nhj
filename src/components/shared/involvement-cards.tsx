@@ -9,45 +9,56 @@ import { ExternalLinkIcon } from '@/components/icons'
 import { localizedField } from '@/lib/localize'
 import type { GetInvolvedPageData, SanityImage as SanityImageType } from '@/types/sanity'
 
+type CardSize = 'small' | 'medium' | 'large' | 'banner'
+
+interface CardSizeConfig {
+  friendCardSize?: CardSize
+  partnerCardSize?: CardSize
+  auctionCardSize?: CardSize
+  volunteerCardSize?: CardSize
+}
+
 interface InvolvementCardsProps {
   data: GetInvolvedPageData | null
   locale: 'en' | 'fr'
   titleOverride?: string
+  cardSizes?: CardSizeConfig
 }
 
-interface BentoCardProps {
+interface CardConfig {
+  key: string
   title: string
   desc: string
   ctaLabel?: string
   ctaUrl?: string
   sanityImage?: SanityImageType
-  fallbackImage?: string
   href: string
-  learnMore: string
-  locale: string
-  size: 'large' | 'small'
+  size: CardSize
   bgColor: string
-  index: number
+}
+
+const ASPECT_BY_SIZE: Record<CardSize, string> = {
+  small: 'aspect-[16/7]',
+  medium: 'aspect-[4/3]',
+  large: 'aspect-[4/3] md:aspect-auto md:h-full',
+  banner: 'aspect-[21/9] sm:aspect-[3/1]',
 }
 
 function BentoCard({
-  title,
-  desc,
-  ctaLabel,
-  ctaUrl,
-  sanityImage,
-  fallbackImage,
-  href,
+  card,
   learnMore,
   locale,
-  size,
-  bgColor,
   index,
-}: BentoCardProps) {
+}: {
+  card: CardConfig
+  learnMore: string
+  locale: string
+  index: number
+}) {
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: '-60px' })
-
-  const isLarge = size === 'large'
+  const isBanner = card.size === 'banner'
+  const isLargeText = card.size === 'large' || card.size === 'banner'
 
   return (
     <motion.div
@@ -55,80 +66,62 @@ function BentoCard({
       initial={{ opacity: 0, y: 40 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94], delay: index * 0.12 }}
-      className={`group relative overflow-hidden rounded-2xl ${bgColor} ${
-        isLarge ? 'md:col-span-1 md:row-span-2' : ''
-      }`}
+      className={`group relative overflow-hidden rounded-2xl ${card.bgColor} ${
+        card.size === 'large' ? 'md:col-span-1 md:row-span-2' : ''
+      } ${card.size === 'banner' ? 'md:col-span-2' : ''}`}
     >
-      {/* Background image */}
-      <div
-        className={`relative w-full overflow-hidden ${
-          isLarge ? 'aspect-[4/3] md:aspect-auto md:h-full' : 'aspect-[16/9]'
-        }`}
-      >
-        {sanityImage ? (
+      <div className={`relative w-full overflow-hidden ${ASPECT_BY_SIZE[card.size]}`}>
+        {card.sanityImage ? (
           <SanityImage
-            image={sanityImage}
-            alt={title}
+            image={card.sanityImage}
+            alt={card.title}
             fill
-            sizes={isLarge ? '(max-width: 768px) 100vw, 50vw' : '(max-width: 768px) 100vw, 25vw'}
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-        ) : fallbackImage ? (
-          <Image
-            src={fallbackImage}
-            alt={title}
-            fill
+            sizes={isBanner ? '100vw' : isLargeText ? '(max-width: 768px) 100vw, 50vw' : '(max-width: 768px) 100vw, 25vw'}
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
         ) : null}
 
-        {/* Gradient overlay — stronger at bottom for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+        <div className={`absolute inset-0 ${
+          isBanner
+            ? 'bg-gradient-to-r from-black/80 via-black/40 to-transparent'
+            : 'bg-gradient-to-t from-black/80 via-black/30 to-transparent'
+        }`} />
 
-        {/* Content overlay pinned to bottom */}
-        <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end p-5 sm:p-6 lg:p-7">
-          {/* Accent stripe */}
-          <div className="mb-3 h-0.5 w-10 rounded-full bg-accent-400" />
-
-          <h3
-            className={`font-heading mb-2 font-bold text-white ${
-              isLarge ? 'text-xl sm:text-2xl lg:text-3xl' : 'text-lg sm:text-xl'
-            }`}
-          >
-            {title}
-          </h3>
-
-          <p
-            className={`font-body mb-4 leading-relaxed text-white/80 ${
-              isLarge
-                ? 'line-clamp-4 text-sm sm:text-base'
-                : 'line-clamp-2 text-xs sm:text-sm'
-            }`}
-          >
-            {desc}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={`/${locale}${href}`}
-              className="group/link inline-flex items-center gap-1 text-sm font-semibold text-accent-300 transition-colors hover:text-accent-200"
-            >
-              {learnMore}
-              <span className="inline-block transition-transform group-hover/link:translate-x-1">
-                &rarr;
-              </span>
-            </a>
-            {ctaLabel && ctaUrl && (
+        <div className={`absolute inset-0 flex ${
+          isBanner ? 'items-center p-6 sm:p-8 lg:p-12' : 'flex-col justify-end p-5 sm:p-6 lg:p-7'
+        }`}>
+          <div className={isBanner ? 'max-w-lg' : ''}>
+            <div className="mb-3 h-0.5 w-10 rounded-full bg-accent-400" />
+            <h3 className={`font-heading mb-2 font-bold text-white ${
+              isLargeText ? 'text-xl sm:text-2xl lg:text-3xl' : 'text-lg sm:text-xl'
+            }`}>
+              {card.title}
+            </h3>
+            <p className={`font-body mb-4 leading-relaxed text-white/80 ${
+              isLargeText ? 'line-clamp-4 text-sm sm:text-base' : 'line-clamp-2 text-xs sm:text-sm'
+            }`}>
+              {card.desc}
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
               <a
-                href={ctaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-accent-500 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-400 sm:text-sm"
+                href={`/${locale}${card.href}`}
+                className="group/link inline-flex items-center gap-1 text-sm font-semibold text-accent-300 transition-colors hover:text-accent-200"
               >
-                {ctaLabel}
-                <ExternalLinkIcon className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                {learnMore}
+                <span className="inline-block transition-transform group-hover/link:translate-x-1">&rarr;</span>
               </a>
-            )}
+              {card.ctaLabel && card.ctaUrl && (
+                <a
+                  href={card.ctaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-accent-500 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-400 sm:text-sm"
+                >
+                  {card.ctaLabel}
+                  <ExternalLinkIcon className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -136,67 +129,91 @@ function BentoCard({
   )
 }
 
-export function InvolvementCards({ data, locale, titleOverride }: InvolvementCardsProps) {
+/**
+ * Build a CSS grid layout from card sizes.
+ * - "banner" cards get their own full-width row
+ * - "large" cards span 2 rows in the grid
+ * - "small" and "medium" cards fill single cells
+ */
+function buildGridLayout(cards: CardConfig[]) {
+  const banners: CardConfig[] = []
+  const gridCards: CardConfig[] = []
+
+  for (const card of cards) {
+    if (card.size === 'banner') {
+      banners.push(card)
+    } else {
+      gridCards.push(card)
+    }
+  }
+
+  // Count how many rows the grid needs
+  const largeCount = gridCards.filter((c) => c.size === 'large').length
+  const nonLargeCount = gridCards.length - largeCount
+  // Each large takes 2 rows, each pair of non-large takes 1 row
+  const gridRows = Math.max(largeCount * 2, Math.ceil(nonLargeCount / 1))
+
+  return { banners, gridCards, gridRows }
+}
+
+export function InvolvementCards({ data, locale, titleOverride, cardSizes }: InvolvementCardsProps) {
   const currentLocale = useLocale()
   const t = useTranslations('getInvolved')
 
   const lf = (field: string) => localizedField(data ?? {}, field, locale)
 
-  // Card config: first and last are "large" (tall), middle two are "small" (stacked)
-  const cards = [
+  const allCards: CardConfig[] = [
     {
-      titleKey: 'friendTitle' as const,
-      descKey: 'friendDesc' as const,
-      title: lf('friendTitle'),
-      desc: lf('friendDescription'),
+      key: 'friend',
+      title: lf('friendTitle') || t('friendTitle'),
+      desc: lf('friendDescription') || t('friendDesc'),
       ctaLabel: lf('friendCtaLabel'),
       ctaUrl: lf('friendCtaUrl'),
       sanityImage: data?.friendImage,
-      fallbackImage: undefined,
       href: '/get-involved#friends',
-      size: 'large' as const,
+      size: cardSizes?.friendCardSize || 'large',
       bgColor: 'bg-primary-900',
     },
     {
-      titleKey: 'partnerTitle' as const,
-      descKey: 'partnerDesc' as const,
-      title: lf('partnerTitle'),
-      desc: lf('partnerDescription'),
+      key: 'partner',
+      title: lf('partnerTitle') || t('partnerTitle'),
+      desc: lf('partnerDescription') || t('partnerDesc'),
       ctaLabel: lf('partnerCtaLabel'),
       ctaUrl: lf('partnerCtaUrl'),
       sanityImage: data?.partnerImage,
-      fallbackImage: undefined,
       href: '/get-involved#partners',
-      size: 'small' as const,
+      size: cardSizes?.partnerCardSize || 'small',
       bgColor: 'bg-primary-800',
     },
     {
-      titleKey: 'auctionTitle' as const,
-      descKey: 'auctionDesc' as const,
-      title: lf('auctionTitle'),
-      desc: lf('auctionDescription'),
+      key: 'auction',
+      title: lf('auctionTitle') || t('auctionTitle'),
+      desc: lf('auctionDescription') || t('auctionDesc'),
       ctaLabel: lf('auctionCtaLabel'),
       ctaUrl: lf('auctionCtaUrl'),
       sanityImage: data?.auctionImage,
-      fallbackImage: undefined,
       href: '/get-involved#auction',
-      size: 'small' as const,
+      size: cardSizes?.auctionCardSize || 'small',
       bgColor: 'bg-primary-800',
     },
     {
-      titleKey: 'volunteerTitle' as const,
-      descKey: 'volunteerDesc' as const,
-      title: lf('volunteerTitle'),
-      desc: lf('volunteerDescription'),
+      key: 'volunteer',
+      title: lf('volunteerTitle') || t('volunteerTitle'),
+      desc: lf('volunteerDescription') || t('volunteerDesc'),
       ctaLabel: lf('volunteerCtaLabel'),
       ctaUrl: lf('volunteerCtaUrl'),
       sanityImage: data?.volunteerImage,
-      fallbackImage: undefined,
       href: '/get-involved#volunteer',
-      size: 'large' as const,
+      size: cardSizes?.volunteerCardSize || 'banner',
       bgColor: 'bg-primary-900',
     },
   ]
+
+  const { banners, gridCards } = buildGridLayout(allCards)
+
+  // Determine grid row count based on large cards
+  const hasLarge = gridCards.some((c) => c.size === 'large')
+  const gridRowClass = hasLarge ? 'md:grid-rows-2' : ''
 
   return (
     <section className="px-4 py-10 sm:px-6 md:py-14 lg:px-8">
@@ -211,119 +228,21 @@ export function InvolvementCards({ data, locale, titleOverride }: InvolvementCar
           {titleOverride || t('sectionTitle')}
         </motion.h2>
 
-        {/* Bento grid: 2 columns on desktop
-            Left col: large card (row-span-2)
-            Right col: 2 small cards stacked
-            Then flipped: right col large, left col 2 small — but we do it as one grid */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:grid-rows-2 md:gap-5">
-          {/* Top-left: large "Friends" card spanning 2 rows */}
-          <BentoCard
-            title={cards[0].title || t(cards[0].titleKey)}
-            desc={cards[0].desc || t(cards[0].descKey)}
-            ctaLabel={cards[0].ctaLabel}
-            ctaUrl={cards[0].ctaUrl}
-            sanityImage={cards[0].sanityImage}
-            fallbackImage={cards[0].fallbackImage}
-            href={cards[0].href}
-            learnMore={t('learnMore')}
-            locale={currentLocale}
-            size="large"
-            bgColor={cards[0].bgColor}
-            index={0}
-          />
-          {/* Top-right: small "Partners" card */}
-          <BentoCard
-            title={cards[1].title || t(cards[1].titleKey)}
-            desc={cards[1].desc || t(cards[1].descKey)}
-            ctaLabel={cards[1].ctaLabel}
-            ctaUrl={cards[1].ctaUrl}
-            sanityImage={cards[1].sanityImage}
-            fallbackImage={cards[1].fallbackImage}
-            href={cards[1].href}
-            learnMore={t('learnMore')}
-            locale={currentLocale}
-            size="small"
-            bgColor={cards[1].bgColor}
-            index={1}
-          />
-          {/* Bottom-right: small "Auction" card */}
-          <BentoCard
-            title={cards[2].title || t(cards[2].titleKey)}
-            desc={cards[2].desc || t(cards[2].descKey)}
-            ctaLabel={cards[2].ctaLabel}
-            ctaUrl={cards[2].ctaUrl}
-            sanityImage={cards[2].sanityImage}
-            fallbackImage={cards[2].fallbackImage}
-            href={cards[2].href}
-            learnMore={t('learnMore')}
-            locale={currentLocale}
-            size="small"
-            bgColor={cards[2].bgColor}
-            index={2}
-          />
-        </div>
-
-        {/* Second row: Volunteer as a full-width banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="group relative mt-4 overflow-hidden rounded-2xl bg-primary-900 md:mt-5"
-        >
-          <div className="relative aspect-[16/9] w-full overflow-hidden sm:aspect-[21/9]">
-            {cards[3].sanityImage ? (
-              <SanityImage
-                image={cards[3].sanityImage}
-                alt={cards[3].title || t(cards[3].titleKey)}
-                fill
-                sizes="100vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-            ) : cards[3].fallbackImage ? (
-              <Image
-                src={cards[3].fallbackImage}
-                alt={cards[3].title || t(cards[3].titleKey)}
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-            ) : null}
-            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
-            <div className="absolute inset-0 flex items-center p-6 sm:p-8 lg:p-12">
-              <div className="max-w-lg">
-                <div className="mb-3 h-0.5 w-10 rounded-full bg-accent-400" />
-                <h3 className="font-heading mb-2 text-xl font-bold text-white sm:text-2xl lg:text-3xl">
-                  {cards[3].title || t(cards[3].titleKey)}
-                </h3>
-                <p className="font-body mb-5 line-clamp-3 text-sm leading-relaxed text-white/80 sm:text-base">
-                  {cards[3].desc || t(cards[3].descKey)}
-                </p>
-                <div className="flex flex-wrap items-center gap-3">
-                  <a
-                    href={`/${currentLocale}${cards[3].href}`}
-                    className="group/link inline-flex items-center gap-1 text-sm font-semibold text-accent-300 transition-colors hover:text-accent-200"
-                  >
-                    {t('learnMore')}
-                    <span className="inline-block transition-transform group-hover/link:translate-x-1">
-                      &rarr;
-                    </span>
-                  </a>
-                  {cards[3].ctaLabel && cards[3].ctaUrl && (
-                    <a
-                      href={cards[3].ctaUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-accent-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-400"
-                    >
-                      {cards[3].ctaLabel}
-                      <ExternalLinkIcon />
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
+        {/* Grid cards (small, medium, large) */}
+        {gridCards.length > 0 && (
+          <div className={`grid grid-cols-1 gap-4 md:grid-cols-2 ${gridRowClass} md:gap-5`}>
+            {gridCards.map((card, i) => (
+              <BentoCard key={card.key} card={card} learnMore={t('learnMore')} locale={currentLocale} index={i} />
+            ))}
           </div>
-        </motion.div>
+        )}
+
+        {/* Banner cards (full width) */}
+        {banners.map((card, i) => (
+          <div key={card.key} className={gridCards.length > 0 || i > 0 ? 'mt-4 md:mt-5' : ''}>
+            <BentoCard card={card} learnMore={t('learnMore')} locale={currentLocale} index={gridCards.length + i} />
+          </div>
+        ))}
       </div>
     </section>
   )

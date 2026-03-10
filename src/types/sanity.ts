@@ -57,6 +57,10 @@ export interface HomepageSection {
   title_fr?: string
   subtitle_en?: string
   subtitle_fr?: string
+  friendCardSize?: 'small' | 'medium' | 'large' | 'banner'
+  partnerCardSize?: 'small' | 'medium' | 'large' | 'banner'
+  auctionCardSize?: 'small' | 'medium' | 'large' | 'banner'
+  volunteerCardSize?: 'small' | 'medium' | 'large' | 'banner'
 }
 
 export interface SiteSettings {

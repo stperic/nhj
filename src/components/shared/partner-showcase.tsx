@@ -14,24 +14,24 @@ const TIER_ORDER: PartnerTier[] = ['principal', 'public', 'business', 'community
 
 const TIER_LOGO_STYLES: Record<Exclude<PartnerTier, 'individual'>, { height: string; wrapper: string; card: string }> = {
   principal: {
-    height: 'h-20 sm:h-28',
-    wrapper: 'min-w-[10rem]',
-    card: 'px-12 py-8',
+    height: 'h-16 sm:h-22',
+    wrapper: 'min-w-[8rem]',
+    card: 'px-10 py-6',
   },
   public: {
-    height: 'h-14 sm:h-18',
-    wrapper: 'min-w-[7rem]',
-    card: 'px-8 py-5',
+    height: 'h-14 sm:h-16',
+    wrapper: 'min-w-[6rem]',
+    card: 'px-6 py-4',
   },
   business: {
-    height: 'h-12 sm:h-14',
+    height: 'h-14 sm:h-16',
     wrapper: 'min-w-[6rem]',
     card: 'px-6 py-4',
   },
   community: {
-    height: 'h-10 sm:h-12',
-    wrapper: 'min-w-[5rem]',
-    card: 'px-5 py-3',
+    height: 'h-14 sm:h-16',
+    wrapper: 'min-w-[6rem]',
+    card: 'px-6 py-4',
   },
 }
 
