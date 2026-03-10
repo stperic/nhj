@@ -1,6 +1,7 @@
 'use client'
 
 import { useLocale, useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
 import { SanityImage } from '@/components/shared/sanity-image'
 import { SectionHeading } from '@/components/shared/section-heading'
 import { Container } from '@/components/ui/container'
@@ -122,10 +123,12 @@ function LevelLegend({ levels, t }: { levels: Level[]; t: (key: string) => strin
 interface PartnerShowcaseProps {
   partners: Partner[]
   titleOverride?: string
+  description?: string
 }
 
-export function PartnerShowcase({ partners, titleOverride }: PartnerShowcaseProps) {
+export function PartnerShowcase({ partners, titleOverride, description }: PartnerShowcaseProps) {
   const t = useTranslations('partners')
+  const tButtons = useTranslations('buttons')
   const locale = useLocale() as 'en' | 'fr'
 
   const levelGroups = LEVEL_ORDER
@@ -173,6 +176,18 @@ export function PartnerShowcase({ partners, titleOverride }: PartnerShowcaseProp
 
         {activeLevels.length > 1 && (
           <LevelLegend levels={activeLevels} t={t} />
+        )}
+
+        {description && (
+          <div className="mt-10 text-center">
+            <p className="mx-auto max-w-2xl text-primary-600">{description}</p>
+            <Link
+              href={'/partners' as '/'}
+              className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-accent-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-400"
+            >
+              {tButtons('learnMore')}
+            </Link>
+          </div>
         )}
       </Container>
     </section>

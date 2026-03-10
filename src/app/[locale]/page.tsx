@@ -14,6 +14,7 @@ import { ArtistSlider } from '@/components/program/artist-slider'
 import { BookedArtists } from '@/components/homepage/booked-artists'
 import { ProgramCta } from '@/components/homepage/program-cta'
 import { groupEventsByDay, extractUniqueArtists } from '@/lib/group-events'
+import { localizedField } from '@/lib/localize'
 import { createMetadata } from '@/lib/metadata'
 import { getFestivalJsonLd, getOrganizationJsonLd } from '@/lib/structured-data'
 import type { PortableTextBlock } from '@portabletext/types'
@@ -114,8 +115,19 @@ function renderSection(
       return aboutContent ? (
         <AboutSnippet key={key} content={aboutContent} locale={locale} titleOverride={titleOverride} />
       ) : null
-    case 'partners':
-      return <PartnerShowcase key={key} partners={data.partners} titleOverride={titleOverride} />
+    case 'partners': {
+      const partnerDescription = getInvolvedData
+        ? localizedField(getInvolvedData, 'partnerDescription', locale)
+        : undefined
+      return (
+        <PartnerShowcase
+          key={key}
+          partners={data.partners}
+          titleOverride={titleOverride}
+          description={partnerDescription || undefined}
+        />
+      )
+    }
     case 'getInvolved':
       return (
         <InvolvementCards key={key} data={getInvolvedData} locale={locale} titleOverride={titleOverride} cardSizes={sectionConfig} />
