@@ -27,6 +27,7 @@
     "learnMore": "Learn More",
     "readMore": "Read More",
     "seeAll": "See All",
+    "back": "Back",
     "backToHome": "Back to Home",
     "downloadMediaKit": "Download Media Kit"
   },
@@ -130,7 +131,8 @@
     "heroTitle": "News",
     "heroSubtitle": "The latest festival updates",
     "noArticles": "No news at the moment. Check back soon!",
-    "loadMore": "Load More"
+    "loadMore": "Load More",
+    "publishedOn": "Published on {date}"
   },
   "program": {
     "heroTitle": "Program",

@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import { Container } from '@/components/ui/container'
 import { SanityImage } from '@/components/shared/sanity-image'
 import { PortableText } from '@/components/shared/portable-text'
+import { BackButton } from '@/components/shared/back-button'
 import { ExternalLinkIcon } from '@/components/icons'
 import { formatLongDate } from '@/lib/format-date'
 import { getNewsArticleBySlug } from '@/sanity/fetchers'
@@ -36,6 +37,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function NewsArticlePage({ params }: Props) {
   const { locale, slug } = await params
   const t = await getTranslations('buttons')
+  const tNews = await getTranslations('news')
   const article = await getNewsArticleBySlug(slug)
 
   if (!article) notFound()
@@ -62,13 +64,8 @@ export default async function NewsArticlePage({ params }: Props) {
               priority
             />
             <div className="absolute inset-0 bg-gradient-to-t from-primary-900/80 via-primary-900/40 to-transparent" />
-            <div className="absolute inset-0 flex flex-col items-center justify-end pb-12 pt-20 text-center text-white">
-              {date && (
-                <time className="mb-3 text-sm text-white/70" dateTime={article.publishedAt}>
-                  {date}
-                </time>
-              )}
-              <h1 className="font-heading px-4 text-3xl font-bold md:text-4xl lg:text-5xl">
+            <div className="absolute inset-0 flex flex-col items-center justify-center pt-20 text-center text-white">
+              <h1 className="font-heading px-4 text-4xl font-bold md:text-5xl lg:text-6xl">
                 {title}
               </h1>
             </div>
@@ -78,12 +75,7 @@ export default async function NewsArticlePage({ params }: Props) {
         <Container className="py-12">
           {!article.coverImage && (
             <div className="mb-8 pt-24">
-              {date && (
-                <time className="text-sm text-primary-500" dateTime={article.publishedAt}>
-                  {date}
-                </time>
-              )}
-              <h1 className="font-heading mt-2 text-3xl font-bold text-primary-800 md:text-4xl lg:text-5xl">
+              <h1 className="font-heading text-3xl font-bold text-primary-800 md:text-4xl lg:text-5xl">
                 {title}
               </h1>
             </div>
@@ -105,15 +97,16 @@ export default async function NewsArticlePage({ params }: Props) {
                 </a>
               </div>
             )}
+
+            {date && (
+              <p className="mt-8 text-sm italic text-primary-400">
+                {tNews('publishedOn', { date })}
+              </p>
+            )}
           </article>
 
           <div className="mt-12 text-center">
-            <a
-              href={`/${locale}/news`}
-              className="text-sm font-medium text-accent-600 hover:text-accent-700"
-            >
-              ← {t('seeAll')}
-            </a>
+            <BackButton fallbackHref={`/${locale}/news`} />
           </div>
         </Container>
     </>

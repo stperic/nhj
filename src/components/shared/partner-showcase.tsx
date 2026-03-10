@@ -65,6 +65,7 @@ function PartnerCard({ partner, locale }: { partner: Partner; locale: 'en' | 'fr
       )}
     >
       <div className={cn('absolute left-0 top-0 h-full w-1 rounded-l-xl', colors.accent)} />
+      <div className={cn('absolute right-0 top-0 h-full w-1 rounded-r-xl', colors.accent)} />
       {partner.logo ? (
         <div className={cn('relative flex items-center justify-center', styles.height, styles.wrapper)}>
           <SanityImage
