@@ -1,9 +1,11 @@
 'use client'
 
+import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { ExternalLinkIcon } from '@/components/icons'
 import { formatDayLabel, formatTime } from '@/lib/format-date'
 import { localizedField } from '@/lib/localize'
+import { artistHref, venueHref } from '@/lib/routes'
 import type { ProgramDay } from '@/types/sanity'
 
 interface DayScheduleProps {
@@ -37,7 +39,8 @@ export function DaySchedule({ days, timezone }: DayScheduleProps) {
                 const venueName = event.venue
                   ? localizedField(event.venue, 'name', locale)
                   : undefined
-                const artistName = event.artists?.[0]?.name
+                const artist = event.artists?.[0]
+                const artistName = artist?.name
                 const ticketUrl = localizedField(event, 'ticketUrl', locale)
                 const ticketLabel = localizedField(event, 'ticketLabel', locale) || t('buyTickets')
                 const isSoldOut = event.ticketStatus === 'soldOut'
@@ -76,15 +79,15 @@ export function DaySchedule({ days, timezone }: DayScheduleProps) {
                           )}
                         </div>
                       </div>
-                      {artistName && (
-                        <p className="mt-1 text-sm text-primary-600">
+                      {artist && (
+                        <Link href={artistHref(artist, locale)} className="mt-1 block text-sm text-primary-600 hover:text-accent-600 transition-colors">
                           {artistName}
-                        </p>
+                        </Link>
                       )}
-                      {venueName && (
-                        <p className="text-xs text-primary-400">
+                      {venueName && event.venue && (
+                        <Link href={venueHref(event.venue, locale)} className="block text-xs text-primary-400 hover:text-accent-600 transition-colors">
                           {venueName}
-                        </p>
+                        </Link>
                       )}
                       {ticketUrl && !isSoldOut && (
                         <a

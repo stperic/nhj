@@ -50,6 +50,15 @@ export interface HeroButton {
   textColor?: string
 }
 
+export interface HomepageSection {
+  _key: string
+  key: string
+  title_en?: string
+  title_fr?: string
+  subtitle_en?: string
+  subtitle_fr?: string
+}
+
 export interface SiteSettings {
   _id: string
   timezone?: string
@@ -72,7 +81,7 @@ export interface SiteSettings {
   announcementTextColor?: string
   navbarItems?: { _key: string; key: string }[]
   mobileMenuBg?: SanityImage
-  homepageSections?: { _key: string; key: string }[]
+  homepageSections?: HomepageSection[]
   socialLinks?: {
     facebook?: string
     instagram?: string
@@ -105,6 +114,7 @@ export interface Artist {
   _id: string
   name: string
   slug: { current: string }
+  booked?: boolean
   featured?: boolean
   bio_en?: PortableTextBlock[]
   bio_fr?: PortableTextBlock[]
@@ -155,8 +165,8 @@ export interface Event {
   ticketUrl_fr?: string
   cancelled?: boolean
   ticketStatus?: 'available' | 'soldOutSoon' | 'soldOut'
-  venue?: Pick<Venue, 'name_en' | 'name_fr'>
-  artists?: Pick<Artist, 'name' | 'slug' | 'photo'>[]
+  venue?: Pick<Venue, '_id' | 'name_en' | 'name_fr' | 'slug'>
+  artists?: Pick<Artist, '_id' | 'name' | 'slug' | 'photo'>[]
 }
 
 // Event with dereferenced venue + artists (used on program page & homepage)
@@ -176,7 +186,7 @@ export interface ProgramEvent {
   cancelled?: boolean
   ticketStatus?: 'available' | 'soldOutSoon' | 'soldOut'
   coverImage?: SanityImage
-  venue?: { name_en: string; name_fr: string }
+  venue?: { _id: string; name_en: string; name_fr: string; slug?: { current: string } }
   artists?: Pick<Artist, '_id' | 'name' | 'slug' | 'photo' | 'genre_en' | 'genre_fr' | 'featured'>[]
 }
 
@@ -204,6 +214,26 @@ export interface EventDetail {
   ticketStatus?: 'available' | 'soldOutSoon' | 'soldOut'
   venue?: Venue
   artists?: Artist[]
+}
+
+export interface VenueDetail extends Venue {
+  events: ProgramEvent[]
+}
+
+export interface VenueListItem extends Venue {
+  eventCount: number
+}
+
+export interface ArtistListItem {
+  _id: string
+  name: string
+  slug: { current: string }
+  photo?: SanityImage
+  photoAlign?: string
+  genre_en?: string
+  genre_fr?: string
+  featured?: boolean
+  eventCount: number
 }
 
 export interface ProgramDay {
@@ -360,6 +390,19 @@ export interface TeamPageData {
   bottomImages?: GalleryImage[]
 }
 
+export interface VisitPageSection {
+  _key: string
+  key: string
+  title_en?: string
+  title_fr?: string
+  content_en?: PortableTextBlock[]
+  content_fr?: PortableTextBlock[]
+  showListings?: boolean
+  buttonLabel_en?: string
+  buttonLabel_fr?: string
+  buttonUrl?: string
+}
+
 export interface VisitPageData {
   _id: string
   heroImage?: SanityImage
@@ -369,20 +412,7 @@ export interface VisitPageData {
   heroSubtitle_en?: string
   heroSubtitle_fr?: string
   mapEmbedUrl?: string
-  gettingThere_fr?: PortableTextBlock[]
-  gettingThere_en?: PortableTextBlock[]
-  whereToStay_fr?: PortableTextBlock[]
-  whereToStay_en?: PortableTextBlock[]
-  whereToEat_fr?: PortableTextBlock[]
-  whereToEat_en?: PortableTextBlock[]
-  whereToShop_fr?: PortableTextBlock[]
-  whereToShop_en?: PortableTextBlock[]
-  thingsToDo_fr?: PortableTextBlock[]
-  thingsToDo_en?: PortableTextBlock[]
-  showLodging?: boolean
-  showDining?: boolean
-  showShopping?: boolean
-  showActivities?: boolean
+  visitPageSections?: VisitPageSection[]
 }
 
 export interface VisitPageResult {
@@ -558,12 +588,23 @@ export interface ArchiveEditionData {
 }
 
 // Aggregated homepage data type
+export interface BookedArtist {
+  _id: string
+  name: string
+  slug: { current: string }
+  photo?: SanityImage
+  genre_en?: string
+  genre_fr?: string
+  featured?: boolean
+}
+
 export interface HomepageData {
   testDateTime?: string
   edition: Edition | null
   editionId: string | null
   featuredEvents: Event[]
   allEvents: ProgramEvent[]
+  bookedArtists: BookedArtist[]
   latestNews: NewsArticle[]
   partners: Partner[]
   siteSettings: SiteSettings | null

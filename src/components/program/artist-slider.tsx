@@ -10,18 +10,21 @@ import type { SliderArtist } from '@/lib/group-events'
 
 interface ArtistSliderProps {
   artists: SliderArtist[]
+  titleOverride?: string
 }
 
-export function ArtistSlider({ artists }: ArtistSliderProps) {
+export function ArtistSlider({ artists, titleOverride }: ArtistSliderProps) {
   const t = useTranslations('program')
   const locale = useLocale() as 'en' | 'fr'
 
   if (artists.length === 0) return null
 
+  const title = titleOverride || t('featuredArtists')
+
   return (
     <section className="py-10 md:py-14">
       <h2 className="mb-10 text-center font-heading text-3xl text-primary-800 md:text-4xl">
-        {t('featuredArtists')}
+        {title}
       </h2>
 
       <div
@@ -35,7 +38,7 @@ export function ArtistSlider({ artists }: ArtistSliderProps) {
           '[&::-webkit-scrollbar-thumb]:bg-primary-300/60'
         )}
         role="list"
-        aria-label={t('featuredArtists')}
+        aria-label={title}
       >
         {artists.map((artist) => (
           <Link

@@ -11,12 +11,14 @@ import { cn } from '@/lib/utils'
 
 interface FeaturedEventsProps {
   events: Event[]
+  titleOverride?: string
 }
 
-export function FeaturedEvents({ events }: FeaturedEventsProps) {
+export function FeaturedEvents({ events, titleOverride }: FeaturedEventsProps) {
   const t = useTranslations('sections')
   const tBtn = useTranslations('buttons')
   const scrollRef = useRef<HTMLDivElement>(null)
+  const title = titleOverride || t('featuredEvents')
 
   if (!events || events.length === 0) return null
 
@@ -24,7 +26,7 @@ export function FeaturedEvents({ events }: FeaturedEventsProps) {
     <section className="py-10 md:py-14" aria-labelledby="featured-events-heading">
       <Container>
         <SectionHeading
-          title={t('featuredEvents')}
+          title={title}
         />
       </Container>
 
@@ -44,7 +46,7 @@ export function FeaturedEvents({ events }: FeaturedEventsProps) {
           '[&::-webkit-scrollbar-thumb]:bg-primary-300/60'
         )}
         role="list"
-        aria-label={t('featuredEvents')}
+        aria-label={title}
       >
         {events.map((event) => (
           <div

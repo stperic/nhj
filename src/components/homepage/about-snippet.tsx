@@ -7,12 +7,15 @@ import type { PortableTextBlock } from '@portabletext/types'
 interface AboutSnippetProps {
   content: PortableTextBlock[] | null
   locale: string
+  titleOverride?: string
 }
 
-export async function AboutSnippet({ content, locale }: AboutSnippetProps) {
+export async function AboutSnippet({ content, locale, titleOverride }: AboutSnippetProps) {
   const t = await getTranslations('buttons')
 
   if (!content) return null
+
+  const title = titleOverride || (locale === 'fr' ? 'À propos du festival' : 'About the Festival')
 
   return (
     <section
@@ -27,9 +30,7 @@ export async function AboutSnippet({ content, locale }: AboutSnippetProps) {
               id="about-heading"
               className="font-heading text-3xl text-primary-800 md:text-4xl lg:text-5xl mb-6"
             >
-              {locale === 'fr'
-                ? 'À propos du festival'
-                : 'About the Festival'}
+              {title}
             </h2>
 
             <div className="prose-like max-w-none">

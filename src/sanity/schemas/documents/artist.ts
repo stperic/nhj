@@ -8,6 +8,13 @@ export default defineType({
   type: 'document',
   fields: [
     defineField({
+      name: 'booked',
+      title: 'Booked',
+      description: 'Booked artists appear on the homepage in the "Artists confirmed" section, even before the full program is live.',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
       name: 'featured',
       title: 'Featured',
       description: 'Featured artists appear first in the artist slider',

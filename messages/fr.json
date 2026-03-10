@@ -45,6 +45,8 @@
     "featuredEvents": "Événements en vedette",
     "showcaseNews": "À la une",
     "latestNews": "Dernières nouvelles",
+    "bookedArtistsTitle": "Artistes confirmés pour {year}",
+    "bookedArtistsSubtitle": "Programmation complète à venir. Restez à l'affût!",
     "newsletter": "Restez informé",
     "newsletterSubtitle": "Recevez les dernières nouvelles du festival directement dans votre boîte courriel."
   },
@@ -105,10 +107,11 @@
     "heroSubtitle": "Tout ce que vous devez savoir",
     "mapTitle": "Nous trouver",
     "gettingThereTitle": "S'y rendre",
-    "whereToStayTitle": "Où dormir",
-    "whereToEatTitle": "Où manger",
-    "whereToShopTitle": "Où magasiner",
-    "thingsToDoTitle": "Quoi faire"
+    "whereToStayTitle": "Hébergement",
+    "whereToEatTitle": "Restaurants",
+    "whereToShopTitle": "Boutiques et services",
+    "thingsToDoTitle": "Quoi faire",
+    "announcementTitle": "Annonce"
   },
   "mediaKit": {
     "heroTitle": "Kit média",
@@ -154,7 +157,14 @@
     "eventCancelled": "Cet événement a été annulé",
     "allDays": "Tous les jours",
     "upcomingEvents": "Spectacles",
-    "backToArtists": "Retour à la programmation"
+    "backToArtists": "Retour à la programmation",
+    "allArtists": "Artistes",
+    "allVenues": "Lieux",
+    "eventsAtVenue": "Événements à ce lieu",
+    "backToVenues": "Retour aux lieux",
+    "noVenues": "Aucun lieu disponible pour le moment.",
+    "noArtists": "Aucun artiste disponible pour le moment.",
+    "eventsCount": "{count} événements"
   },
   "contact": {
     "heroTitle": "Nous joindre",

@@ -343,6 +343,7 @@ export default defineType({
                   { title: 'Featured News', value: 'showcaseNews' },
                   { title: 'Latest News', value: 'latestNews' },
                   { title: 'Countdown', value: 'countdown' },
+                  { title: 'Booked Artists', value: 'bookedArtists' },
                   { title: 'Artists', value: 'artists' },
                   { title: 'Program', value: 'program' },
                   { title: 'Featured Events', value: 'featuredEvents' },
@@ -355,14 +356,39 @@ export default defineType({
               },
               validation: (Rule) => Rule.required(),
             }),
+            defineField({
+              name: 'title_en',
+              title: 'Title Override (English)',
+              type: 'string',
+              description: 'Leave empty to use the default translation.',
+            }),
+            defineField({
+              name: 'title_fr',
+              title: 'Title Override (French)',
+              type: 'string',
+              description: 'Leave empty to use the default translation.',
+            }),
+            defineField({
+              name: 'subtitle_en',
+              title: 'Subtitle Override (English)',
+              type: 'string',
+              description: 'Leave empty to use the default (if any).',
+            }),
+            defineField({
+              name: 'subtitle_fr',
+              title: 'Subtitle Override (French)',
+              type: 'string',
+              description: 'Leave empty to use the default (if any).',
+            }),
           ],
           preview: {
-            select: { key: 'key' },
+            select: { key: 'key', title_en: 'title_en' },
             prepare(selection) {
               const labels: Record<string, string> = {
                 showcaseNews: 'Featured News',
                 latestNews: 'Latest News',
                 countdown: 'Countdown',
+                bookedArtists: 'Booked Artists',
                 artists: 'Artists',
                 program: 'Program',
                 featuredEvents: 'Featured Events',
@@ -372,7 +398,9 @@ export default defineType({
                 mediaHighlight: 'Media Highlight',
                 newsletter: 'Newsletter',
               }
-              return { title: labels[selection.key as string] || (selection.key as string) }
+              const label = labels[selection.key as string] || (selection.key as string)
+              const custom = selection.title_en ? ` → "${selection.title_en}"` : ''
+              return { title: `${label}${custom}` }
             },
           },
         },

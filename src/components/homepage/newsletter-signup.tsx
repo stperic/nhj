@@ -7,9 +7,11 @@ import { openSubscribePopup } from '@/lib/zeffy'
 
 interface NewsletterSignupProps {
   subscribeUrl?: string
+  titleOverride?: string
+  subtitleOverride?: string
 }
 
-export function NewsletterSignup({ subscribeUrl }: NewsletterSignupProps) {
+export function NewsletterSignup({ subscribeUrl, titleOverride, subtitleOverride }: NewsletterSignupProps) {
   const t = useTranslations('sections')
   const tFooter = useTranslations('footer')
 
@@ -21,8 +23,8 @@ export function NewsletterSignup({ subscribeUrl }: NewsletterSignupProps) {
       <Container>
         <div className="mx-auto max-w-2xl text-center">
           <SectionHeading
-            title={t('newsletter')}
-            subtitle={t('newsletterSubtitle')}
+            title={titleOverride || t('newsletter')}
+            subtitle={subtitleOverride || t('newsletterSubtitle')}
             className="[&_h2]:text-surface [&_p]:text-primary-200"
           />
 

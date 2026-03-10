@@ -7,9 +7,10 @@ import type { NewsArticle } from '@/types/sanity'
 
 interface LatestNewsProps {
   articles: NewsArticle[]
+  titleOverride?: string
 }
 
-export async function LatestNews({ articles }: LatestNewsProps) {
+export async function LatestNews({ articles, titleOverride }: LatestNewsProps) {
   const t = await getTranslations('sections')
   const tBtn = await getTranslations('buttons')
 
@@ -21,7 +22,7 @@ export async function LatestNews({ articles }: LatestNewsProps) {
   return (
     <section className="py-10 md:py-14" aria-labelledby="latest-news-heading">
       <Container>
-        <SectionHeading title={t('latestNews')} />
+        <SectionHeading title={titleOverride || t('latestNews')} />
 
         {hasFeatured ? (
           <div className="space-y-6">

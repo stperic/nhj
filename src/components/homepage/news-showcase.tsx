@@ -7,10 +7,12 @@ import type { NewsArticle } from '@/types/sanity'
 
 interface NewsShowcaseProps {
   articles: NewsArticle[]
+  titleOverride?: string
 }
 
-export async function NewsShowcase({ articles }: NewsShowcaseProps) {
+export async function NewsShowcase({ articles, titleOverride }: NewsShowcaseProps) {
   const t = await getTranslations('sections')
+  const title = titleOverride || t('showcaseNews')
 
   if (!articles || articles.length === 0) return null
 
@@ -23,7 +25,7 @@ export async function NewsShowcase({ articles }: NewsShowcaseProps) {
     return (
       <section className="py-10 md:py-14" aria-labelledby="showcase-news-heading">
         <Container>
-          <SectionHeading title={t('showcaseNews')} />
+          <SectionHeading title={title} />
           <div className="space-y-6">
             {featuredArticles.map((article) => (
               <NewsCard key={article._id} article={article} featured />
@@ -47,7 +49,7 @@ export async function NewsShowcase({ articles }: NewsShowcaseProps) {
   return (
     <section className="py-10 md:py-14" aria-labelledby="showcase-news-heading">
       <Container>
-        <SectionHeading title={t('showcaseNews')} />
+        <SectionHeading title={title} />
         <div className={cn(
           'grid grid-cols-1 gap-6 sm:grid-cols-2',
           articles.length >= 3 ? 'lg:grid-cols-3' : 'lg:max-w-3xl lg:mx-auto'

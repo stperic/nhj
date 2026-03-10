@@ -12,6 +12,7 @@ import type { GetInvolvedPageData, SanityImage as SanityImageType } from '@/type
 interface InvolvementCardsProps {
   data: GetInvolvedPageData | null
   locale: 'en' | 'fr'
+  titleOverride?: string
 }
 
 interface BentoCardProps {
@@ -135,7 +136,7 @@ function BentoCard({
   )
 }
 
-export function InvolvementCards({ data, locale }: InvolvementCardsProps) {
+export function InvolvementCards({ data, locale, titleOverride }: InvolvementCardsProps) {
   const currentLocale = useLocale()
   const t = useTranslations('getInvolved')
 
@@ -207,7 +208,7 @@ export function InvolvementCards({ data, locale }: InvolvementCardsProps) {
           transition={{ duration: 0.6 }}
           className="font-heading mb-12 text-center text-3xl text-primary-800 md:mb-16 md:text-4xl lg:text-5xl"
         >
-          {t('sectionTitle')}
+          {titleOverride || t('sectionTitle')}
         </motion.h2>
 
         {/* Bento grid: 2 columns on desktop

@@ -11,12 +11,13 @@ import { PartnerShowcase } from '@/components/shared/partner-showcase'
 import { NewsletterSignup } from '@/components/homepage/newsletter-signup'
 import { NewsShowcase } from '@/components/homepage/news-showcase'
 import { ArtistSlider } from '@/components/program/artist-slider'
+import { BookedArtists } from '@/components/homepage/booked-artists'
 import { ProgramCta } from '@/components/homepage/program-cta'
 import { groupEventsByDay, extractUniqueArtists } from '@/lib/group-events'
 import { createMetadata } from '@/lib/metadata'
 import { getFestivalJsonLd, getOrganizationJsonLd } from '@/lib/structured-data'
 import type { PortableTextBlock } from '@portabletext/types'
-import type { HomepageData, GetInvolvedPageData, NewsArticle } from '@/types/sanity'
+import type { HomepageData, GetInvolvedPageData, NewsArticle, HomepageSection } from '@/types/sanity'
 
 const DEFAULT_SECTIONS = [
   'showcaseNews',
@@ -60,17 +61,20 @@ function renderSection(
   getInvolvedData: GetInvolvedPageData | null,
   showcaseArticles: NewsArticle[],
   aboutContent: PortableTextBlock[] | null | undefined,
+  sectionConfig?: HomepageSection,
 ) {
   const tz = data.siteSettings?.timezone || DEFAULT_TZ
+  const titleOverride = locale === 'fr' ? sectionConfig?.title_fr : sectionConfig?.title_en
+  const subtitleOverride = locale === 'fr' ? sectionConfig?.subtitle_fr : sectionConfig?.subtitle_en
 
   switch (key) {
     case 'showcaseNews':
       return showcaseArticles.length > 0 ? (
-        <NewsShowcase key={key} articles={showcaseArticles} />
+        <NewsShowcase key={key} articles={showcaseArticles} titleOverride={titleOverride} />
       ) : null
     case 'latestNews':
       return data.latestNews.length > 0 ? (
-        <LatestNews key={key} articles={data.latestNews} />
+        <LatestNews key={key} articles={data.latestNews} titleOverride={titleOverride} />
       ) : null
     case 'countdown':
       return data.edition ? (
@@ -83,34 +87,38 @@ function renderSection(
           timezone={tz}
         />
       ) : null
+    case 'bookedArtists': {
+      if (!data.edition?.year || data.bookedArtists.length === 0) return null
+      return <BookedArtists key={key} artists={data.bookedArtists} year={data.edition.year} titleOverride={titleOverride} subtitleOverride={subtitleOverride} />
+    }
     case 'artists': {
       if (!data.editionId || !data.edition?.live) return null
       const uniqueArtists = extractUniqueArtists(data.allEvents)
       return uniqueArtists.length > 0 ? (
-        <ArtistSlider key={key} artists={uniqueArtists} />
+        <ArtistSlider key={key} artists={uniqueArtists} titleOverride={titleOverride} />
       ) : null
     }
     case 'program': {
       if (!data.editionId || !data.edition?.live) return null
       const programDays = groupEventsByDay(data.allEvents, tz)
       return programDays.length > 0 ? (
-        <ProgramCta key={key} days={programDays} />
+        <ProgramCta key={key} days={programDays} titleOverride={titleOverride} />
       ) : null
     }
     case 'featuredEvents':
       if (!data.edition?.live) return null
       return data.featuredEvents.length > 0 ? (
-        <FeaturedEvents key={key} events={data.featuredEvents} />
+        <FeaturedEvents key={key} events={data.featuredEvents} titleOverride={titleOverride} />
       ) : null
     case 'about':
       return aboutContent ? (
-        <AboutSnippet key={key} content={aboutContent} locale={locale} />
+        <AboutSnippet key={key} content={aboutContent} locale={locale} titleOverride={titleOverride} />
       ) : null
     case 'partners':
-      return <PartnerShowcase key={key} partners={data.partners} />
+      return <PartnerShowcase key={key} partners={data.partners} titleOverride={titleOverride} />
     case 'getInvolved':
       return (
-        <InvolvementCards key={key} data={getInvolvedData} locale={locale} />
+        <InvolvementCards key={key} data={getInvolvedData} locale={locale} titleOverride={titleOverride} />
       )
     case 'mediaHighlight':
       return data.edition?.galleryImages?.[0] ? (
@@ -120,7 +128,7 @@ function renderSection(
       const subscribeUrl = locale === 'fr'
         ? data.siteSettings?.subscribeUrl_fr
         : data.siteSettings?.subscribeUrl_en
-      return <NewsletterSignup key={key} subscribeUrl={subscribeUrl} />
+      return <NewsletterSignup key={key} subscribeUrl={subscribeUrl} titleOverride={titleOverride} subtitleOverride={subtitleOverride} />
     }
     default:
       return null
@@ -148,9 +156,10 @@ export default async function HomePage() {
       ? data.edition?.about_fr
       : data.edition?.about_en
 
-  const sections = data.siteSettings?.homepageSections?.length
-    ? data.siteSettings.homepageSections.map((s) => s.key)
-    : DEFAULT_SECTIONS
+  const sectionConfigs = data.siteSettings?.homepageSections
+  const sections = sectionConfigs?.length
+    ? sectionConfigs
+    : DEFAULT_SECTIONS.map((key) => ({ _key: key, key }))
 
   return (
     <>
@@ -180,18 +189,18 @@ export default async function HomePage() {
           defaultSubheading_fr={data.siteSettings?.heroDefaultSubheading_fr}
         />
         {sections.reduce<{ elements: React.ReactNode[]; visibleIndex: number }>(
-          (acc, key) => {
-            const content = renderSection(key, data, locale, getInvolvedData, showcaseArticles, aboutContent)
+          (acc, section) => {
+            const content = renderSection(section.key, data, locale, getInvolvedData, showcaseArticles, aboutContent, section as HomepageSection)
             if (content) {
               const isEven = acc.visibleIndex % 2 === 0
               if (acc.visibleIndex > 0) {
                 acc.elements.push(
-                  <SectionDivider key={`divider-${key}`} bg={isEven ? 'bg-surface' : 'bg-surface-dark'} />
+                  <SectionDivider key={`divider-${section.key}`} bg={isEven ? 'bg-surface' : 'bg-surface-dark'} />
                 )
               }
               acc.elements.push(
                 <div
-                  key={key}
+                  key={section.key}
                   className={isEven ? 'bg-surface' : 'bg-surface-dark'}
                 >
                   {content}

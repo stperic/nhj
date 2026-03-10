@@ -45,6 +45,8 @@
     "featuredEvents": "Featured Events",
     "showcaseNews": "Featured News",
     "latestNews": "Latest News",
+    "bookedArtistsTitle": "Artists confirmed for {year}",
+    "bookedArtistsSubtitle": "Full program coming soon. Stay tuned!",
     "newsletter": "Stay Informed",
     "newsletterSubtitle": "Get the latest festival news delivered straight to your inbox."
   },
@@ -105,10 +107,11 @@
     "heroSubtitle": "Everything you need to know",
     "mapTitle": "Find Us",
     "gettingThereTitle": "Getting There",
-    "whereToStayTitle": "Where to Stay",
-    "whereToEatTitle": "Where to Eat",
-    "whereToShopTitle": "Where to Shop",
-    "thingsToDoTitle": "Things to Do"
+    "whereToStayTitle": "Accommodations",
+    "whereToEatTitle": "Restaurants & Dining",
+    "whereToShopTitle": "Shops & Services",
+    "thingsToDoTitle": "Things to Do",
+    "announcementTitle": "Announcement"
   },
   "mediaKit": {
     "heroTitle": "Media Kit",
@@ -154,7 +157,14 @@
     "eventCancelled": "This event has been cancelled",
     "allDays": "All Days",
     "upcomingEvents": "Upcoming Events",
-    "backToArtists": "Back to Program"
+    "backToArtists": "Back to Program",
+    "allArtists": "Artists",
+    "allVenues": "Venues",
+    "eventsAtVenue": "Events at this venue",
+    "backToVenues": "Back to Venues",
+    "noVenues": "No venues available yet.",
+    "noArtists": "No artists available yet.",
+    "eventsCount": "{count} events"
   },
   "contact": {
     "heroTitle": "Contact Us",

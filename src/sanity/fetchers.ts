@@ -1,5 +1,8 @@
 import { sanityFetch } from './live'
 import {
+  VENUE_DETAIL_QUERY,
+  CURRENT_EDITION_VENUES_QUERY,
+  CURRENT_EDITION_ARTISTS_QUERY,
   PRIVACY_PAGE_QUERY,
   ACCESSIBILITY_PAGE_QUERY,
   CONTACT_PAGE_QUERY,
@@ -39,6 +42,9 @@ import type {
   ArtistDetail,
   Venue,
   FaqItem,
+  VenueDetail,
+  VenueListItem,
+  ArtistListItem,
   ContactPageData,
   LegalPageData,
   GalleryPageData,
@@ -51,6 +57,7 @@ const EMPTY_HOMEPAGE: HomepageData = {
   editionId: null,
   featuredEvents: [],
   allEvents: [],
+  bookedArtists: [],
   latestNews: [],
   partners: [],
   siteSettings: null,
@@ -337,6 +344,45 @@ export async function getArchiveEditionData(year: number): Promise<ArchiveEditio
   } catch (error) {
     console.error('Failed to fetch archive edition data:', error)
     return { edition: null, events: [] }
+  }
+}
+
+export async function getVenueBySlug(slug: string): Promise<VenueDetail | null> {
+  try {
+    const { data } = await sanityFetch({
+      query: VENUE_DETAIL_QUERY,
+      params: { slug },
+    })
+    return data as VenueDetail | null
+  } catch (error) {
+    console.error('Failed to fetch venue:', error)
+    return null
+  }
+}
+
+export async function getCurrentEditionVenues(): Promise<{ venues: VenueListItem[]; edition: { _id: string; year: number; live?: boolean } | null }> {
+  try {
+    const { data } = await sanityFetch({
+      query: CURRENT_EDITION_VENUES_QUERY,
+    })
+    const result = data as { venues: VenueListItem[]; edition: { _id: string; year: number; live?: boolean } | null } | null
+    return { venues: result?.venues ?? [], edition: result?.edition ?? null }
+  } catch (error) {
+    console.error('Failed to fetch current edition venues:', error)
+    return { venues: [], edition: null }
+  }
+}
+
+export async function getCurrentEditionArtists(): Promise<{ artists: ArtistListItem[]; edition: { _id: string; year: number; live?: boolean } | null }> {
+  try {
+    const { data } = await sanityFetch({
+      query: CURRENT_EDITION_ARTISTS_QUERY,
+    })
+    const result = data as { artists: ArtistListItem[]; edition: { _id: string; year: number; live?: boolean } | null } | null
+    return { artists: result?.artists ?? [], edition: result?.edition ?? null }
+  } catch (error) {
+    console.error('Failed to fetch current edition artists:', error)
+    return { artists: [], edition: null }
   }
 }
 

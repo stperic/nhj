@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
@@ -7,6 +8,7 @@ import { BackLink } from '@/components/shared/back-link'
 import { ArtistSocialLinks } from '@/components/shared/artist-social-links'
 import { ExternalLinkIcon, CalendarIcon, ClockIcon, MapPinIcon } from '@/components/icons'
 import { formatDayLabel, formatTime } from '@/lib/format-date'
+import { artistHref, venueHref } from '@/lib/routes'
 import { getEventDetail, getTimezone } from '@/sanity/fetchers'
 import { urlFor } from '@/sanity/image'
 import { createMetadata } from '@/lib/metadata'
@@ -103,12 +105,12 @@ export default async function EventDetailPage({ params }: PageProps) {
                 </span>
               </div>
               {event.venue && (
-                <div className="flex items-center gap-2 text-primary-700">
+                <Link href={venueHref(event.venue, locale)} className="flex items-center gap-2 text-primary-700 transition-colors hover:text-accent-600">
                   <MapPinIcon className="h-5 w-5 text-accent-500" />
-                  <span className="text-sm font-medium">
+                  <span className="text-sm font-medium underline decoration-primary-300 underline-offset-2 hover:decoration-accent-500">
                     {localizedField(event.venue, 'name', locale)}
                   </span>
-                </div>
+                </Link>
               )}
               <div className="flex items-center gap-2">
                 {event.isFree ? (
@@ -209,19 +211,21 @@ function ArtistCard({ artist, locale }: { artist: Artist; locale: 'en' | 'fr' })
   return (
     <div className="flex flex-col gap-5 rounded-xl bg-white p-5 shadow-sm sm:flex-row">
       {artist.photo && (
-        <div className="relative h-48 w-48 shrink-0 self-center overflow-hidden rounded-lg bg-primary-100 sm:self-start">
+        <Link href={artistHref(artist, locale)} className="relative h-48 w-48 shrink-0 self-center overflow-hidden rounded-lg bg-primary-100 sm:self-start">
           <Image
             src={urlFor(artist.photo).width(384).height(384).url()}
             alt={artist.name}
             fill
-            className="object-cover"
+            className="object-cover transition-transform duration-300 hover:scale-105"
             style={artist.photoAlign ? { objectPosition: artist.photoAlign } : undefined}
             sizes="192px"
           />
-        </div>
+        </Link>
       )}
       <div className="min-w-0 flex-1">
-        <h3 className="font-heading text-xl font-bold text-primary-800">{artist.name}</h3>
+        <Link href={artistHref(artist, locale)} className="group">
+          <h3 className="font-heading text-xl font-bold text-primary-800 transition-colors group-hover:text-accent-600">{artist.name}</h3>
+        </Link>
         {genre && <p className="mt-1 text-sm font-medium text-accent-600">{genre}</p>}
         {bio && <RichText value={bio} className="mt-3 text-sm text-primary-600" />}
         <ArtistSocialLinks artist={artist} className="mt-3" />
@@ -239,19 +243,21 @@ function VenueCard({ venue, locale, label }: { venue: Venue; locale: 'en' | 'fr'
       <h2 className="mb-4 font-heading text-2xl font-bold text-primary-800">{label}</h2>
       <div className="flex flex-col gap-4 rounded-xl bg-white p-5 shadow-sm sm:flex-row">
         {venue.photo && (
-          <div className="relative h-40 w-full shrink-0 overflow-hidden rounded-lg bg-primary-100 sm:w-56">
+          <Link href={venueHref(venue, locale)} className="relative h-40 w-full shrink-0 overflow-hidden rounded-lg bg-primary-100 sm:w-56">
             <Image
               src={urlFor(venue.photo).width(448).height(320).url()}
               alt={name}
               fill
-              className="object-cover"
+              className="object-cover transition-transform duration-300 hover:scale-105"
               style={venue.photoAlign ? { objectPosition: venue.photoAlign } : undefined}
               sizes="(max-width: 640px) 100vw, 224px"
             />
-          </div>
+          </Link>
         )}
         <div className="min-w-0 flex-1">
-          <h3 className="font-heading text-lg font-bold text-primary-800">{name}</h3>
+          <Link href={venueHref(venue, locale)} className="group">
+            <h3 className="font-heading text-lg font-bold text-primary-800 transition-colors group-hover:text-accent-600">{name}</h3>
+          </Link>
           {venue.address && (
             <p className="mt-1 text-sm text-primary-500">{venue.address}</p>
           )}

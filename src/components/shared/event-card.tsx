@@ -1,11 +1,13 @@
 'use client'
 
+import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { SanityImage } from './sanity-image'
 import { Badge } from '@/components/ui/badge'
 import { ExternalLinkIcon } from '@/components/icons'
 import { localizedField } from '@/lib/localize'
 import { formatTime } from '@/lib/format-date'
+import { venueHref } from '@/lib/routes'
 import type { Event } from '@/types/sanity'
 
 export function EventCard({ event, timezone }: { event: Event; timezone?: string }) {
@@ -54,8 +56,10 @@ export function EventCard({ event, timezone }: { event: Event; timezone?: string
         <h3 className="font-heading mb-1 text-lg font-bold text-primary-800">
           {title}
         </h3>
-        {venueName && (
-          <p className="mt-auto text-sm text-primary-500">{venueName}</p>
+        {venueName && event.venue && (
+          <Link href={venueHref(event.venue, locale)} className="mt-auto text-sm text-primary-500 hover:text-accent-600 transition-colors">
+            {venueName}
+          </Link>
         )}
         {ticketUrl && !isSoldOut && (
           <a

@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_BUILD_TIME: new Date().toISOString(),
     NEXT_PUBLIC_BUILD_HASH: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) || '',
+    NEXT_PUBLIC_VERCEL_ENV: process.env.VERCEL_ENV || 'development',
+    NEXT_PUBLIC_VERCEL_REGION: process.env.VERCEL_REGION || '',
+    NEXT_PUBLIC_VERCEL_URL: process.env.VERCEL_URL || '',
   },
   poweredByHeader: false,
   images: {

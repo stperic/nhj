@@ -1,8 +1,10 @@
 'use client'
 
+import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { SanityImage } from '@/components/shared/sanity-image'
 import { localizedField } from '@/lib/localize'
+import { venueHref } from '@/lib/routes'
 import type { Venue } from '@/types/sanity'
 
 interface VenuesSectionProps {
@@ -22,9 +24,10 @@ export function VenuesSection({ venues }: VenuesSectionProps) {
       </h2>
       <div className="mx-auto grid max-w-5xl gap-6 px-4 sm:grid-cols-2 lg:grid-cols-3">
         {venues.map((venue) => (
-          <div
+          <Link
             key={venue._id}
-            className="overflow-hidden rounded-xl bg-white shadow-sm"
+            href={venueHref(venue, locale)}
+            className="group overflow-hidden rounded-xl bg-white shadow-sm transition-shadow hover:shadow-lg"
           >
             {venue.photo && (
               <div className="relative aspect-[4/3] bg-primary-100">
@@ -33,12 +36,12 @@ export function VenuesSection({ venues }: VenuesSectionProps) {
                   alt={localizedField(venue, 'name', locale)}
                   fill
                   sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
             )}
             <div className="p-4">
-              <h3 className="font-heading text-lg font-semibold text-primary-800">
+              <h3 className="font-heading text-lg font-semibold text-primary-800 transition-colors group-hover:text-accent-600">
                 {localizedField(venue, 'name', locale)}
               </h3>
               {venue.address && (
@@ -50,7 +53,7 @@ export function VenuesSection({ venues }: VenuesSectionProps) {
                 </p>
               )}
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </section>

@@ -50,7 +50,7 @@ const SITE_SETTINGS_PROJECTION = `{
   announcementTextColor,
   navbarItems,
   mobileMenuBg,
-  homepageSections,
+  homepageSections[] { _key, key, title_en, title_fr, subtitle_en, subtitle_fr },
   subscribeUrl_en,
   subscribeUrl_fr,
   socialLinks,
@@ -91,7 +91,7 @@ const EVENT_PROJECTION = `{
   cancelled,
   ticketStatus,
   coverImage,
-  venue->{name_en, name_fr},
+  venue->{_id, name_en, name_fr, slug},
   artists[]->{_id, name, slug, photo, genre_en, genre_fr, featured}
 }`
 
@@ -123,8 +123,8 @@ export const HOMEPAGE_QUERY = groq`{
     ticketUrl_fr,
     cancelled,
     ticketStatus,
-    venue->{name_en, name_fr},
-    artists[]->{name, slug, photo}
+    venue->{_id, name_en, name_fr, slug},
+    artists[]->{_id, name, slug, photo}
   },
   "latestNews": *[_type == "newsArticle" && archived != true] | order(publishedAt desc)[0...3] ${NEWS_CARD_PROJECTION},
   "partners": *[_type == "partner"] | order(tier asc, order asc) {
@@ -136,6 +136,15 @@ export const HOMEPAGE_QUERY = groq`{
     tier
   },
   "allEvents": *[_type == "event" && confirmed == true && edition._ref == *[_type == "programPage"][0].edition._ref] | order(startTime asc) ${EVENT_PROJECTION},
+  "bookedArtists": *[_type == "artist" && booked == true] | order(name asc) {
+    _id,
+    name,
+    slug,
+    photo,
+    genre_en,
+    genre_fr,
+    featured
+  },
   "siteSettings": *[_type == "siteSettings"][0] ${SITE_SETTINGS_PROJECTION}
 }`
 
@@ -195,20 +204,13 @@ export const VISIT_PAGE_QUERY = groq`{
     heroSubtitle_en,
     heroSubtitle_fr,
     mapEmbedUrl,
-    gettingThere_fr,
-    gettingThere_en,
-    whereToStay_fr,
-    whereToStay_en,
-    whereToEat_fr,
-    whereToEat_en,
-    whereToShop_fr,
-    whereToShop_en,
-    thingsToDo_fr,
-    thingsToDo_en,
-    showLodging,
-    showDining,
-    showShopping,
-    showActivities
+    visitPageSections[] {
+      _key, key, title_en, title_fr,
+      content_en, content_fr,
+      showListings,
+      buttonLabel_en, buttonLabel_fr,
+      buttonUrl
+    }
   },
   "lodging": *[_type == "lodging"] | order(officialPartner desc, promo desc, order asc, name_en asc) {
     _id,
@@ -495,7 +497,7 @@ export const ARTIST_DETAIL_QUERY = groq`*[_type == "artist" && (slug.current == 
     ticketUrl_fr,
     cancelled,
     ticketStatus,
-    venue->{name_en, name_fr}
+    venue->{_id, name_en, name_fr, slug}
   }
 }`
 
@@ -595,6 +597,54 @@ export const ARCHIVE_EDITION_EVENTS_QUERY = groq`{
     about_fr
   },
   "events": *[_type == "event" && edition->year == $year && edition->archive == true] | order(startTime asc) ${EVENT_PROJECTION}
+}`
+
+export const VENUE_DETAIL_QUERY = groq`*[_type == "venue" && (slug.current == $slug || _id == $slug)][0] {
+  _id,
+  name_en,
+  name_fr,
+  slug,
+  address,
+  photo,
+  photoAlign,
+  description_en,
+  description_fr,
+  "events": *[_type == "event" && confirmed == true && venue._ref == ^._id && edition._ref == *[_type == "programPage"][0].edition._ref] | order(startTime asc) ${EVENT_PROJECTION}
+}`
+
+export const CURRENT_EDITION_VENUES_QUERY = groq`{
+  "venues": *[_type == "venue" && _id in *[_type == "event" && confirmed == true && edition._ref == *[_type == "programPage"][0].edition._ref].venue._ref] | order(name_en asc) {
+    _id,
+    name_en,
+    name_fr,
+    slug,
+    address,
+    photo,
+    photoAlign,
+    description_en,
+    description_fr,
+    "eventCount": count(*[_type == "event" && confirmed == true && venue._ref == ^._id && edition._ref == *[_type == "programPage"][0].edition._ref])
+  },
+  "edition": *[_type == "programPage"][0].edition->{
+    _id, year, live
+  }
+}`
+
+export const CURRENT_EDITION_ARTISTS_QUERY = groq`{
+  "artists": *[_type == "artist" && _id in *[_type == "event" && confirmed == true && edition._ref == *[_type == "programPage"][0].edition._ref].artists[]._ref] | order(name asc) {
+    _id,
+    name,
+    slug,
+    photo,
+    photoAlign,
+    genre_en,
+    genre_fr,
+    featured,
+    "eventCount": count(*[_type == "event" && confirmed == true && references(^._id) && edition._ref == *[_type == "programPage"][0].edition._ref])
+  },
+  "edition": *[_type == "programPage"][0].edition->{
+    _id, year, live
+  }
 }`
 
 export const SITE_SETTINGS_QUERY = groq`*[_type == "siteSettings"][0] ${SITE_SETTINGS_PROJECTION}`

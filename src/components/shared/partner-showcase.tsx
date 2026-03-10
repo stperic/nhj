@@ -146,9 +146,10 @@ function IndividualList({ partners, locale }: { partners: Partner[]; locale: 'en
 interface PartnerShowcaseProps {
   partners: Partner[]
   tiers?: PartnerTier[]
+  titleOverride?: string
 }
 
-export function PartnerShowcase({ partners, tiers }: PartnerShowcaseProps) {
+export function PartnerShowcase({ partners, tiers, titleOverride }: PartnerShowcaseProps) {
   const t = useTranslations('partners')
   const locale = useLocale() as 'en' | 'fr'
 
@@ -160,7 +161,7 @@ export function PartnerShowcase({ partners, tiers }: PartnerShowcaseProps) {
   return (
     <section className="py-10 md:py-14" aria-labelledby="partners-heading">
       <Container>
-        <SectionHeading title={t('sectionTitle')} className="mb-12" />
+        <SectionHeading title={titleOverride || t('sectionTitle')} className="mb-12" />
 
         <div className="space-y-10 md:space-y-14">
           {displayTiers.map((tier) => {

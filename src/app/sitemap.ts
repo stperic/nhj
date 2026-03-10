@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { BASE_URL } from '@/lib/metadata'
-import { getAllNewsArticles, getProgramPageData, getArchivedEditions } from '@/sanity/fetchers'
+import { getAllNewsArticles, getProgramPageData, getArchivedEditions, getCurrentEditionVenues, getCurrentEditionArtists } from '@/sanity/fetchers'
 
 const staticRoutes = [
   '',
@@ -10,6 +10,8 @@ const staticRoutes = [
   '/about/media-kit',
   '/news',
   '/program',
+  '/program/venues',
+  '/program/artists',
   '/program/archives',
   '/gallery',
   '/get-involved',
@@ -34,10 +36,12 @@ function makeEntry(path: string, lastModified: Date): MetadataRoute.Sitemap[numb
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
 
-  const [newsArticles, programData, archivedEditions] = await Promise.all([
+  const [newsArticles, programData, archivedEditions, venuesData, artistsData] = await Promise.all([
     getAllNewsArticles(),
     getProgramPageData(),
     getArchivedEditions(),
+    getCurrentEditionVenues(),
+    getCurrentEditionArtists(),
   ])
 
   const newsRoutes = newsArticles
@@ -48,6 +52,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((e) => e.slug?.current)
     .map((e) => `/program/${e.slug.current}`)
 
+  const venueRoutes = venuesData.venues
+    .flatMap((v) => v.slug?.current ? [`/program/venues/${v.slug.current}`] : [])
+
+  const artistRoutes = artistsData.artists
+    .flatMap((a) => a.slug?.current ? [`/program/artists/${a.slug.current}`] : [])
+
   const archiveRoutes = archivedEditions.map(
     (e) => `/program/archives/${e.year}`
   )
@@ -56,6 +66,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticRoutes.map((path) => makeEntry(path, now)),
     ...newsRoutes.map((path) => makeEntry(path, now)),
     ...eventRoutes.map((path) => makeEntry(path, now)),
+    ...venueRoutes.map((path) => makeEntry(path, now)),
+    ...artistRoutes.map((path) => makeEntry(path, now)),
     ...archiveRoutes.map((path) => makeEntry(path, now)),
   ]
 }

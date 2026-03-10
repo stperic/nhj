@@ -4,6 +4,7 @@ import { Logo } from './logo'
 import { SocialIcons } from '@/components/shared/social-icons'
 import { RssIcon } from '@/components/icons'
 import { FooterNewsletter } from './footer-newsletter'
+import { BuildStats } from './build-stats'
 import { getSiteSettings } from '@/sanity/fetchers'
 
 const linksCol1 = [
@@ -191,17 +192,9 @@ export async function Footer() {
       {/* Bottom bar */}
       <div className="border-t border-primary-100">
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-3 px-4 py-5 text-center sm:px-6 md:grid md:grid-cols-3 md:gap-4 md:text-left lg:px-8">
-          <p className="font-body text-xs text-primary-400">
-            {tFooter('copyright', { year: new Date().getFullYear() })}
-            {process.env.NEXT_PUBLIC_BUILD_HASH && (
-              <span className="ml-2 text-primary-300">
-                {process.env.NEXT_PUBLIC_BUILD_HASH}
-                {process.env.NEXT_PUBLIC_BUILD_TIME && ` · ${new Date(process.env.NEXT_PUBLIC_BUILD_TIME).toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric' })}`}
-              </span>
-            )}
-          </p>
+          <BuildStats copyright={tFooter('copyright', { year: new Date().getFullYear() })} />
           <a
-            href="https://genwork.com"
+            href="https://www.genwork.com"
             target="_blank"
             rel="noopener noreferrer"
             className="font-body text-xs text-primary-400 transition-colors hover:text-accent-600 md:text-center"
