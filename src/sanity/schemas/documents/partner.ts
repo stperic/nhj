@@ -42,14 +42,30 @@ export default defineType({
       type: 'string',
       options: {
         list: [
-          { title: 'Principal', value: 'principal' },
-          { title: 'Public', value: 'public' },
           { title: 'Business', value: 'business' },
+          { title: 'Public', value: 'public' },
           { title: 'Community', value: 'community' },
           { title: 'Individual', value: 'individual' },
         ],
       },
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'level',
+      title: 'Level',
+      type: 'string',
+      description: 'Partnership level (business partners only)',
+      hidden: ({ document }) => document?.tier !== 'business',
+      options: {
+        list: [
+          { title: 'Platinum', value: 'platinum' },
+          { title: 'Gold', value: 'gold' },
+          { title: 'Silver', value: 'silver' },
+          { title: 'Bronze', value: 'bronze' },
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
     }),
     defineField({
       name: 'order',
@@ -61,10 +77,12 @@ export default defineType({
     select: {
       title: 'name_fr',
       en: 'name_en',
-      subtitle: 'tier',
+      tier: 'tier',
+      level: 'level',
       media: 'logo',
     },
-    prepare({ title, en, subtitle, media }) {
+    prepare({ title, en, tier, level, media }) {
+      const subtitle = tier === 'business' && level ? `${tier} — ${level}` : tier
       return {
         title: title || en || 'Untitled',
         subtitle,

@@ -2,6 +2,13 @@ import { defineType, defineField, defineArrayMember } from 'sanity'
 import { HeartIcon } from '@sanity/icons'
 import { heroFields } from '../shared/heroFields'
 
+const SECTION_OPTIONS = [
+  { title: 'Friends of the Festival', value: 'friend' },
+  { title: 'Partnership', value: 'partner' },
+  { title: 'Silent Auction', value: 'auction' },
+  { title: 'Volunteering', value: 'volunteer' },
+]
+
 export default defineType({
   name: 'getInvolvedPage',
   title: 'Get Involved',
@@ -9,10 +16,11 @@ export default defineType({
   icon: HeartIcon,
   fieldsets: [
     { name: 'hero', title: 'Hero' },
-    { name: 'friend', title: 'Friends of the Festival' },
-    { name: 'partner', title: 'Partnership' },
-    { name: 'auction', title: 'Silent Auction' },
-    { name: 'volunteer', title: 'Volunteering' },
+    { name: 'sections', title: 'Section Order' },
+    { name: 'friend', title: 'Friends of the Festival', options: { collapsible: true, collapsed: true } },
+    { name: 'partner', title: 'Partnership', options: { collapsible: true, collapsed: true } },
+    { name: 'auction', title: 'Silent Auction', options: { collapsible: true, collapsed: true } },
+    { name: 'volunteer', title: 'Volunteering', options: { collapsible: true, collapsed: true } },
   ],
   preview: {
     prepare() {
@@ -21,6 +29,58 @@ export default defineType({
   },
   fields: [
     ...heroFields,
+    defineField({
+      name: 'sections',
+      title: 'Sections',
+      description: 'Drag to reorder. Toggle visibility to show/hide sections.',
+      type: 'array',
+      fieldset: 'sections',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          preview: {
+            select: { key: 'key', imagePosition: 'imagePosition' },
+            prepare({ key, imagePosition }) {
+              const labels: Record<string, string> = {
+                friend: 'Friends of the Festival',
+                partner: 'Partnership',
+                auction: 'Silent Auction',
+                volunteer: 'Volunteering',
+              }
+              const posLabels: Record<string, string> = { auto: 'Auto', left: 'Image Left', right: 'Image Right' }
+              return {
+                title: labels[key] || key,
+                subtitle: posLabels[imagePosition] || 'Auto',
+              }
+            },
+          },
+          fields: [
+            defineField({
+              name: 'key',
+              title: 'Section',
+              type: 'string',
+              options: { list: SECTION_OPTIONS },
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: 'imagePosition',
+              title: 'Image Position',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Auto (alternating)', value: 'auto' },
+                  { title: 'Left', value: 'left' },
+                  { title: 'Right', value: 'right' },
+                ],
+                layout: 'radio',
+                direction: 'horizontal',
+              },
+              initialValue: 'auto',
+            }),
+          ],
+        }),
+      ],
+    }),
     defineField({
       name: 'friendTitle_fr',
       title: 'Titre (français)',

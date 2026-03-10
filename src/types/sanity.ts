@@ -251,7 +251,8 @@ export interface Partner {
   name_en: string
   logo?: SanityImage
   url?: string
-  tier: 'principal' | 'public' | 'business' | 'community' | 'individual'
+  tier: 'business' | 'public' | 'community' | 'individual'
+  level?: 'platinum' | 'gold' | 'silver' | 'bronze'
 }
 
 export interface NewsArticle {
@@ -442,6 +443,12 @@ export interface MediaKitPageData {
   mediaKitUrl?: string
 }
 
+export interface GetInvolvedSection {
+  _key: string
+  key: string
+  imagePosition?: 'auto' | 'left' | 'right'
+}
+
 export interface GetInvolvedPageData {
   _id: string
   heroImage?: SanityImage
@@ -450,6 +457,7 @@ export interface GetInvolvedPageData {
   heroTitle_fr?: string
   heroSubtitle_en?: string
   heroSubtitle_fr?: string
+  sections?: GetInvolvedSection[]
   friendTitle_fr?: string
   friendTitle_en?: string
   friendDescription_fr?: string

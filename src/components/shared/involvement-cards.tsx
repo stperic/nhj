@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
@@ -112,7 +111,7 @@ function BentoCard({
               </a>
               {card.ctaLabel && card.ctaUrl && (() => {
                 const isRelative = card.ctaUrl!.startsWith('/')
-                const resolvedUrl = isRelative ? `/${currentLocale}${card.ctaUrl}` : card.ctaUrl
+                const resolvedUrl = isRelative ? `/${locale}${card.ctaUrl}` : card.ctaUrl
                 return (
                   <a
                     href={resolvedUrl}
@@ -159,58 +158,50 @@ function buildGridLayout(cards: CardConfig[]) {
   return { banners, gridCards, gridRows }
 }
 
+const CARD_DEFAULTS: Record<string, { titleKey: string; descKey: string; imageField: string; href: string; defaultSize: CardSize; bgColor: string }> = {
+  friend: { titleKey: 'friendTitle', descKey: 'friendDesc', imageField: 'friendImage', href: '/get-involved#friends', defaultSize: 'large', bgColor: 'bg-primary-900' },
+  partner: { titleKey: 'partnerTitle', descKey: 'partnerDesc', imageField: 'partnerImage', href: '/get-involved#partners', defaultSize: 'small', bgColor: 'bg-primary-800' },
+  auction: { titleKey: 'auctionTitle', descKey: 'auctionDesc', imageField: 'auctionImage', href: '/get-involved#auction', defaultSize: 'small', bgColor: 'bg-primary-800' },
+  volunteer: { titleKey: 'volunteerTitle', descKey: 'volunteerDesc', imageField: 'volunteerImage', href: '/get-involved#volunteer', defaultSize: 'banner', bgColor: 'bg-primary-900' },
+}
+
+const CARD_SIZE_FIELDS: Record<string, keyof CardSizeConfig> = {
+  friend: 'friendCardSize',
+  partner: 'partnerCardSize',
+  auction: 'auctionCardSize',
+  volunteer: 'volunteerCardSize',
+}
+
+const DEFAULT_SECTIONS = ['friend', 'partner', 'auction', 'volunteer']
+
 export function InvolvementCards({ data, locale, titleOverride, cardSizes }: InvolvementCardsProps) {
   const currentLocale = useLocale()
   const t = useTranslations('getInvolved')
 
   const lf = (field: string) => localizedField(data ?? {}, field, locale)
 
-  const allCards: CardConfig[] = [
-    {
-      key: 'friend',
-      title: lf('friendTitle') || t('friendTitle'),
-      desc: lf('friendDescription') || t('friendDesc'),
-      ctaLabel: lf('friendCtaLabel'),
-      ctaUrl: lf('friendCtaUrl'),
-      sanityImage: data?.friendImage,
-      href: '/get-involved#friends',
-      size: cardSizes?.friendCardSize || 'large',
-      bgColor: 'bg-primary-900',
-    },
-    {
-      key: 'partner',
-      title: lf('partnerTitle') || t('partnerTitle'),
-      desc: lf('partnerDescription') || t('partnerDesc'),
-      ctaLabel: lf('partnerCtaLabel'),
-      ctaUrl: lf('partnerCtaUrl'),
-      sanityImage: data?.partnerImage,
-      href: '/get-involved#partners',
-      size: cardSizes?.partnerCardSize || 'small',
-      bgColor: 'bg-primary-800',
-    },
-    {
-      key: 'auction',
-      title: lf('auctionTitle') || t('auctionTitle'),
-      desc: lf('auctionDescription') || t('auctionDesc'),
-      ctaLabel: lf('auctionCtaLabel'),
-      ctaUrl: lf('auctionCtaUrl'),
-      sanityImage: data?.auctionImage,
-      href: '/get-involved#auction',
-      size: cardSizes?.auctionCardSize || 'small',
-      bgColor: 'bg-primary-800',
-    },
-    {
-      key: 'volunteer',
-      title: lf('volunteerTitle') || t('volunteerTitle'),
-      desc: lf('volunteerDescription') || t('volunteerDesc'),
-      ctaLabel: lf('volunteerCtaLabel'),
-      ctaUrl: lf('volunteerCtaUrl'),
-      sanityImage: data?.volunteerImage,
-      href: '/get-involved#volunteer',
-      size: cardSizes?.volunteerCardSize || 'banner',
-      bgColor: 'bg-primary-900',
-    },
-  ]
+  // Use sections order from data if available, filtering hidden ones
+  const sectionKeys = data?.sections?.length
+    ? data.sections.map((s) => s.key)
+    : DEFAULT_SECTIONS
+
+  const allCards: CardConfig[] = sectionKeys
+    .filter((key) => CARD_DEFAULTS[key])
+    .map((key) => {
+      const def = CARD_DEFAULTS[key]
+      const sizeField = CARD_SIZE_FIELDS[key]
+      return {
+        key,
+        title: lf(`${key}Title`) || t(def.titleKey),
+        desc: lf(`${key}Description`) || t(def.descKey),
+        ctaLabel: lf(`${key}CtaLabel`),
+        ctaUrl: lf(`${key}CtaUrl`),
+        sanityImage: (data as Record<string, unknown> | null)?.[def.imageField] as SanityImageType | undefined,
+        href: def.href,
+        size: (sizeField && cardSizes?.[sizeField]) || def.defaultSize,
+        bgColor: def.bgColor,
+      }
+    })
 
   const { banners, gridCards } = buildGridLayout(allCards)
 

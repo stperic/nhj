@@ -133,7 +133,8 @@ export const HOMEPAGE_QUERY = groq`{
     name_en,
     logo,
     url,
-    tier
+    tier,
+    level
   },
   "allEvents": *[_type == "event" && confirmed == true && edition._ref == *[_type == "programPage"][0].edition._ref] | order(startTime asc) ${EVENT_PROJECTION},
   "bookedArtists": *[_type == "artist" && booked == true] | order(name asc) {
@@ -286,6 +287,7 @@ export const GET_INVOLVED_PAGE_QUERY = groq`*[_type == "getInvolvedPage"][0] {
   heroTitle_fr,
   heroSubtitle_en,
   heroSubtitle_fr,
+  sections[] { _key, key, imagePosition },
   friendTitle_fr,
   friendTitle_en,
   friendDescription_fr,

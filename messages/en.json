@@ -121,11 +121,14 @@
   },
   "partners": {
     "sectionTitle": "Thank You to Our Partners!",
-    "principal": "Principal Partner",
     "public": "Public Partners",
     "business": "Business Partners",
     "community": "Community & Foundation Partners",
-    "individual": "Individual Partners"
+    "individual": "Individual Partners",
+    "level_platinum": "Platinum",
+    "level_gold": "Gold",
+    "level_silver": "Silver",
+    "level_bronze": "Bronze"
   },
   "news": {
     "heroTitle": "News",

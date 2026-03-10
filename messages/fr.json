@@ -121,11 +121,14 @@
   },
   "partners": {
     "sectionTitle": "Merci à nos partenaires!",
-    "principal": "Partenaire principal",
     "public": "Partenaires publics",
     "business": "Partenaires d'affaires",
     "community": "Partenaires communautaires et fondations",
-    "individual": "Partenaires individuels"
+    "individual": "Partenaires individuels",
+    "level_platinum": "Platine",
+    "level_gold": "Or",
+    "level_silver": "Argent",
+    "level_bronze": "Bronze"
   },
   "news": {
     "heroTitle": "Nouvelles",
