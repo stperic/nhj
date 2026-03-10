@@ -252,6 +252,7 @@ export interface Partner {
   logo?: SanityImage
   url?: string
   level: 'platinum' | 'gold' | 'silver' | 'bronze'
+  order?: number
 }
 
 export interface NewsArticle {

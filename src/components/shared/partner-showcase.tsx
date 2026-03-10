@@ -151,7 +151,7 @@ export function PartnerShowcase({ partners, titleOverride }: PartnerShowcaseProp
   return (
     <section className="py-10 md:py-14" aria-labelledby="partners-heading">
       <Container>
-        <SectionHeading title={titleOverride || t('sectionTitle')} className="mb-12" />
+        <SectionHeading id="partners-heading" title={titleOverride || t('sectionTitle')} className="mb-12" />
 
         <div className="space-y-6">
           {levelGroups.map((group) => (

@@ -1,11 +1,13 @@
 import { cn } from '@/lib/utils'
 
 export function SectionHeading({
+  id,
   title,
   subtitle,
   className,
   align = 'center',
 }: {
+  id?: string
   title: string
   subtitle?: string
   className?: string
@@ -19,7 +21,7 @@ export function SectionHeading({
         className
       )}
     >
-      <h2 className="font-heading text-3xl text-primary-800 md:text-4xl lg:text-5xl">
+      <h2 id={id} className="font-heading text-3xl text-primary-800 md:text-4xl lg:text-5xl">
         {title}
       </h2>
       {subtitle && (

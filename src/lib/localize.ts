@@ -20,3 +20,9 @@ export function localizedContent<T>(
 ): T | undefined {
   return (doc?.[`${field}_${locale}`] ?? doc?.[`${field}_${locale === 'fr' ? 'en' : 'fr'}`]) as T | undefined
 }
+
+/** Resolve a URL that may be relative (e.g. /contact) to a locale-prefixed path */
+export function resolveLocalizedUrl(url: string | undefined, locale: string): string | undefined {
+  if (!url) return undefined
+  return url.startsWith('/') ? `/${locale}${url}` : url
+}
