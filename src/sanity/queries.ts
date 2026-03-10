@@ -278,6 +278,37 @@ export const MEDIA_KIT_PAGE_QUERY = groq`*[_type == "mediaKitPage"][0] {
   mediaKitUrl
 }`
 
+export const PARTNERS_PAGE_QUERY = groq`{
+  "partnersPage": *[_type == "partnersPage"][0] {
+    _id,
+    heroImage,
+    heroImageAlign,
+    heroTitle_en,
+    heroTitle_fr,
+    heroSubtitle_en,
+    heroSubtitle_fr
+  },
+  "partners": *[_type == "partner"] | order(order asc) {
+    _id,
+    name_fr,
+    name_en,
+    logo,
+    url,
+    level
+  },
+  "getInvolvedPage": *[_type == "getInvolvedPage"][0] {
+    partnerTitle_fr,
+    partnerTitle_en,
+    partnerBody_fr,
+    partnerBody_en,
+    partnerCtaLabel_fr,
+    partnerCtaLabel_en,
+    partnerCtaUrl_fr,
+    partnerCtaUrl_en,
+    partnerImage
+  }
+}`
+
 export const GET_INVOLVED_PAGE_QUERY = groq`*[_type == "getInvolvedPage"][0] {
   _id,
   heroImage,

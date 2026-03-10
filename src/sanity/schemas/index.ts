@@ -15,6 +15,7 @@ import teamPage from './documents/teamPage'
 import visitPage from './documents/visitPage'
 import mediaKitPage from './documents/mediaKitPage'
 import getInvolvedPage from './documents/getInvolvedPage'
+import partnersPage from './documents/partnersPage'
 import programPage from './documents/programPage'
 import newsPage from './documents/newsPage'
 import contactPage from './documents/contactPage'
@@ -33,6 +34,7 @@ export const schemaTypes = [
   visitPage,
   mediaKitPage,
   getInvolvedPage,
+  partnersPage,
   programPage,
   newsPage,
   contactPage,

@@ -14,6 +14,7 @@ const staticRoutes = [
   '/program/artists',
   '/program/archives',
   '/gallery',
+  '/partners',
   '/get-involved',
   '/contact',
   '/privacy',

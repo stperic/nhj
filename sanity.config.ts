@@ -22,6 +22,7 @@ const SINGLETON_TYPES = new Set([
   'privacyPage',
   'accessibilityPage',
   'galleryPage',
+  'partnersPage',
 ])
 
 const resolveDocumentActions: DocumentActionsResolver = (prev, context) => {
@@ -101,6 +102,14 @@ export default defineConfig({
                           .title('Media Kit')
                       ),
                   ])
+              ),
+            S.listItem()
+              .title('Partners')
+              .child(
+                S.document()
+                  .schemaType('partnersPage')
+                  .documentId('partnersPage')
+                  .title('Partners Page')
               ),
             S.listItem()
               .title('Get Involved')

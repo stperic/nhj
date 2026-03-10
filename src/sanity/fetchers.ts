@@ -25,6 +25,7 @@ import {
   GALLERY_PAGE_QUERY,
   ARCHIVED_EDITIONS_QUERY,
   ARCHIVE_EDITION_EVENTS_QUERY,
+  PARTNERS_PAGE_QUERY,
 } from './queries'
 import type {
   FestivalPageData,
@@ -50,6 +51,7 @@ import type {
   GalleryPageData,
   ArchivedEdition,
   ArchiveEditionData,
+  PartnersPageResult,
 } from '@/types/sanity'
 
 const EMPTY_HOMEPAGE: HomepageData = {
@@ -182,6 +184,23 @@ export async function getGetInvolvedPageData(): Promise<GetInvolvedPageData | nu
   } catch (error) {
     console.error('Failed to fetch get involved page data:', error)
     return null
+  }
+}
+
+export async function getPartnersPageData(): Promise<PartnersPageResult> {
+  try {
+    const { data } = await sanityFetch({
+      query: PARTNERS_PAGE_QUERY,
+    })
+    const result = data as PartnersPageResult | null
+    return {
+      partnersPage: result?.partnersPage ?? null,
+      partners: result?.partners ?? [],
+      getInvolvedPage: result?.getInvolvedPage ?? null,
+    }
+  } catch (error) {
+    console.error('Failed to fetch partners page data:', error)
+    return { partnersPage: null, partners: [], getInvolvedPage: null }
   }
 }
 

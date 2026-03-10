@@ -43,6 +43,7 @@ const LOGO_SIZE = {
 const navbarConfig: Record<string, { href: string; tKey: string }> = {
   program: { href: '/program', tKey: 'program' },
   news: { href: '/news', tKey: 'news' },
+  partners: { href: '/partners', tKey: 'partners' },
   getInvolved: { href: '/get-involved', tKey: 'getInvolved' },
   festival: { href: '/about/festival', tKey: 'festival' },
   team: { href: '/about/team', tKey: 'team' },
@@ -55,6 +56,7 @@ const navbarConfig: Record<string, { href: string; tKey: string }> = {
 const slideOutNavItems = [
   { key: 'news', href: '/news' },
   { key: 'program', href: '/program' },
+  { key: 'partners', href: '/partners' },
   { key: 'getInvolved', href: '/get-involved' },
   { key: 'gallery', href: '/gallery' },
   {

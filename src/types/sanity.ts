@@ -503,6 +503,28 @@ export interface GetInvolvedPageData {
   volunteerBody_en?: PortableTextBlock[]
 }
 
+export interface PartnersPageData {
+  _id: string
+  heroImage?: SanityImage
+  heroImageAlign?: string
+  heroTitle_en?: string
+  heroTitle_fr?: string
+  heroSubtitle_en?: string
+  heroSubtitle_fr?: string
+}
+
+export interface PartnersPageResult {
+  partnersPage: PartnersPageData | null
+  partners: Partner[]
+  getInvolvedPage: Pick<GetInvolvedPageData,
+    'partnerTitle_fr' | 'partnerTitle_en' |
+    'partnerBody_fr' | 'partnerBody_en' |
+    'partnerCtaLabel_fr' | 'partnerCtaLabel_en' |
+    'partnerCtaUrl_fr' | 'partnerCtaUrl_en' |
+    'partnerImage'
+  > | null
+}
+
 export interface ContactPageData {
   _id: string
   heroImage?: SanityImage

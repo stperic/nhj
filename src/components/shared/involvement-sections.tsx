@@ -34,6 +34,7 @@ function SectionBlock({
   id,
   title,
   body,
+  abstractText,
   ctaLabel,
   ctaUrl,
   image,
@@ -44,6 +45,7 @@ function SectionBlock({
   id: string
   title: string
   body?: PortableTextBlock[]
+  abstractText?: string
   ctaLabel?: string
   ctaUrl?: string
   image?: SanityImageType
@@ -69,7 +71,9 @@ function SectionBlock({
       >
         {title}
       </h2>
-      {body && body.length > 0 ? (
+      {abstractText ? (
+        <p className={isDark ? 'text-white/90' : 'text-primary-700'}>{abstractText}</p>
+      ) : body && body.length > 0 ? (
         <RichText
           value={body}
           className={isDark ? 'text-white/90' : 'text-primary-700'}
@@ -130,6 +134,7 @@ function SectionBlock({
 export function InvolvementSections({ data, locale }: InvolvementSectionsProps) {
   const currentLocale = useLocale()
   const t = useTranslations('getInvolved')
+  const tButtons = useTranslations('buttons')
 
   const sections = data?.sections?.length ? data.sections : DEFAULT_SECTIONS
 
@@ -140,13 +145,33 @@ export function InvolvementSections({ data, locale }: InvolvementSectionsProps) 
         if (!meta) return null
 
         const d = data ?? ({} as Record<string, unknown>)
-        const body = (d as Record<string, unknown>)[`${section.key}Body_${locale}`] as PortableTextBlock[] | undefined
-        const ctaLabel = localizedField(d, `${section.key}CtaLabel`, locale) || undefined
-        const ctaUrl = localizedField(d, `${section.key}CtaUrl`, locale) || undefined
         const image = (d as Record<string, unknown>)[meta.imageField] as SanityImageType | undefined
         const isDark = i % 2 === 1
         const pos = section.imagePosition
         const imageRight = pos === 'right' ? true : pos === 'left' ? false : i % 2 === 0
+
+        // Partner section: show only abstract + Learn More link to /partners
+        if (section.key === 'partner') {
+          const description = localizedField(d, 'partnerDescription', locale) || undefined
+          return (
+            <SectionBlock
+              key={section._key}
+              id={meta.id}
+              title={t(meta.titleKey)}
+              abstractText={description}
+              ctaLabel={tButtons('learnMore')}
+              ctaUrl="/partners"
+              image={image}
+              imageRight={imageRight}
+              isDark={isDark}
+              locale={currentLocale}
+            />
+          )
+        }
+
+        const body = (d as Record<string, unknown>)[`${section.key}Body_${locale}`] as PortableTextBlock[] | undefined
+        const ctaLabel = localizedField(d, `${section.key}CtaLabel`, locale) || undefined
+        const ctaUrl = localizedField(d, `${section.key}CtaUrl`, locale) || undefined
 
         return (
           <SectionBlock
