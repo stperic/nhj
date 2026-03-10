@@ -110,17 +110,20 @@ function BentoCard({
                 {learnMore}
                 <span className="inline-block transition-transform group-hover/link:translate-x-1">&rarr;</span>
               </a>
-              {card.ctaLabel && card.ctaUrl && (
-                <a
-                  href={card.ctaUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-accent-500 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-400 sm:text-sm"
-                >
-                  {card.ctaLabel}
-                  <ExternalLinkIcon className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                </a>
-              )}
+              {card.ctaLabel && card.ctaUrl && (() => {
+                const isRelative = card.ctaUrl!.startsWith('/')
+                const resolvedUrl = isRelative ? `/${currentLocale}${card.ctaUrl}` : card.ctaUrl
+                return (
+                  <a
+                    href={resolvedUrl}
+                    {...(!isRelative ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-accent-500 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-400 sm:text-sm"
+                  >
+                    {card.ctaLabel}
+                    {!isRelative && <ExternalLinkIcon className="h-3 w-3 sm:h-3.5 sm:w-3.5" />}
+                  </a>
+                )
+              })()}
             </div>
           </div>
         </div>

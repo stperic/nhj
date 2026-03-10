@@ -71,12 +71,14 @@ export default defineType({
       title: 'Button Link (français)',
       type: 'url',
       fieldset: 'friend',
+      validation: (Rule) => Rule.uri({ allowRelative: true, scheme: ['http', 'https', 'mailto'] }),
     }),
     defineField({
       name: 'friendCtaUrl_en',
       title: 'Button Link (English)',
       type: 'url',
       fieldset: 'friend',
+      validation: (Rule) => Rule.uri({ allowRelative: true, scheme: ['http', 'https', 'mailto'] }),
     }),
     defineField({
       name: 'friendBody_fr',
@@ -142,12 +144,14 @@ export default defineType({
       title: 'Button Link (français)',
       type: 'url',
       fieldset: 'partner',
+      validation: (Rule) => Rule.uri({ allowRelative: true, scheme: ['http', 'https', 'mailto'] }),
     }),
     defineField({
       name: 'partnerCtaUrl_en',
       title: 'Button Link (English)',
       type: 'url',
       fieldset: 'partner',
+      validation: (Rule) => Rule.uri({ allowRelative: true, scheme: ['http', 'https', 'mailto'] }),
     }),
     defineField({
       name: 'partnerBody_fr',
@@ -213,12 +217,14 @@ export default defineType({
       title: 'Button Link (français)',
       type: 'url',
       fieldset: 'auction',
+      validation: (Rule) => Rule.uri({ allowRelative: true, scheme: ['http', 'https', 'mailto'] }),
     }),
     defineField({
       name: 'auctionCtaUrl_en',
       title: 'Button Link (English)',
       type: 'url',
       fieldset: 'auction',
+      validation: (Rule) => Rule.uri({ allowRelative: true, scheme: ['http', 'https', 'mailto'] }),
     }),
     defineField({
       name: 'auctionBody_fr',
@@ -284,12 +290,14 @@ export default defineType({
       title: 'Button Link (français)',
       type: 'url',
       fieldset: 'volunteer',
+      validation: (Rule) => Rule.uri({ allowRelative: true, scheme: ['http', 'https', 'mailto'] }),
     }),
     defineField({
       name: 'volunteerCtaUrl_en',
       title: 'Button Link (English)',
       type: 'url',
       fieldset: 'volunteer',
+      validation: (Rule) => Rule.uri({ allowRelative: true, scheme: ['http', 'https', 'mailto'] }),
     }),
     defineField({
       name: 'volunteerBody_fr',
