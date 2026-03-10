@@ -7,7 +7,7 @@ import { BackLink } from '@/components/shared/back-link'
 import { ArtistSocialLinks } from '@/components/shared/artist-social-links'
 import { ExternalLinkIcon, CalendarIcon, ClockIcon, MapPinIcon } from '@/components/icons'
 import { formatDayLabel, formatTime } from '@/lib/format-date'
-import { getEventDetail } from '@/sanity/fetchers'
+import { getEventDetail, getTimezone } from '@/sanity/fetchers'
 import { urlFor } from '@/sanity/image'
 import { createMetadata } from '@/lib/metadata'
 import { getMusicEventJsonLd } from '@/lib/structured-data'
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: PageProps) {
 export default async function EventDetailPage({ params }: PageProps) {
   const { locale, slug } = await params
   const t = await getTranslations('program')
-  const event = await getEventDetail(slug)
+  const [event, timezone] = await Promise.all([getEventDetail(slug), getTimezone()])
 
   if (!event) notFound()
 
@@ -49,9 +49,9 @@ export default async function EventDetailPage({ params }: PageProps) {
   const ticketLabel = localizedField(event, 'ticketLabel', locale) || t('buyTickets')
   const isSoldOut = event.ticketStatus === 'soldOut'
 
-  const dateLabel = formatDayLabel(event.startTime, locale)
-  const startTimeLabel = formatTime(event.startTime, locale)
-  const endTimeLabel = event.endTime ? formatTime(event.endTime, locale) : null
+  const dateLabel = formatDayLabel(event.startTime, locale, timezone)
+  const startTimeLabel = formatTime(event.startTime, locale, timezone)
+  const endTimeLabel = event.endTime ? formatTime(event.endTime, locale, timezone) : null
 
   return (
     <>

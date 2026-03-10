@@ -3,6 +3,7 @@ import { groq } from 'next-sanity'
 // Shared GROQ fragments to avoid repetition
 const SITE_SETTINGS_PROJECTION = `{
   _id,
+  timezone,
   theme,
   heroDefaultHeading_en,
   heroDefaultHeading_fr,

@@ -28,7 +28,7 @@ export default defineType({
     defineField({
       name: 'live',
       title: 'Live',
-      description: 'When enabled, the program and artists for this edition are visible on the site',
+      description: 'When enabled, the program and artists are visible on the site. Before going live, you can preview by adding ?preview=YEAR to the program URL (e.g. /program?preview=2026).',
       type: 'boolean',
       initialValue: false,
     }),

@@ -52,6 +52,7 @@ export interface HeroButton {
 
 export interface SiteSettings {
   _id: string
+  timezone?: string
   theme?: string
   heroDefaultHeading_en?: string
   heroDefaultHeading_fr?: string

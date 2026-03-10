@@ -9,7 +9,7 @@ import { ArtistSocialLinks } from '@/components/shared/artist-social-links'
 import { Badge } from '@/components/ui/badge'
 import { formatDayLabel, formatTime } from '@/lib/format-date'
 import { eventHref } from '@/lib/routes'
-import { getArtistBySlug } from '@/sanity/fetchers'
+import { getArtistBySlug, getTimezone } from '@/sanity/fetchers'
 import { urlFor } from '@/sanity/image'
 import { createMetadata } from '@/lib/metadata'
 import { localizedField, localizedContent } from '@/lib/localize'
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: PageProps) {
 export default async function ArtistDetailPage({ params }: PageProps) {
   const { locale, slug } = await params
   const t = await getTranslations('program')
-  const artist = await getArtistBySlug(slug)
+  const [artist, timezone] = await Promise.all([getArtistBySlug(slug), getTimezone()])
 
   if (!artist) notFound()
 
@@ -88,7 +88,7 @@ export default async function ArtistDetailPage({ params }: PageProps) {
             <h2 className="mb-6 font-heading text-2xl font-bold text-primary-800">{t('upcomingEvents')}</h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {artist.events.map((event) => (
-                <ArtistEventCard key={event._id} event={event} locale={locale} defaultTicketLabel={t('buyTickets')} />
+                <ArtistEventCard key={event._id} event={event} locale={locale} defaultTicketLabel={t('buyTickets')} timezone={timezone} />
               ))}
             </div>
           </section>
@@ -100,11 +100,11 @@ export default async function ArtistDetailPage({ params }: PageProps) {
   )
 }
 
-function ArtistEventCard({ event, locale, defaultTicketLabel }: { event: ArtistDetail['events'][number]; locale: 'en' | 'fr'; defaultTicketLabel: string }) {
+function ArtistEventCard({ event, locale, defaultTicketLabel, timezone }: { event: ArtistDetail['events'][number]; locale: 'en' | 'fr'; defaultTicketLabel: string; timezone: string }) {
   const title = localizedField(event, 'title', locale)
   const venueName = event.venue ? localizedField(event.venue, 'name', locale) : ''
-  const time = formatTime(event.startTime, locale)
-  const dateLabel = formatDayLabel(event.startTime, locale)
+  const time = formatTime(event.startTime, locale, timezone)
+  const dateLabel = formatDayLabel(event.startTime, locale, timezone)
   const ticketUrl = localizedField(event, 'ticketUrl', locale)
   const ticketLabel = localizedField(event, 'ticketLabel', locale) || defaultTicketLabel
   const isSoldOut = event.ticketStatus === 'soldOut'

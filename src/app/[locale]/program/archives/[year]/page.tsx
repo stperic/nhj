@@ -4,7 +4,7 @@ import { Container } from '@/components/ui/container'
 import { PageHero } from '@/components/shared/page-hero'
 import { ProgramGrid } from '@/components/program/program-grid'
 import { ArchiveYearNav } from '@/components/archives/archive-year-nav'
-import { getArchiveEditionData } from '@/sanity/fetchers'
+import { getArchiveEditionData, getTimezone } from '@/sanity/fetchers'
 import { groupEventsByDay, groupDaysIntoColumns } from '@/lib/group-events'
 import { createMetadata } from '@/lib/metadata'
 
@@ -31,13 +31,16 @@ export async function generateMetadata({ params }: Props) {
 export default async function ArchiveYearPage({ params }: Props) {
   const { year: yearStr } = await params
   const year = parseInt(yearStr, 10)
-  const { edition, events } = await getArchiveEditionData(year)
+  const [{ edition, events }, timezone] = await Promise.all([
+    getArchiveEditionData(year),
+    getTimezone(),
+  ])
 
   if (!edition) notFound()
 
   const t = await getTranslations('archives')
 
-  const days = groupEventsByDay(events)
+  const days = groupEventsByDay(events, timezone)
   const columns = groupDaysIntoColumns(days, 4)
 
   return (
@@ -46,7 +49,7 @@ export default async function ArchiveYearPage({ params }: Props) {
       <Container className="py-16">
         <ArchiveYearNav />
         {events.length > 0 ? (
-          <ProgramGrid columns={columns} maxColumns={4} isArchive />
+          <ProgramGrid columns={columns} maxColumns={4} isArchive timezone={timezone} />
         ) : (
           <p className="text-center text-primary-500">{t('noEvents')}</p>
         )}

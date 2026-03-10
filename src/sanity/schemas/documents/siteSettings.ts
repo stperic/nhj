@@ -8,6 +8,7 @@ export default defineType({
   type: 'document',
   icon: CogIcon,
   groups: [
+    { name: 'general', title: 'General' },
     { name: 'theme', title: 'Theme' },
     { name: 'navbar', title: 'Navbar' },
     { name: 'hero', title: 'Hero', default: true },
@@ -16,6 +17,16 @@ export default defineType({
     { name: 'contact', title: 'Contact & Social' },
   ],
   fields: [
+    // ── General group ─────────────────────────────────
+    defineField({
+      name: 'timezone',
+      title: 'Display Timezone',
+      description: 'IANA timezone used to display event times on the website (e.g. America/Montreal, America/Toronto, Europe/Paris). Defaults to America/Montreal if empty.',
+      type: 'string',
+      group: 'general',
+      initialValue: 'America/Montreal',
+    }),
+
     // ── Theme group ───────────────────────────────────
     defineField({
       name: 'theme',

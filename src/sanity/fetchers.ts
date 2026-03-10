@@ -351,3 +351,11 @@ export async function getSiteSettings(): Promise<SiteSettings | null> {
     return null
   }
 }
+
+const DEFAULT_TZ = 'America/Montreal'
+
+/** Fetch the display timezone from siteSettings (cached via sanityFetch). */
+export async function getTimezone(): Promise<string> {
+  const settings = await getSiteSettings()
+  return settings?.timezone || DEFAULT_TZ
+}

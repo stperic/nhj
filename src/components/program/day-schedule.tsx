@@ -8,9 +8,10 @@ import type { ProgramDay } from '@/types/sanity'
 
 interface DayScheduleProps {
   days: ProgramDay[]
+  timezone?: string
 }
 
-export function DaySchedule({ days }: DayScheduleProps) {
+export function DaySchedule({ days, timezone }: DayScheduleProps) {
   const t = useTranslations('program')
   const locale = useLocale() as 'en' | 'fr'
 
@@ -26,12 +27,12 @@ export function DaySchedule({ days }: DayScheduleProps) {
         {days.map((day) => (
           <div key={day.date}>
             <h3 className="mb-6 border-l-4 border-accent-400 pl-4 font-heading text-xl font-semibold capitalize text-primary-800 md:text-2xl">
-              {formatDayLabel(day.date, locale)}
+              {formatDayLabel(day.date, locale, timezone)}
             </h3>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {day.events.map((event) => {
-                const time = formatTime(event.startTime, locale)
+                const time = formatTime(event.startTime, locale, timezone)
                 const title = localizedField(event, 'title', locale)
                 const venueName = event.venue
                   ? localizedField(event.venue, 'name', locale)

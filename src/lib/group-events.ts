@@ -1,11 +1,12 @@
 import type { ProgramEvent, ProgramDay, ProgramColumn, Artist } from '@/types/sanity'
+import { getFestivalDate } from '@/lib/timezone'
 
 /** Group events by the date portion of startTime, sorted chronologically */
-export function groupEventsByDay(events: ProgramEvent[]): ProgramDay[] {
+export function groupEventsByDay(events: ProgramEvent[], tz?: string): ProgramDay[] {
   const map = new Map<string, ProgramEvent[]>()
 
   for (const event of events) {
-    const date = event.startTime.slice(0, 10) // "YYYY-MM-DD"
+    const date = getFestivalDate(event.startTime, tz)
     const existing = map.get(date)
     if (existing) {
       existing.push(event)
@@ -18,7 +19,7 @@ export function groupEventsByDay(events: ProgramEvent[]): ProgramDay[] {
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([date, dayEvents]) => ({
       date,
-      events: dayEvents.sort((a, b) => a.startTime.localeCompare(b.startTime)),
+      events: dayEvents.sort((a, b) => new Date(a.startTime).getTime() - new Date(b.startTime).getTime()),
     }))
 }
 

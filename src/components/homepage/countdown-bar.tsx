@@ -20,6 +20,7 @@ interface CountdownBarProps {
   endDate: string
   testDateTime?: string
   events?: CountdownEvent[]
+  timezone?: string
 }
 
 interface TimeLeft {
@@ -93,7 +94,7 @@ function getUpcomingSlots(events: CountdownEvent[], now: number): UpcomingSlot[]
   return slots
 }
 
-export function CountdownBar({ startDate, endDate, testDateTime, events }: CountdownBarProps) {
+export function CountdownBar({ startDate, endDate, testDateTime, events, timezone }: CountdownBarProps) {
   const t = useTranslations('countdown')
   const locale = useLocale() as 'en' | 'fr'
   const start = new Date(startDate)
@@ -194,7 +195,7 @@ export function CountdownBar({ startDate, endDate, testDateTime, events }: Count
                   {eventTitle}
                 </span>
                 <span className="text-sm font-medium text-accent-400 sm:text-lg lg:text-xl">
-                  {formatTime(currentSlot.event.startTime, locale)}
+                  {formatTime(currentSlot.event.startTime, locale, timezone)}
                 </span>
               </Link>
             ) : (

@@ -51,6 +51,8 @@ export async function generateMetadata() {
   }
 }
 
+const DEFAULT_TZ = 'America/Montreal'
+
 function renderSection(
   key: string,
   data: HomepageData,
@@ -59,6 +61,8 @@ function renderSection(
   showcaseArticles: NewsArticle[],
   aboutContent: PortableTextBlock[] | null | undefined,
 ) {
+  const tz = data.siteSettings?.timezone || DEFAULT_TZ
+
   switch (key) {
     case 'showcaseNews':
       return showcaseArticles.length > 0 ? (
@@ -76,6 +80,7 @@ function renderSection(
           endDate={data.edition.endDate}
           testDateTime={data.testDateTime}
           events={data.allEvents}
+          timezone={tz}
         />
       ) : null
     case 'artists': {
@@ -87,7 +92,7 @@ function renderSection(
     }
     case 'program': {
       if (!data.editionId || !data.edition?.live) return null
-      const programDays = groupEventsByDay(data.allEvents)
+      const programDays = groupEventsByDay(data.allEvents, tz)
       return programDays.length > 0 ? (
         <ProgramCta key={key} days={programDays} />
       ) : null

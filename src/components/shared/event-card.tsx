@@ -8,7 +8,7 @@ import { localizedField } from '@/lib/localize'
 import { formatTime } from '@/lib/format-date'
 import type { Event } from '@/types/sanity'
 
-export function EventCard({ event }: { event: Event }) {
+export function EventCard({ event, timezone }: { event: Event; timezone?: string }) {
   const locale = useLocale() as 'en' | 'fr'
   const t = useTranslations('program')
   const title = localizedField(event, 'title', locale)
@@ -17,7 +17,7 @@ export function EventCard({ event }: { event: Event }) {
     : ''
   const artist = event.artists?.[0]
 
-  const time = formatTime(event.startTime, locale)
+  const time = formatTime(event.startTime, locale, timezone)
 
   const ticketUrl = localizedField(event, 'ticketUrl', locale)
   const ticketLabel = localizedField(event, 'ticketLabel', locale) || t('buyTickets')

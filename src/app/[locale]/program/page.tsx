@@ -8,7 +8,7 @@ import { VenuesSection } from '@/components/program/venues-section'
 import { FaqsSection } from '@/components/program/faqs-section'
 import { ArchivesIndex } from '@/components/archives/archives-index'
 import { RichText } from '@/components/shared/rich-text'
-import { getProgramPageData } from '@/sanity/fetchers'
+import { getProgramPageData, getTimezone } from '@/sanity/fetchers'
 import { groupEventsByDay, groupDaysIntoColumns, extractUniqueArtists } from '@/lib/group-events'
 import { createMetadata } from '@/lib/metadata'
 import { localizedField } from '@/lib/localize'
@@ -37,6 +37,7 @@ function renderSection(
     columns,
     maxColumns,
     testDateTime,
+    timezone,
     venues,
     faqs,
   }: {
@@ -44,6 +45,7 @@ function renderSection(
     columns: ProgramColumn[]
     maxColumns: number
     testDateTime?: string
+    timezone: string
     venues: Venue[]
     faqs: FaqItem[]
   },
@@ -53,7 +55,7 @@ function renderSection(
       return artists.length > 0 ? <ArtistSlider key={key} artists={artists} /> : null
     case 'program':
       return columns.length > 0 ? (
-        <ProgramGrid key={key} columns={columns} maxColumns={maxColumns} testDateTime={testDateTime} />
+        <ProgramGrid key={key} columns={columns} maxColumns={maxColumns} testDateTime={testDateTime} timezone={timezone} />
       ) : null
     case 'venues':
       return <VenuesSection key={key} venues={venues} />
@@ -64,15 +66,20 @@ function renderSection(
   }
 }
 
-export default async function ProgramPage() {
+export default async function ProgramPage({ searchParams }: { searchParams: Promise<{ preview?: string }> }) {
   const locale = (await getLocale()) as 'en' | 'fr'
   const t = await getTranslations('program')
-  const { events, programPage, venues, faqs, archivedEditions } = await getProgramPageData()
+  const [{ events, programPage, venues, faqs, archivedEditions }, timezone, resolvedParams] = await Promise.all([
+    getProgramPageData(),
+    getTimezone(),
+    searchParams,
+  ])
 
   const edition = programPage?.edition
-  const isLive = edition?.live === true
+  const previewToken = resolvedParams.preview
+  const isLive = edition?.live === true || (!!previewToken && previewToken === String(edition?.year))
   const aboutContent = locale === 'fr' ? edition?.about_fr : edition?.about_en
-  const days = groupEventsByDay(events)
+  const days = groupEventsByDay(events, timezone)
   const maxColumns = programPage?.maxColumns ?? 4
   const columns = groupDaysIntoColumns(days, maxColumns)
   const artists = extractUniqueArtists(events)
@@ -99,7 +106,7 @@ export default async function ProgramPage() {
           )}
           {isLive &&
             sectionKeys.map((key) =>
-              renderSection(key, { artists, columns, maxColumns, testDateTime: programPage?.testDateTime, venues, faqs })
+              renderSection(key, { artists, columns, maxColumns, testDateTime: programPage?.testDateTime, timezone, venues, faqs })
             )}
           {previousEditionsDisplay !== 'hidden' && archivedEditions.length > 0 && (
             <div className="border-t border-primary-200 py-12">

@@ -15,6 +15,7 @@ interface ProgramGridProps {
   columns: ProgramColumn[]
   maxColumns?: number
   testDateTime?: string
+  timezone?: string
   isArchive?: boolean
 }
 
@@ -58,7 +59,7 @@ interface EventData {
   isCancelled: boolean
 }
 
-function resolveEventData(event: ProgramEvent, locale: 'en' | 'fr', t: ProgramT, status: EventStatus): EventData {
+function resolveEventData(event: ProgramEvent, locale: 'en' | 'fr', t: ProgramT, status: EventStatus, tz?: string): EventData {
   return {
     title: localizedField(event, 'title', locale),
     venueName: event.venue ? localizedField(event.venue, 'name', locale) : undefined,
@@ -68,8 +69,8 @@ function resolveEventData(event: ProgramEvent, locale: 'en' | 'fr', t: ProgramT,
     ticketLabel: localizedField(event, 'ticketLabel', locale) || t('buyTickets'),
     isSoldOut: event.ticketStatus === 'soldOut',
     time: event.endTime
-      ? `${formatTime(event.startTime, locale)} – ${formatTime(event.endTime, locale)}`
-      : formatTime(event.startTime, locale),
+      ? `${formatTime(event.startTime, locale, tz)} – ${formatTime(event.endTime, locale, tz)}`
+      : formatTime(event.startTime, locale, tz),
     isPast: status === 'past',
     isLive: status === 'live',
     isCancelled: event.cancelled === true,
@@ -102,7 +103,7 @@ function LiveIndicator({ t, size = 'sm' }: { t: ProgramT; size?: 'sm' | 'md' }) 
 
 // ── ProgramGrid ──────────────────────────────────────
 
-export function ProgramGrid({ columns, maxColumns = 4, testDateTime, isArchive = false }: ProgramGridProps) {
+export function ProgramGrid({ columns, maxColumns = 4, testDateTime, timezone, isArchive = false }: ProgramGridProps) {
   const t = useTranslations('program')
   const locale = useLocale() as 'en' | 'fr'
   const [showPast, setShowPast] = useState(false)
@@ -198,7 +199,7 @@ export function ProgramGrid({ columns, maxColumns = 4, testDateTime, isArchive =
                   : 'border border-primary-200 text-primary-600 hover:bg-primary-50'
               )}
             >
-              {formatShortDayLabel(date, locale)}
+              {formatShortDayLabel(date, locale, timezone)}
             </button>
           ))}
         </div>
@@ -234,7 +235,7 @@ export function ProgramGrid({ columns, maxColumns = 4, testDateTime, isArchive =
             <div key={day.date} className="flex flex-col gap-4">
               {day.events.map((event) => (
                 <Link key={event._id} href={eventHref(event, locale) as '/'} className="block">
-                  <ExpandedEventCard event={event} locale={locale} t={t} status={resolveStatus(event)} />
+                  <ExpandedEventCard event={event} locale={locale} t={t} status={resolveStatus(event)} tz={timezone} />
                 </Link>
               ))}
             </div>
@@ -248,7 +249,7 @@ export function ProgramGrid({ columns, maxColumns = 4, testDateTime, isArchive =
               {column.days.map((day) => (
                 <div key={day.date}>
                   <h3 className="text-center font-heading text-lg font-semibold capitalize text-primary-800">
-                    {formatDayLabel(day.date, locale)}
+                    {formatDayLabel(day.date, locale, timezone)}
                   </h3>
                   {/* Horizontal rule under date */}
                   <div className="mt-2 h-px rounded-full bg-accent-300" />
@@ -256,7 +257,7 @@ export function ProgramGrid({ columns, maxColumns = 4, testDateTime, isArchive =
                     {day.events.map((event) => (
                       <Link key={event._id} href={eventHref(event, locale) as '/'} className="block w-full">
                         <div className="mx-auto h-3 w-px rounded-full bg-accent-300" />
-                        <CompactEventCard event={event} locale={locale} t={t} status={resolveStatus(event)} />
+                        <CompactEventCard event={event} locale={locale} t={t} status={resolveStatus(event)} tz={timezone} />
                       </Link>
                     ))}
                   </div>
@@ -277,10 +278,11 @@ interface EventCardProps {
   locale: 'en' | 'fr'
   t: ProgramT
   status: EventStatus
+  tz?: string
 }
 
-function CompactEventCard({ event, locale, t, status }: EventCardProps) {
-  const d = resolveEventData(event, locale, t, status)
+function CompactEventCard({ event, locale, t, status, tz }: EventCardProps) {
+  const d = resolveEventData(event, locale, t, status, tz)
 
   return (
     <div className={cn('flex gap-3 rounded-xl p-3 shadow-sm transition-shadow', statusCardClass(d))}>
@@ -330,8 +332,8 @@ function CompactEventCard({ event, locale, t, status }: EventCardProps) {
   )
 }
 
-function ExpandedEventCard({ event, locale, t, status }: EventCardProps) {
-  const d = resolveEventData(event, locale, t, status)
+function ExpandedEventCard({ event, locale, t, status, tz }: EventCardProps) {
+  const d = resolveEventData(event, locale, t, status, tz)
 
   return (
     <div className={cn('flex gap-5 rounded-xl p-4 shadow-sm transition-shadow', statusCardClass(d))}>
