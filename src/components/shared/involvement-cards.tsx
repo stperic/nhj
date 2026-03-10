@@ -39,7 +39,7 @@ interface CardConfig {
 const ASPECT_BY_SIZE: Record<CardSize, string> = {
   small: 'aspect-[16/7]',
   medium: 'aspect-[4/3]',
-  large: 'aspect-[4/3] md:aspect-auto md:h-full',
+  large: 'aspect-[4/3]',
   banner: 'aspect-[21/9] sm:aspect-[3/1]',
 }
 
@@ -48,11 +48,13 @@ function BentoCard({
   learnMore,
   locale,
   index,
+  spanRows,
 }: {
   card: CardConfig
   learnMore: string
   locale: string
   index: number
+  spanRows?: boolean
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: '-60px' })
@@ -66,7 +68,7 @@ function BentoCard({
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94], delay: index * 0.12 }}
       className={`group relative overflow-hidden rounded-2xl ${card.bgColor} ${
-        card.size === 'large' ? 'md:col-span-1 md:row-span-2' : ''
+        spanRows ? 'md:col-span-1 md:row-span-2' : ''
       } ${card.size === 'banner' ? 'md:col-span-2' : ''}`}
     >
       <div className={`relative w-full overflow-hidden ${ASPECT_BY_SIZE[card.size]}`}>
@@ -205,9 +207,11 @@ export function InvolvementCards({ data, locale, titleOverride, cardSizes }: Inv
 
   const { banners, gridCards } = buildGridLayout(allCards)
 
-  // Determine grid row count based on large cards
-  const hasLarge = gridCards.some((c) => c.size === 'large')
-  const gridRowClass = hasLarge ? 'md:grid-rows-2' : ''
+  // Only use row-span-2 when there's a mix of large and non-large cards
+  const largeCount = gridCards.filter((c) => c.size === 'large').length
+  const nonLargeCount = gridCards.length - largeCount
+  const useRowSpan = largeCount > 0 && nonLargeCount > 0
+  const gridRowClass = useRowSpan ? 'md:grid-rows-2' : ''
 
   return (
     <section className="px-4 py-10 sm:px-6 md:py-14 lg:px-8">
@@ -226,7 +230,7 @@ export function InvolvementCards({ data, locale, titleOverride, cardSizes }: Inv
         {gridCards.length > 0 && (
           <div className={`grid grid-cols-1 gap-4 md:grid-cols-2 ${gridRowClass} md:gap-5`}>
             {gridCards.map((card, i) => (
-              <BentoCard key={card.key} card={card} learnMore={t('learnMore')} locale={currentLocale} index={i} />
+              <BentoCard key={card.key} card={card} learnMore={t('learnMore')} locale={currentLocale} index={i} spanRows={useRowSpan && card.size === 'large'} />
             ))}
           </div>
         )}
