@@ -251,8 +251,7 @@ export interface Partner {
   name_en: string
   logo?: SanityImage
   url?: string
-  tier: 'business' | 'public' | 'community' | 'individual'
-  level?: 'platinum' | 'gold' | 'silver' | 'bronze'
+  level: 'platinum' | 'gold' | 'silver' | 'bronze'
 }
 
 export interface NewsArticle {

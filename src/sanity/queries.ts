@@ -127,13 +127,12 @@ export const HOMEPAGE_QUERY = groq`{
     artists[]->{_id, name, slug, photo}
   },
   "latestNews": *[_type == "newsArticle" && archived != true] | order(publishedAt desc)[0...3] ${NEWS_CARD_PROJECTION},
-  "partners": *[_type == "partner"] | order(tier asc, order asc) {
+  "partners": *[_type == "partner"] | order(order asc) {
     _id,
     name_fr,
     name_en,
     logo,
     url,
-    tier,
     level
   },
   "allEvents": *[_type == "event" && confirmed == true && edition._ref == *[_type == "programPage"][0].edition._ref] | order(startTime asc) ${EVENT_PROJECTION},
