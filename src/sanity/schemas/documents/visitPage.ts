@@ -7,10 +7,9 @@ export default defineType({
   title: 'Plan Your Visit',
   type: 'document',
   icon: PinIcon,
-  fieldsets: [
+  groups: [
+    { name: 'content', title: 'Content', default: true },
     { name: 'hero', title: 'Hero' },
-    { name: 'sections', title: 'Sections' },
-    { name: 'map', title: 'Map' },
   ],
   preview: {
     prepare() {
@@ -23,7 +22,7 @@ export default defineType({
       name: 'mapEmbedUrl',
       title: 'Google Maps Embed URL',
       type: 'url',
-      fieldset: 'map',
+      group: 'content',
       initialValue: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11240.5!2d-71.9444!3d45.2833!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cb63b8c11b1b1b1%3A0x1b1b1b1b1b1b1b1b!2sNorth%20Hatley%2C%20QC!5e0!3m2!1sfr!2sca!4v1',
       description: "URL d'intégration Google Maps pour North Hatley",
     }),
@@ -34,7 +33,7 @@ export default defineType({
       title: 'Page Sections',
       type: 'array',
       description: 'Drag to reorder sections. Remove a section to hide it. Each section contains its own content.',
-      fieldset: 'sections',
+      group: 'content',
       of: [
         {
           type: 'object',

@@ -8,7 +8,7 @@ import { VenuesSection } from '@/components/program/venues-section'
 import { FaqsSection } from '@/components/program/faqs-section'
 import { ArchivesIndex } from '@/components/archives/archives-index'
 import { RichText } from '@/components/shared/rich-text'
-import { getProgramPageData, getTimezone } from '@/sanity/fetchers'
+import { getProgramPageData, getArchivesPageData, getTimezone } from '@/sanity/fetchers'
 import { groupEventsByDay, groupDaysIntoColumns, extractUniqueArtists } from '@/lib/group-events'
 import { createMetadata } from '@/lib/metadata'
 import { localizedField } from '@/lib/localize'
@@ -69,8 +69,9 @@ function renderSection(
 export default async function ProgramPage({ searchParams }: { searchParams: Promise<{ preview?: string }> }) {
   const locale = (await getLocale()) as 'en' | 'fr'
   const t = await getTranslations('program')
-  const [{ events, programPage, venues, faqs, archivedEditions }, timezone, resolvedParams] = await Promise.all([
+  const [{ events, programPage, venues, faqs, archivedEditions }, archivesPage, timezone, resolvedParams] = await Promise.all([
     getProgramPageData(),
+    getArchivesPageData(),
     getTimezone(),
     searchParams,
   ])
@@ -85,6 +86,8 @@ export default async function ProgramPage({ searchParams }: { searchParams: Prom
   const artists = extractUniqueArtists(events)
 
   const previousEditionsDisplay = programPage?.previousEditionsDisplay ?? 'button'
+  const previousEditionsTitle = localizedField(archivesPage, 'heroTitle', locale) || t('previousEditions')
+  const previousEditionsButton = localizedField(archivesPage, 'buttonLabel', locale) || previousEditionsTitle
 
   const sectionKeys = programPage?.sections?.length
     ? programPage.sections.map((s) => s.key)
@@ -113,7 +116,7 @@ export default async function ProgramPage({ searchParams }: { searchParams: Prom
               {previousEditionsDisplay === 'list' ? (
                 <>
                   <h2 className="mb-8 text-center font-heading text-2xl text-primary-800 md:text-3xl">
-                    {t('previousEditions')}
+                    {previousEditionsTitle}
                   </h2>
                   <div className="mx-auto max-w-2xl">
                     <ArchivesIndex editions={archivedEditions} locale={locale} fromProgram />
@@ -125,7 +128,7 @@ export default async function ProgramPage({ searchParams }: { searchParams: Prom
                     href={`/${locale}/program/archives`}
                     className="inline-flex items-center gap-2 rounded-full border-2 border-accent-400 px-6 py-3 font-medium text-accent-700 transition-colors hover:bg-accent-50"
                   >
-                    {t('previousEditions')}
+                    {previousEditionsButton}
                     <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                     </svg>

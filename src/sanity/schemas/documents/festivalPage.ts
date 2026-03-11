@@ -7,11 +7,9 @@ export default defineType({
   title: 'The Festival',
   type: 'document',
   icon: StarIcon,
-  fieldsets: [
+  groups: [
+    { name: 'content', title: 'Content', default: true },
     { name: 'hero', title: 'Hero' },
-    { name: 'mission', title: 'Mission' },
-    { name: 'story', title: 'Story / Histoire' },
-    { name: 'gallery', title: 'Gallery' },
   ],
   preview: {
     prepare() {
@@ -25,42 +23,42 @@ export default defineType({
       title: 'Mission (français)',
       type: 'array',
       of: [defineArrayMember({ type: 'block' })],
-      fieldset: 'mission',
+      group: 'content',
     }),
     defineField({
       name: 'mission_en',
       title: 'Mission (anglais)',
       type: 'array',
       of: [defineArrayMember({ type: 'block' })],
-      fieldset: 'mission',
+      group: 'content',
     }),
     defineField({
       name: 'story_fr',
       title: 'Histoire (français)',
       type: 'array',
       of: [defineArrayMember({ type: 'block' })],
-      fieldset: 'story',
+      group: 'content',
     }),
     defineField({
       name: 'story_en',
       title: 'Story (English)',
       type: 'array',
       of: [defineArrayMember({ type: 'block' })],
-      fieldset: 'story',
+      group: 'content',
     }),
     defineField({
       name: 'storyImage',
       title: 'Image histoire',
       type: 'image',
       options: { hotspot: true },
-      fieldset: 'story',
+      group: 'content',
     }),
     defineField({
       name: 'bottomImages',
       title: 'Gallery Images',
       type: 'array',
       of: [defineArrayMember({ type: 'galleryImage' })],
-      fieldset: 'gallery',
+      group: 'content',
     }),
   ],
 })

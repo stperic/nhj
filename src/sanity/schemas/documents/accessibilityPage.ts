@@ -7,9 +7,9 @@ export default defineType({
   title: 'Accessibility Statement',
   type: 'document',
   icon: AccessDeniedIcon,
-  fieldsets: [
+  groups: [
+    { name: 'content', title: 'Content', default: true },
     { name: 'hero', title: 'Hero' },
-    { name: 'content', title: 'Content' },
   ],
   preview: {
     prepare() {
@@ -22,6 +22,7 @@ export default defineType({
       name: 'body_fr',
       title: 'Contenu (français)',
       type: 'array',
+      group: 'content',
       of: [
         defineArrayMember({
           type: 'block',
@@ -32,12 +33,12 @@ export default defineType({
           ],
         }),
       ],
-      fieldset: 'content',
     }),
     defineField({
       name: 'body_en',
       title: 'Content (English)',
       type: 'array',
+      group: 'content',
       of: [
         defineArrayMember({
           type: 'block',
@@ -48,7 +49,6 @@ export default defineType({
           ],
         }),
       ],
-      fieldset: 'content',
     }),
   ],
 })

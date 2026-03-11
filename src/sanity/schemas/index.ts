@@ -22,6 +22,7 @@ import contactPage from './documents/contactPage'
 import privacyPage from './documents/privacyPage'
 import accessibilityPage from './documents/accessibilityPage'
 import galleryPage from './documents/galleryPage'
+import archivesPage from './documents/archivesPage'
 import heroSlide from './objects/heroSlide'
 import teamMember from './objects/teamMember'
 import galleryImage from './objects/galleryImage'
@@ -41,6 +42,7 @@ export const schemaTypes = [
   privacyPage,
   accessibilityPage,
   galleryPage,
+  archivesPage,
   venue,
   artist,
   partner,

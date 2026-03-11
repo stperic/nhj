@@ -7,10 +7,9 @@ export default defineType({
   title: 'Media Kit',
   type: 'document',
   icon: DocumentsIcon,
-  fieldsets: [
+  groups: [
+    { name: 'content', title: 'Content', default: true },
     { name: 'hero', title: 'Hero' },
-    { name: 'press', title: 'Press / Presse' },
-    { name: 'mediaKit', title: 'Media Kit' },
   ],
   preview: {
     prepare() {
@@ -24,34 +23,34 @@ export default defineType({
       title: 'Presse (français)',
       type: 'array',
       of: [defineArrayMember({ type: 'block' })],
-      fieldset: 'press',
+      group: 'content',
     }),
     defineField({
       name: 'press_en',
       title: 'Press (English)',
       type: 'array',
       of: [defineArrayMember({ type: 'block' })],
-      fieldset: 'press',
+      group: 'content',
     }),
     defineField({
       name: 'mediaKitDescription_fr',
       title: 'Description kit média (français)',
       type: 'array',
       of: [defineArrayMember({ type: 'block' })],
-      fieldset: 'mediaKit',
+      group: 'content',
     }),
     defineField({
       name: 'mediaKitDescription_en',
       title: 'Media Kit Description (English)',
       type: 'array',
       of: [defineArrayMember({ type: 'block' })],
-      fieldset: 'mediaKit',
+      group: 'content',
     }),
     defineField({
       name: 'mediaKitUrl',
       title: 'Media Kit Download URL',
       type: 'url',
-      fieldset: 'mediaKit',
+      group: 'content',
       description: 'Lien vers le kit média téléchargeable (PDF, ZIP, etc.)',
     }),
   ],

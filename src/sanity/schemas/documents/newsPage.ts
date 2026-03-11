@@ -7,12 +7,12 @@ export default defineType({
   title: 'News Page',
   type: 'document',
   icon: ComposeIcon,
-  fieldsets: [
-    { name: 'hero', title: 'Hero' },
+  groups: [
+    { name: 'hero', title: 'Hero', default: true },
   ],
   preview: {
     prepare() {
-      return { title: 'News Page / Page nouvelles' }
+      return { title: 'News Landing Page / Page nouvelles' }
     },
   },
   fields: [

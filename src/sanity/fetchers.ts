@@ -23,6 +23,7 @@ import {
   EVENT_DETAIL_QUERY,
   ARTIST_DETAIL_QUERY,
   GALLERY_PAGE_QUERY,
+  ARCHIVES_PAGE_QUERY,
   ARCHIVED_EDITIONS_QUERY,
   ARCHIVE_EDITION_EVENTS_QUERY,
   PARTNERS_PAGE_QUERY,
@@ -49,6 +50,7 @@ import type {
   ContactPageData,
   LegalPageData,
   GalleryPageData,
+  ArchivesPageData,
   ArchivedEdition,
   ArchiveEditionData,
   PartnersPageResult,
@@ -336,6 +338,16 @@ export async function getGalleryPageData(): Promise<GalleryPageData | null> {
     return (data as GalleryPageData) ?? null
   } catch (error) {
     console.error('Failed to fetch gallery page data:', error)
+    return null
+  }
+}
+
+export async function getArchivesPageData(): Promise<ArchivesPageData | null> {
+  try {
+    const { data } = await sanityFetch({ query: ARCHIVES_PAGE_QUERY })
+    return (data as ArchivesPageData) ?? null
+  } catch (error) {
+    console.error('Failed to fetch archives page data:', error)
     return null
   }
 }

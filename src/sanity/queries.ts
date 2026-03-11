@@ -212,7 +212,7 @@ export const VISIT_PAGE_QUERY = groq`{
       buttonUrl
     }
   },
-  "lodging": *[_type == "lodging"] | order(officialPartner desc, promo desc, order asc, name_en asc) {
+  "lodging": *[_type == "lodging" && hidden != true] | order(officialPartner desc, promo desc, order asc, name_en asc) {
     _id,
     name_en,
     name_fr,
@@ -224,7 +224,7 @@ export const VISIT_PAGE_QUERY = groq`{
     promo,
     officialPartner
   },
-  "dining": *[_type == "dining"] | order(officialPartner desc, promo desc, order asc, name_en asc) {
+  "dining": *[_type == "dining" && hidden != true] | order(officialPartner desc, promo desc, order asc, name_en asc) {
     _id,
     name_en,
     name_fr,
@@ -237,7 +237,7 @@ export const VISIT_PAGE_QUERY = groq`{
     promo,
     officialPartner
   },
-  "shopping": *[_type == "shopping"] | order(officialPartner desc, promo desc, order asc, name_en asc) {
+  "shopping": *[_type == "shopping" && hidden != true] | order(officialPartner desc, promo desc, order asc, name_en asc) {
     _id,
     name_en,
     name_fr,
@@ -249,7 +249,7 @@ export const VISIT_PAGE_QUERY = groq`{
     promo,
     officialPartner
   },
-  "activities": *[_type == "activity"] | order(officialPartner desc, promo desc, order asc, name_en asc) {
+  "activities": *[_type == "activity" && hidden != true] | order(officialPartner desc, promo desc, order asc, name_en asc) {
     _id,
     name_en,
     name_fr,
@@ -609,6 +609,18 @@ export const GALLERY_PAGE_QUERY = groq`*[_type == "galleryPage"][0] {
 }`
 
 // ── Archives ─────────────────────────────────────────
+
+export const ARCHIVES_PAGE_QUERY = groq`*[_type == "archivesPage"][0] {
+  _id,
+  heroImage,
+  heroImageAlign,
+  heroTitle_en,
+  heroTitle_fr,
+  heroSubtitle_en,
+  heroSubtitle_fr,
+  buttonLabel_en,
+  buttonLabel_fr
+}`
 
 export const ARCHIVED_EDITIONS_QUERY = groq`*[_type == "edition" && archive == true] | order(year desc) {
   _id,

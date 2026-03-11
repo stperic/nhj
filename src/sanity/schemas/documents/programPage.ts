@@ -7,9 +7,10 @@ export default defineType({
   title: 'Program Page',
   type: 'document',
   icon: CalendarIcon,
-  fieldsets: [
+  groups: [
+    { name: 'content', title: 'Content', default: true },
     { name: 'hero', title: 'Hero' },
-    { name: 'grid', title: 'Program Grid Layout' },
+    { name: 'grid', title: 'Grid Settings' },
   ],
   preview: {
     prepare() {
@@ -24,12 +25,14 @@ export default defineType({
       description: 'Select the active edition to display on the program page and homepage',
       type: 'reference',
       to: [{ type: 'edition' }],
+      group: 'content',
     }),
     defineField({
       name: 'sections',
       title: 'Page Sections',
       description: 'Drag to reorder sections on the program page. Remove a section to hide it.',
       type: 'array',
+      group: 'content',
       of: [
         defineArrayMember({
           type: 'object',
@@ -70,6 +73,7 @@ export default defineType({
       title: 'Previous Editions Display',
       description: 'How to show previous editions on the program page',
       type: 'string',
+      group: 'content',
       options: {
         list: [
           { title: 'Button (link to archives page)', value: 'button' },
@@ -85,14 +89,14 @@ export default defineType({
       title: 'Test Date/Time',
       description: 'Override the current time for testing event status (past/live/upcoming). Leave empty to use real time.',
       type: 'datetime',
-      fieldset: 'grid',
+      group: 'grid',
     }),
     defineField({
       name: 'maxColumns',
       title: 'Max Columns',
       description: 'Maximum number of day columns on the program grid (default 4)',
       type: 'number',
-      fieldset: 'grid',
+      group: 'grid',
       initialValue: 4,
       validation: (Rule) => Rule.min(1).max(6).integer(),
     }),
@@ -101,7 +105,7 @@ export default defineType({
       title: 'Merge Threshold',
       description: 'Days with this many events or fewer will be merged into an adjacent column (default 3)',
       type: 'number',
-      fieldset: 'grid',
+      group: 'grid',
       initialValue: 3,
       validation: (Rule) => Rule.min(1).max(10).integer(),
     }),

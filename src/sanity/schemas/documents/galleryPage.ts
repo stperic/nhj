@@ -7,7 +7,8 @@ export default defineType({
   title: 'Gallery',
   type: 'document',
   icon: ImagesIcon,
-  fieldsets: [
+  groups: [
+    { name: 'content', title: 'Content', default: true },
     { name: 'hero', title: 'Hero' },
   ],
   preview: {
@@ -22,6 +23,7 @@ export default defineType({
       title: 'Gallery Images',
       description: 'Upload photos. Each image can have a credit and optionally be linked to an edition or event.',
       type: 'array',
+      group: 'content',
       of: [
         defineArrayMember({
           type: 'object',
@@ -36,7 +38,7 @@ export default defineType({
             }),
             defineField({
               name: 'credit_fr',
-              title: 'Cr\u00e9dit photo (fran\u00e7ais)',
+              title: 'Crédit photo (français)',
               type: 'string',
             }),
             defineField({
@@ -77,11 +79,11 @@ export default defineType({
             prepare({ media, credit, year, edition, event }) {
               const parts: string[] = []
               if (year) parts.push(`${year}`)
-              if (edition) parts.push(`\u00c9dition ${edition}`)
+              if (edition) parts.push(`Édition ${edition}`)
               if (event) parts.push(event)
               return {
-                title: credit || 'Sans cr\u00e9dit',
-                subtitle: parts.join(' \u2014 '),
+                title: credit || 'Sans crédit',
+                subtitle: parts.join(' — '),
                 media,
               }
             },

@@ -23,7 +23,7 @@ export async function TeamBoard({ members }: TeamBoardProps) {
         <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
           {members.map((member) => (
             <div key={member._key} className="flex flex-col items-center text-center">
-              <div className="relative mb-4 h-32 w-32 overflow-hidden rounded-full md:h-40 md:w-40">
+              <div className="relative mb-4 h-32 w-32 overflow-hidden rounded-full bg-primary-100 md:h-40 md:w-40">
                 {member.photo ? (
                   <Image
                     src={urlFor(member.photo).width(320).height(320).url()}

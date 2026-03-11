@@ -7,12 +7,9 @@ export default defineType({
   title: 'Our Team',
   type: 'document',
   icon: UsersIcon,
-  fieldsets: [
+  groups: [
+    { name: 'content', title: 'Content', default: true },
     { name: 'hero', title: 'Hero' },
-    { name: 'join', title: 'Join the Adventure' },
-    { name: 'board', title: 'Board Members' },
-    { name: 'founders', title: 'Founders' },
-    { name: 'gallery', title: 'Gallery' },
   ],
   preview: {
     prepare() {
@@ -26,21 +23,21 @@ export default defineType({
       title: 'Rejoindre l\'aventure (français)',
       type: 'array',
       of: [defineArrayMember({ type: 'block' })],
-      fieldset: 'join',
+      group: 'content',
     }),
     defineField({
       name: 'joinAdventure_en',
       title: 'Join the Adventure (English)',
       type: 'array',
       of: [defineArrayMember({ type: 'block' })],
-      fieldset: 'join',
+      group: 'content',
     }),
     defineField({
       name: 'boardMembers',
       title: 'Membres du CA',
       type: 'array',
       of: [defineArrayMember({ type: 'teamMember' })],
-      fieldset: 'board',
+      group: 'content',
       description: 'Ajoutez, réordonnez ou supprimez des membres.',
     }),
     defineField({
@@ -48,21 +45,21 @@ export default defineType({
       title: 'Fondateurs (français)',
       type: 'array',
       of: [defineArrayMember({ type: 'block' })],
-      fieldset: 'founders',
+      group: 'content',
     }),
     defineField({
       name: 'founders_en',
       title: 'Founders (English)',
       type: 'array',
       of: [defineArrayMember({ type: 'block' })],
-      fieldset: 'founders',
+      group: 'content',
     }),
     defineField({
       name: 'bottomImages',
       title: 'Gallery Images',
       type: 'array',
       of: [defineArrayMember({ type: 'galleryImage' })],
-      fieldset: 'gallery',
+      group: 'content',
     }),
   ],
 })

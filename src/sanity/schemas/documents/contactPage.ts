@@ -7,9 +7,9 @@ export default defineType({
   title: 'Contact',
   type: 'document',
   icon: EnvelopeIcon,
-  fieldsets: [
+  groups: [
+    { name: 'content', title: 'Content', default: true },
     { name: 'hero', title: 'Hero' },
-    { name: 'content', title: 'Content' },
   ],
   preview: {
     prepare() {
@@ -23,14 +23,14 @@ export default defineType({
       title: 'Introduction (français)',
       type: 'array',
       of: [defineArrayMember({ type: 'block' })],
-      fieldset: 'content',
+      group: 'content',
     }),
     defineField({
       name: 'intro_en',
       title: 'Introduction (English)',
       type: 'array',
       of: [defineArrayMember({ type: 'block' })],
-      fieldset: 'content',
+      group: 'content',
     }),
   ],
 })

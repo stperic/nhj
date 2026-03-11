@@ -294,6 +294,7 @@ export interface FaqItem {
 
 export interface Lodging {
   _id: string
+  hidden?: boolean
   name_en: string
   name_fr: string
   type: 'hotel' | 'bnb' | 'camping' | 'cottage'
@@ -308,6 +309,7 @@ export interface Lodging {
 
 export interface Shopping {
   _id: string
+  hidden?: boolean
   name_en: string
   name_fr: string
   type?: 'boutique' | 'gallery' | 'market' | 'giftShop' | 'other'
@@ -322,6 +324,7 @@ export interface Shopping {
 
 export interface Activity {
   _id: string
+  hidden?: boolean
   name_en: string
   name_fr: string
   type?: 'outdoor' | 'culture' | 'wellness' | 'sports' | 'other'
@@ -336,6 +339,7 @@ export interface Activity {
 
 export interface Dining {
   _id: string
+  hidden?: boolean
   name_en: string
   name_fr: string
   url?: string
@@ -393,6 +397,18 @@ export interface TeamPageData {
   founders_fr?: PortableTextBlock[]
   founders_en?: PortableTextBlock[]
   bottomImages?: GalleryImage[]
+}
+
+export interface ArchivesPageData {
+  _id: string
+  heroImage?: SanityImage
+  heroImageAlign?: string
+  heroTitle_en?: string
+  heroTitle_fr?: string
+  heroSubtitle_en?: string
+  heroSubtitle_fr?: string
+  buttonLabel_en?: string
+  buttonLabel_fr?: string
 }
 
 export interface VisitPageSection {

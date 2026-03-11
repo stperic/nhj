@@ -7,8 +7,8 @@ export default defineType({
   title: 'Partners Page',
   type: 'document',
   icon: UsersIcon,
-  fieldsets: [
-    { name: 'hero', title: 'Hero' },
+  groups: [
+    { name: 'hero', title: 'Hero', default: true },
   ],
   preview: {
     prepare() {

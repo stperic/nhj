@@ -8,6 +8,13 @@ export default defineType({
   type: 'document',
   fields: [
     defineField({
+      name: 'hidden',
+      title: 'Hidden',
+      type: 'boolean',
+      description: 'Hide this listing from the website. It will remain in the Studio for editing.',
+      initialValue: false,
+    }),
+    defineField({
       name: 'name_en',
       title: 'Name (English)',
       type: 'string',
@@ -73,6 +80,14 @@ export default defineType({
       title: 'name_fr',
       subtitle: 'name_en',
       media: 'photo',
+      hidden: 'hidden',
+    },
+    prepare({ title, subtitle, media, hidden }) {
+      return {
+        title: hidden ? `🚫 ${title}` : title,
+        subtitle: hidden ? `[Hidden] ${subtitle}` : subtitle,
+        media,
+      }
     },
   },
 })
