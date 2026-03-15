@@ -204,6 +204,17 @@
     "next": "Next",
     "photoOf": "Photo {current} of {total}"
   },
+  "chat": {
+    "title": "Site Assistant",
+    "open": "Open chat",
+    "close": "Close chat",
+    "clear": "Clear",
+    "send": "Send",
+    "placeholder": "Ask me anything about the website, translations, or project files.",
+    "inputPlaceholder": "Type your message...",
+    "disclaimer": "AI assistant — can read code and edit non-core files.",
+    "errorGeneric": "Sorry, something went wrong. Please try again."
+  },
   "archives": {
     "heroTitle": "Previous Editions",
     "heroSubtitle": "Relive the highlights of past festivals",

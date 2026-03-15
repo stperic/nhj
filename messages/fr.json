@@ -204,6 +204,17 @@
     "next": "Suivant",
     "photoOf": "Photo {current} sur {total}"
   },
+  "chat": {
+    "title": "Assistant du site",
+    "open": "Ouvrir le chat",
+    "close": "Fermer le chat",
+    "clear": "Effacer",
+    "send": "Envoyer",
+    "placeholder": "Posez-moi vos questions sur le site, les traductions ou les fichiers du projet.",
+    "inputPlaceholder": "Écrivez votre message...",
+    "disclaimer": "Assistant IA — peut lire le code et modifier les fichiers non essentiels.",
+    "errorGeneric": "Désolé, une erreur est survenue. Veuillez réessayer."
+  },
   "archives": {
     "heroTitle": "Éditions précédentes",
     "heroSubtitle": "Revivez les moments forts des festivals passés",
