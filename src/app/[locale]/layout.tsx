@@ -18,6 +18,7 @@ import { getSiteSettings, getPromotedNews } from '@/sanity/fetchers'
 import { urlFor } from '@/sanity/image'
 import { localizedField } from '@/lib/localize'
 import { SpeedInsights } from '@vercel/speed-insights/next'
+import { ChatToggle } from '@/components/chat/chat-toggle'
 import { DARK_MODE_COOKIE, DARK_CSS } from '@/lib/dark-mode-css'
 
 export function generateStaticParams() {
@@ -146,6 +147,7 @@ export default async function LocaleLayout({
               <main>{children}</main>
               <Footer />
             </div>
+            <ChatToggle />
           </AnnouncementBannerProvider>
         </NextIntlClientProvider>
         <SpeedInsights />
